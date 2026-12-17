@@ -1,0 +1,42 @@
+name: Build PDFs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - notes.tex
+      - notes-phone.tex
+      - .github/workflows/build.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-pdfs
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile the print and phone layouts
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            notes.tex
+            notes-phone.tex
+
+      - name: Commit the new PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add notes.pdf notes-phone.pdf
+          if git diff --cached --quiet; then
+            echo "PDFs unchanged"
+          else
+            git commit -m "Rebuild PDFs from notes.tex"
+            git push
+          fi
