@@ -4,7 +4,8 @@
 % Print version (US Letter):   latexmk -pdf notes.tex        -> notes.pdf
 % Phone version (100 x 190 mm): latexmk -pdf notes-phone.tex  -> notes-phone.pdf
 % notes-phone.tex only sets \mobilemode and inputs this file.
-% On GitHub, every change to this file rebuilds both PDFs automatically.
+% Updates of this file come with both PDFs rebuilt from it; editing it on GitHub
+% rebuilds them automatically.
 \documentclass[11pt]{article}
 \newif\ifmobile
 \ifdefined\mobilemode\mobiletrue\else\mobilefalse\fi
