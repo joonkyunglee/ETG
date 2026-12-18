@@ -1,5 +1,5 @@
 % From Cook--Levin and diagonalization to Euclidean tensor geometry
-% Notes prepared for Joonkyung, December 17, 2026.
+% Notes prepared for Joonkyung, December 19, 2026.
 %
 % Print version (US Letter):   latexmk -pdf notes.tex        -> notes.pdf
 % Phone version (100 x 190 mm): latexmk -pdf notes-phone.tex  -> notes-phone.pdf
@@ -457,7 +457,7 @@
   \title{From Cook--Levin and diagonalization\\to Euclidean tensor geometry}
 \fi
 \author{Notes prepared for Joonkyung}
-\date{December 17, 2026}
+\date{December 19, 2026}
 
 \begin{document}
 \maketitle
@@ -584,6 +584,8 @@ The sunflower box in the roadmap is a different problem. It is the Erdős--Rado 
 Slice rank has relatives. Naslund's partition rank~\cite{Nas20} extends it to tensors of higher order, and Gowers and Wolf's analytic rank~\cite{GW11} measures the bias of a multilinear form. Kopparty, Moshkovitz and Zuiddam's geometric rank~\cite{KMZ23} lies between subrank and slice rank.
 
 These functions are monotone under restriction, and Lovett~\cite{Lov19} showed that analytic rank is at most partition rank. But none of them is multiplicative under tensor products. For example, the $W$ tensor has slice rank~$2$, while its $n$-th power has slice rank $1.8899^{n+o(n)}$~\cite{CVZ23}.
+
+The limits of these methods are still being mapped. Karingula and Lovett~\cite{KL26} showed that for four-term progressions, a tensor that encodes the whole progression relation has maximal slice rank, so the cap set argument cannot simply be copied. In a December 2026 preprint, Karam~\cite{Kar26} found a way around this for~$\Z_4^n$. He collapses the progression tensor along mod-$2$ residues into a matrix and bounds its rank using only test functions of low degree. This shows that a subset of $\Z_4^n$ with no four-term progression of distinct terms has at most $3e^{-n/200}\,4^n$ elements. Without the degree restriction his rank is a flattening rank (\cref{ex:cutvalues}).
 
 \subsection{The pattern}
 In each problem the object is $T^{\otimes n}$ for a fixed small tensor~$T$. The answer grows like $c^n$, and $c$ is an asymptotic invariant of~$T$; see \cref{tab:pattern}.
@@ -931,10 +933,15 @@ For two parties the tensors are matrices. If $M$ has rank~$r$, Gaussian eliminat
 
 So spectral points are the possible generalizations of matrix rank that keep its four algebraic properties. For three parties there are many of them, and finding them is the hard part.
 
-\subsection{Flattening ranks}
-The flattening ranks of \cref{sec:arrays} are spectral points. Write $R_1(T)$ for the rank of the flattening with rows indexed by~$x$, and define $R_2$ and $R_3$ in the same way.
-
-The four rules are easy to check. A restriction acts on this flattening by $A$ on the rows and by $B\otimes C$ on the columns, so the rank cannot go up. Tensor products become Kronecker products of flattenings, and direct sums become block-diagonal matrices. \Cref{tab:flat} lists some values.
+\subsection{Flattening ranks}\label{sec:flat3}
+The flattening ranks of \cref{sec:arrays} were the first spectral points known, and they remain the model case. Write $M_1(T)$ for the flattening of $T$ with rows indexed by $x$ and columns by pairs $(y,z)$, and $R_1(T)$ for its rank. Define $M_2,R_2$ and $M_3,R_3$ in the same way. Each of the four rules reduces to a fact about matrices.
+\begin{itemize}
+  \item \emph{Normalized.} $M_1(\unit r)$ has a single $1$ in each of its $r$ rows, in different columns, so its rank is~$r$.
+  \item \emph{Monotone.} A restriction acts on the flattening by $M_1\bigl((A\otimes B\otimes C)T\bigr)=A\,M_1(T)\,(B\otimes C)^{\mathsf T}$, and multiplying by matrices cannot raise the rank.
+  \item \emph{Multiplicative.} After reordering columns, $M_1(S\otimes T)$ is the Kronecker product $M_1(S)\otimes M_1(T)$, and $\rank(M\otimes N)=\rank M\cdot\rank N$.
+  \item \emph{Additive.} After reordering rows and columns, $M_1(S\oplus T)$ is block diagonal, with blocks $M_1(S)$ and $M_1(T)$.
+\end{itemize}
+Nothing here depends on the field, so flattening ranks are spectral points over every field. \Cref{tab:flat} lists some values.
 
 \begin{table}[htbp]
   \centering\small
@@ -952,7 +959,13 @@ The four rules are easy to check. A restriction acts on this flattening by $A$ o
   \label{tab:flat}
 \end{table}
 
-Flattening ranks cannot tell $W$ from $\unit2$, or $T_1$ from $\unit3$. A spectral point that does must take a value below $2$ on~$W$, or below $3$ on $T_1$ over~$\F_3$.
+By weak duality (\cref{prop:sandwich} below), every flattening rank bounds $\Qt$ from above and $\Rt$ from below. Three cases show what this buys and where it stops.
+\begin{itemize}
+  \item \emph{Matrix multiplication.} $R_i(\unit{n,n,n})=n^2$ gives $\Rt(\unit{n,n,n})\ge n^2$, that is, $\omega\ge2$. Before the claims listed in \cref{sec:below}, this was the best known lower bound on~$\omega$.
+  \item \emph{The $W$ tensor.} $R_i(W)=2$ gives $\Qt(W)\le2$. The truth is $\Qt(W)\approx1.8899$, which needs the support functionals of \cref{sec:supportW}.
+  \item \emph{Cap sets.} $R_i(T_1)=3$ gives only $\Qt(T_1)\le3$, which says nothing about cap sets. The bound $2.7551$ is a support functional (\cref{sec:spectral}).
+\end{itemize}
+In each case the flattening rank cannot tell the tensor apart from a unit tensor of the same size: $W$ from $\unit2$, or $T_1$ from $\unit3$. A spectral point that does must take a value below $2$ on~$W$, or below $3$ on $T_1$ over~$\F_3$. \Cref{sec:flatcuts} shows what flattening ranks look like for many parties, and \cref{sec:cutsflats} compares them with the Euclidean spectral points of ETG.
 
 \subsection{What one spectral point buys}
 \begin{proposition}\label{prop:sandwich}
@@ -967,7 +980,7 @@ This is the cleanest form of a rank method. One number, the value of $F$ on the 
 
 For cap sets, flattening ranks give only the trivial bound~$3^n$. To beat it, one needs some $F$ over $\F_3$ with $F(T_1)<3$.
 
-\subsection{Support functionals, computed on \texorpdfstring{$W$}{W}}
+\subsection{Support functionals, computed on \texorpdfstring{$W$}{W}}\label{sec:supportW}
 Strassen~\cite{Str91} found the first nontrivial family. Fix weights $\theta=(\theta_1,\theta_2,\theta_3)$, nonnegative with sum~$1$. For a probability distribution $P$ on the support of~$T$, write $P_1,P_2,P_3$ for its three marginals and $H$ for Shannon entropy in bits. The \emph{support functional} $\zeta^\theta$ is given by
 \[
   \log_2\zeta^\theta(T)=\min_{\text{bases}}\,\max_{P}\,\sum_{i=1}^{3}\theta_i\,H(P_i).
@@ -1510,6 +1523,26 @@ So the broadcast tensor $\unit2_S$ is worth at least the farthest pair in~$S$, a
 
 In the examples, $\delta(S)$ is $1$ for the flattening rank when the cut splits~$S$, and $0$ otherwise. For the star metric with $|S|\ge2$ it is $\theta(S)$, the total weight of~$S$, which is the length of the star joining $S$ through its center. In both cases $\delta(S)$ equals the length of the cheapest tree.
 
+\subsection{Flattening ranks: the geometry of a cut}\label{sec:flatcuts}
+For many parties, a flattening rank is attached to a cut. Split $J$ into two nonempty sets $C$ and $J\setminus C$, merge each side into one party, and take the rank of the resulting matrix, whose rows are indexed by the indices held in $C$ and whose columns by the rest. Write $R_C(T)$ for this rank. It is matrix rank pulled back along a merge, as explained after \cref{def:parties}, so it is a spectral point on~$J$, over every field.
+
+Its geometry is as simple as it can be.
+\begin{itemize}
+  \item \emph{Distances.} $R_C(\unit2_{ab})$ is $2$ if the cut separates $a$ from~$b$, and $1$ otherwise. So $d(a,b)=1$ across the cut and $0$ within a side: the space of parties is two points at distance~$1$.
+  \item \emph{Unit tensors.} $R_C(\unit2_S)$ is $2$ if $S$ meets both sides, and $1$ otherwise. So $\delta(S)$ is $1$ or~$0$, which is exactly the length of the cheapest tree joining $S$ in this two-point space.
+  \item \emph{Graph tensors.} Edges inside one side contribute rank~$1$, and an edge carrying $\unit{q_e}$ across the cut contributes rank~$q_e$. So a graph tensor has $H=\sum\log_2q_e$ over the edges that cross the cut: a flattening rank measures a graph by a weighted cut.
+\end{itemize}
+
+\begin{example}[Triangles and progressions]\label{ex:cutvalues}
+Every cut of a triangle crosses exactly two of its edges, so every flattening rank gives $H(\unit{n,n,n})=2\log_2n$: the perimeter $P=2$ of \cref{sec:whyunit}.
+
+Karam's tensor for progressions in~$\Z_4^n$ (\cref{sec:beyond}) is a less symmetric case. For a progression-free set~$A$, it is a direct sum over the mod-$2$ sections of~$A$, of sizes~$a_r$:
+\[
+  T_A=\bigoplus_r\unit{a_r}_{13}\otimes\unit{a_r}_{24},
+\]
+with parties $1,2,3,4$ for the four terms of a progression. The cut $\{1,3\}\mid\{2,4\}$ crosses neither edge, and counts the nonempty sections. A cut that separates $1$ from $3$ and $2$ from $4$ gives $\sum_ra_r^2$. The cut $\{1\}\mid\{2,3,4\}$ gives $\sum_ra_r=|A|$. Karam's argument starts from the first of these and refines it with test functions of low degree; the refined rank is no longer a spectral point.
+\end{example}
+
 \subsection{Three geometries on four parties}
 \Cref{fig:geos} shows the three kinds of distance side by side. The flattening rank collapses each side of its cut to a point. The support and quantum functionals give star metrics, which are trees. Neither can produce the square on the right.
 
@@ -1549,7 +1582,7 @@ Here is the smallest failure. Cut the corners of a unit square by its two midlin
 On $U\oplus V$ both ranks are~$3$, so the geometric mean is~$3$. Additivity would demand $\sqrt2+\sqrt2=2\sqrt2\approx2.83$. Even on unit matrices alone, this average gives the corners the Hamming metric, which \cref{sec:geodesics} shows no spectral point can produce.
 
 \subsection{The question}
-Can a spectral point give its parties Euclidean distances? And if so, what is $\delta(S)$ for a finite Euclidean set~$S$? ETG answers both: Euclidean configurations occur in every dimension over every field, and on them the random-cut prediction is exactly right, $\delta(S)$ being the mean width of~$S$.
+Can a spectral point give its parties Euclidean distances? And if so, what is $\delta(S)$ for a finite Euclidean set~$S$? ETG answers both: Euclidean configurations occur in every dimension over every field, and on them the random-cut prediction is exactly right, $\delta(S)$ being the mean width of~$S$. \Cref{sec:cutsflats} returns to this comparison once mean width is defined.
 
 % ===============================================================
 \section{Logarithms of spectral points}\label{sec:prices}
@@ -2045,6 +2078,38 @@ For the unit equilateral triangle $\delta=3/2$. The diameter is~$1$ and the shor
 
 This is the first place where the new geometry departs from \cref{sec:points}, where $\delta(S)$ always equalled the length of the cheapest tree. The difference grows with the number of parties: for $m$ parties at mutual distance~$1$, $\delta$ is about $\sqrt{2\pi\ln m}$, while every tree joining them has length at least $m/2$.
 
+\subsection{Cuts versus flats}\label{sec:cutsflats}
+Flattening ranks were the prime example of spectral points before ETG, so it is worth setting them beside ETG's Euclidean points. \Cref{tab:cutsflats} compares a flattening rank $R_C$ across one cut with a spectral point whose parties lie in a flat.
+
+\begin{center}
+  \small
+  \ifmobile\setlength{\tabcolsep}{3pt}\fi
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+     & Flattening rank $R_C$ & Euclidean point\\
+    \midrule
+    Space of parties & two points & a flat $\R^d$\\
+    $d(a,b)$ & $1$ if $C$ separates $a$ and~$b$, else $0$ & $\|a-b\|$\\
+    $\delta(S)$ & $1$ if $C$ splits $S$, else $0$ & mean width of $S$\\
+    Graph tensors & weighted cut of the graph & weighted length of its edges\\
+    $\delta$ and trees & equal to the cheapest tree & can be smaller, as $3/2<\sqrt3$\\
+    Other tensors & rank of one matrix & no formula known\\
+    Origin & linear algebra & an existence proof (\cref{sec:existence})\\
+    \bottomrule
+  \end{tabularx}
+  \captionof{table}{A flattening rank and a Euclidean spectral point side by side.}
+  \label{tab:cutsflats}
+\end{center}
+
+The two columns are closer than the table suggests. Pick a random hyperplane in $\R^d$, with a uniformly random direction and a uniformly random offset over a range containing the configuration. By Crofton's formula~\cite{Cro68,Sch14}, it separates two points with probability proportional to their distance, and it splits a finite set $S$ with probability proportional to $\MW(S)$, with the same constant. Each such hyperplane is a cut of the parties, with its own flattening rank.
+
+So average $\log_2R_C$ over random hyperplane cuts. On unit matrices this average is proportional to $d(a,b)$, and on unit tensors to $\delta(S)$. Both sides are additive under tensor products, so the agreement extends to every tensor product of unit tensors: graph tensors, GHZ states, and products of these. On all of them, the $H$ of a Euclidean point is exactly a rescaled average of $\log_2R_C$ over random cuts.
+
+It is not that average, though. \Cref{sec:points} showed that an average of logarithms of spectral points is not additive, already for the direct sum $U\oplus V$ of two unit matrices, so it is not a spectral point. ETG's contribution is that a genuine spectral point exists anyway: it agrees with the random-cut average on every product of unit tensors, and it is additive, as a spectral point must be. No explicit formula produces it. Its existence comes out of the complexity-theoretic argument of \cref{sec:existence}, and the next subsection checks additivity on $U\oplus V$.
+
+The geometry is where the difference shows. One flattening rank sees two points, a star sees a tree, and in both cases $\delta(S)$ is the length of the cheapest tree. A Euclidean point sees a whole flat, with its continuum of distances, its CAT(0) geometry, and unit tensors that are cheaper than any tree joining their parties.
+
 \subsection{From flats to Hilbert space}
 If flats exist in every finite dimension, one can do better than a single flat. Concentration of measure on high-dimensional frames lets one choose the values of $H$ on any real Hilbert space so that they respect all isometries.
 
@@ -2506,8 +2571,10 @@ Below that sit the adelic comparison for Hodge filtrations, and then the number-
 \bibitem[IKW02]{IKW02} R.~Impagliazzo, V.~Kabanets and A.~Wigderson, In search of an easy witness: exponential time vs.\ probabilistic polynomial time, \emph{J.\ Comput.\ System Sci.}\ 65 (2002), 672--694.
 \bibitem[JP99]{JP99} D.~Jonathan and M.~B.~Plenio, \href{https://arxiv.org/abs/quant-ph/9905071}{Entanglement-assisted local manipulation of pure quantum states}, \emph{Phys.\ Rev.\ Lett.}\ 83 (1999), 3566--3569.
 \bibitem[Kad51]{Kad51} R.~V.~Kadison, A representation theory for commutative topological algebra, \emph{Mem.\ Amer.\ Math.\ Soc.}\ 7 (1951).
+\bibitem[Kar26]{Kar26} T.~Karam, \href{https://arxiv.org/abs/2612.27199}{A rank on order-4 tensors and exponentially small density for subsets of $\mathbb{Z}_4^n$ without 4-term progressions}, arXiv:2612.27199 (2026).
 \bibitem[KB09]{KB09} T.~G.~Kolda and B.~W.~Bader, \href{https://doi.org/10.1137/07070111X}{Tensor decompositions and applications}, \emph{SIAM Rev.}\ 51 (2009), 455--500.
 \bibitem[Kho26]{Kho26} K.~Khoruzhii, \href{https://lemmata.iol.berlin/crossing-decomposition}{Crossing decomposition for subquadratic noncommutative circuits}, Lemmata, November 2026, Sections 3--4. As cited in~\cite{ETG}.
+\bibitem[KL26]{KL26} S.~R.~Karingula and S.~Lovett, \href{https://arxiv.org/abs/2609.27044}{Limitations of the slice rank method in additive combinatorics}, arXiv:2609.27044 (2026).
 \bibitem[Kle38]{Kleene} S.~C.~Kleene, \href{https://doi.org/10.2307/2267778}{On notation for ordinal numbers}, \emph{J.\ Symbolic Logic} 3 (1938), 150--155.
 \bibitem[KMZ23]{KMZ23} S.~Kopparty, G.~Moshkovitz and J.~Zuiddam, \href{https://doi.org/10.19086/da.73322}{Geometric rank of tensors and subrank of matrix multiplication}, \emph{Discrete Anal.}\ 2023:1. Conference version in \emph{CCC 2020}.
 \bibitem[K\H{o}n31]{Kon31} D.~K\H{o}nig, Gr\'afok \'es m\'atrixok, \emph{Mat.\ Fiz.\ Lapok} 38 (1931), 116--119. English translation by G.~Sz\'arnyas, \href{https://arxiv.org/abs/2009.03780}{arXiv:2009.03780}.
