@@ -11,7 +11,7 @@ Direct links that always give the newest PDFs:
 - https://github.com/joonkyunglee/ETG/raw/main/notes.pdf
 - https://github.com/joonkyunglee/ETG/raw/main/notes-phone.pdf
 
-The PDFs here are always the latest version. Every change to `notes.tex` rebuilds both of them automatically, through the workflow in `.github/workflows/build.yml`.
+The PDFs here are always the latest version: every update of `notes.tex` comes with both PDFs rebuilt from it. Editing `notes.tex` directly on GitHub also rebuilds them automatically, through the workflow in `.github/workflows/build.yml`.
 
 To build them yourself:
 
