@@ -500,6 +500,7 @@ The sections cover the following.
   \item \Cref{sec:below} records what the results below ETG in \cref{fig:roadmap} claim.
 \end{enumerate}
 Sections \ref{sec:capsets}--\ref{sec:flats} need no complexity theory, and \cref{sec:complexity} is self-contained.
+The dictionary after \cref{sec:below} translates ETG's vocabulary into the terms used here.
 
 % ===============================================================
 \section{Cap sets and the slice rank method}\label{sec:capsets}
@@ -508,7 +509,6 @@ This section proves that a cap set in $\F_3^n$ has at most $3\cdot2.7552^n$ elem
 The bound is due to Ellenberg and Gijswijt~\cite{EG}, who adapted a polynomial argument of Croot, Lev and Pach~\cite{CLP}.
 We follow Tao's reformulation with slice rank~\cite{Tao}, the first of the tensor invariants in these notes.
 
-\subsection{The problem}
 A \emph{cap set} is a set $A\subseteq\F_3^n$ with no three distinct points on a line.
 Three distinct points $x$, $y$ and $z$ of $\F_3^n$ lie on a line exactly when $x+y+z=0$.
 If two of $x$, $y$ and $z$ are equal, say $x=y$, then $x+y+z=0$ gives $z=-2x=x$.
@@ -556,7 +556,7 @@ A term with $i\in I_2$ becomes $f_i(y)\sum_xw(x)g_i(x,z)$, and a term with $i\in
 Hence $|A|-|I_1|\le\rank M\le|I_2|+|I_3|$, which contradicts $|I_1|+|I_2|+|I_3|<|A|$.
 \end{proof}
 
-\subsection{The bound}
+\subsection{The bound}\label{sec:capbound}
 Let $T$ be the function on $\F_3^n\times\F_3^n\times\F_3^n$ given by $T(x,y,z)=\mathbf 1[x+y+z=0]$.
 For a cap set $A$, every solution of $x+y+z=0$ in $A$ has $x=y=z$, so the restriction of $T$ to $A\times A\times A$ is the function of \cref{lem:diagonal} with every $c_a=1$.
 Because restricting to a box does not increase slice rank, \cref{lem:diagonal} gives $|A|\le\sr(T)$.
@@ -595,6 +595,12 @@ Setting the derivative of $\log\bigl((1+t+t^2)/t^{2/3}\bigr)$ to zero gives $4t^
 At this $t$ the ratio $(1+t+t^2)/t^{2/3}$ takes its minimum value $\Gamma\approx2.7551$.
 So every cap set $A\subseteq\F_3^n$ satisfies $|A|\le\sr(T)\le3\Gamma^n<3\cdot2.7552^n$.
 
+The factor $3$ can be removed by the \emph{power trick}.
+If $A\subseteq\F_3^n$ and $B\subseteq\F_3^m$ are cap sets, then $A\times B\subseteq\F_3^{n+m}$ is a cap set (Exercise~2).
+Applying the bound to the cap set $A^N\subseteq\F_3^{nN}$ gives $|A|^N\le3\Gamma^{nN}$.
+Taking $N$th roots and letting $N\to\infty$ gives $|A|\le\Gamma^n$ for every cap set $A\subseteq\F_3^n$.
+\Cref{sec:asymp} applies the same argument to tensors.
+
 \subsection{Two lessons}
 The proof used three properties of slice rank: it equals $|A|$ on the functions of \cref{lem:diagonal}, it does not increase under restriction to a box and it is small on~$T$.
 So any function on tensors with the first two properties bounds the size of every cap set by its value on~$T$.
@@ -622,6 +628,24 @@ Slice rank does not change under a change of basis in each coordinate, so over $
 The argument of \cref{sec:capsets} used only the tensor $T_1$ and its tensor powers.
 This section applies it to tri-coloured sum-free sets and to sunflowers.
 In each problem the answer grows like $c^n$ for a constant $c$ that depends on one small tensor, and \cref{tab:pattern} lists these tensors together with matrix multiplication.
+Shannon capacity of graphs follows the same pattern, and \cref{sec:duality} compares Zuiddam's duality theorem for graphs with Strassen's theorem for tensors.
+
+\begin{table}[htbp]
+  \centering\small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}@{}}
+    \toprule
+    Problem & Small tensor & Growth rate\\
+    \midrule
+    Cap sets and tri-coloured sum-free sets in $\F_3^n$ & $T_1$ over $\F_3$ & at most $2.7551$, exact for tri-coloured sum-free sets\\
+    \addlinespace
+    Uniform sunflower-free families in $2^{[n]}$ & $W$ over $\Q$ & at most $2^{h(1/3)}\approx1.8899$\\
+    \addlinespace
+    Multiplying $2^n\times2^n$ matrices & $\unit{2,2,2}$ & $2^\omega$, the asymptotic rank\\
+    \bottomrule
+  \end{tabularx}
+  \caption{One small tensor behind each problem.}
+  \label{tab:pattern}
+\end{table}
 
 \subsection{The multicoloured version is sharp}
 A \emph{tri-coloured sum-free set} in $\F_3^n$ is a list of triples $(x_i,y_i,z_i)$ of elements of $\F_3^n$, for $i=1,\dots,m$, such that $x_i+y_j+z_l=0$ exactly when $i=j=l$.
@@ -636,12 +660,6 @@ For tri-coloured sum-free sets the bound is sharp up to lower-order terms.
 Kleinberg, Sawin and Speyer~\cite{KSS} reduced a matching construction to a conjecture about distributions with prescribed marginals, which Norin~\cite{Nor19} and Pebody~\cite{Peb18} then proved.
 So the largest tri-coloured sum-free sets in $\F_3^n$ have size $\Gamma^{n-o(n)}$.
 \Cref{ex:subranks} restates this result as $\Qt(T_1)=\Gamma$ over~$\F_3$, where $\Qt$ is the asymptotic subrank of \cref{sec:arrays}.
-
-\subsection{The power trick}
-If $A\subseteq\F_3^n$ and $B\subseteq\F_3^m$ are cap sets, then $A\times B\subseteq\F_3^{n+m}$ is a cap set (Exercise~2).
-Applying the bound of \cref{sec:capsets} to the cap set $A^N\subseteq\F_3^{nN}$ gives $|A|^N\le3\Gamma^{nN}$.
-Taking $N$th roots and letting $N\to\infty$ gives $|A|\le\Gamma^n$ for every cap set $A\subseteq\F_3^n$.
-\Cref{sec:arrays} applies the same argument to tensors, and Strassen's theory starts there.
 
 \subsection{Sunflowers}
 Three distinct sets form a \emph{sunflower} if their pairwise intersections are all equal.
@@ -701,31 +719,7 @@ Karingula and Lovett~\cite{KL26} showed that a tensor encoding the whole four-te
 In a preprint of December 2026, Karam~\cite{Kar26} avoided this obstruction for~$\Z_4^n$.
 He collapses the progression tensor along residues modulo~$2$ into a matrix and bounds the rank of that matrix using only test functions of low degree.
 His argument shows that a subset of $\Z_4^n$ without a four-term progression of distinct terms has at most $3e^{-n/200}\,4^n$ elements.
-Without the degree restriction, Karam's rank is a flattening rank (\cref{ex:cutvalues}).
-
-\subsection{The pattern}
-In each problem above, the answer grows like $c^n$, where $c$ depends only on a fixed small tensor and its tensor powers.
-\Cref{tab:pattern} lists the tensors and the growth rates.
-
-\begin{table}[htbp]
-  \centering\small
-  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}@{}}
-    \toprule
-    Problem & Small tensor & Growth rate\\
-    \midrule
-    Cap sets and tri-coloured sum-free sets in $\F_3^n$ & $T_1$ over $\F_3$ & at most $2.7551$, exact for tri-coloured sum-free sets\\
-    \addlinespace
-    Uniform sunflower-free families in $2^{[n]}$ & $W$ over $\Q$ & at most $2^{h(1/3)}\approx1.8899$\\
-    \addlinespace
-    Multiplying $2^n\times2^n$ matrices & $\unit{2,2,2}$ & $2^\omega$, the asymptotic rank\\
-    \bottomrule
-  \end{tabularx}
-  \caption{One small tensor behind each problem.}
-  \label{tab:pattern}
-\end{table}
-
-Shannon capacity of graphs follows the same pattern, and \cref{sec:duality} compares Zuiddam's duality theorem for graphs with Strassen's theorem for tensors.
-\Cref{sec:arrays} begins Strassen's theory.
+Without the degree restriction, Karam's rank is a flattening rank (\cref{def:flattening}), as \cref{ex:cutvalues} shows.
 % ---- end sec-a ----
 % ---- sec-b ----
 % ===============================================================
@@ -736,7 +730,6 @@ This section defines restriction, rank and subrank, which compare tensors up to 
 Four small tensors serve as examples throughout the notes.
 The book of Bürgisser, Clausen and Shokrollahi~\cite{BCS97} and the survey of Wigderson and Zuiddam~\cite{WZ} are standard references for this section and the next.
 
-\subsection{Four small tensors}
 For finite sets $X$, $Y$ and $Z$ and a field~$\K$, a \emph{$3$-tensor} over $\K$ with index sets $X$, $Y$ and $Z$ is an array of entries $T(x,y,z)\in\K$, one for each $x\in X$, $y\in Y$ and $z\in Z$.
 In basis notation, $T=\sum_{x,y,z}T(x,y,z)\,e_x\otimes e_y\otimes e_z$.
 Fixing $z$ gives a matrix, the \emph{slice} at~$z$, so a $3$-tensor is a stack of matrices of equal size.
@@ -766,7 +759,7 @@ which is the trace of the product of the three $q\times q$ matrices $(x_{ij})$, 
   \label{fig:slices}
 \end{figure}
 
-\subsection{Local maps and restriction}
+\subsection{Local maps, products and sums}
 Strassen compares tensors through linear maps applied to each coordinate separately.
 Given matrices $\varphi_1$, $\varphi_2$ and $\varphi_3$, the new array is
 \ifmobile
@@ -820,7 +813,7 @@ Restriction is the relation studied there as SLOCC, short for stochastic local o
 Work connecting tensors with quantum information uses this language throughout~\cite{VC15,VC17,CZ19,CVZ19,CVZ23}, and ETG adopts it with exactly this meaning~\cite[\S2.1]{ETG}.
 In that dictionary, $\unit q$ is a GHZ state, $W$ is the W state of D\"ur, Vidal and Cirac~\cite{DVC00} and the identity matrix shared by two parties is an EPR pair.
 
-\subsection{Products and sums}
+\paragraph{Products and sums.}
 The tensor product $T\otimes T'$ pairs up indices coordinate by coordinate:
 \ifmobile
 \begin{align*}
@@ -856,7 +849,21 @@ Some physics texts use ``rank'' for the number of indices, but we never do.
 Equivalently, $R(T)$ is the least $r$ with $T\le\unit r$.
 If $T=\sum_{s=1}^{r}u_s\otimes v_s\otimes w_s$, the local maps sending $e_s$ to $u_s$, $v_s$ and $w_s$ turn $\unit r$ into~$T$.
 
-Grouping two coordinates gives a matrix called a \emph{flattening}, for instance with rows indexed by $x$ and columns by pairs $(y,z)$.
+Grouping the parties into two sides turns a tensor into a matrix.
+
+\begin{definition}[Flattening rank]\label{def:flattening}
+Let $T$ be a tensor whose parties form a finite set~$J$, and let $C$ be a set of parties with $\varnothing\neq C\subsetneq J$.
+The \emph{flattening} $M_C(T)$ is the matrix whose rows are indexed by the tuples of indices of the parties in~$C$ and whose columns are indexed by the tuples of indices of the other parties.
+Its entry in row $u$ and column $v$ is the entry of $T$ at the tuple that combines $u$ and~$v$.
+The \emph{flattening rank} $R_C(T)$ is the rank of~$M_C(T)$.
+\end{definition}
+
+Until \cref{sec:points} there are three parties, $1$, $2$ and~$3$, holding $x$, $y$ and~$z$.
+Write $M_i$ and $R_i$ for $M_{\{i\}}$ and $R_{\{i\}}$.
+For instance, $M_1(T)$ is the matrix with rows indexed by $x$ and columns indexed by pairs $(y,z)$, with entry $T(x,y,z)$ in row $x$ and column $(y,z)$.
+The flattening for $J\setminus C$ is the transpose of the flattening for~$C$, so $R_{J\setminus C}=R_C$, and a $3$-tensor has exactly three flattening ranks $R_1$, $R_2$ and~$R_3$.
+\Cref{def:parties} allows any number of parties, and \cref{sec:flatcuts} uses flattening ranks in that generality.
+
 A sum of $r$ products has flattenings of rank at most~$r$, so flattening ranks are lower bounds for~$R$.
 
 \begin{example}\label{ex:ranks}\leavevmode
@@ -1136,7 +1143,7 @@ The asymptotic versions of rank and subrank are their growth rates along powers:
 \]
 \fi
 Rank is submultiplicative and subrank is supermultiplicative, so Fekete's lemma~\cite{Fek23} shows that both limits exist.
-Fekete's lemma also gives $Q(T^{\otimes n})\le\Qt(T)^n$ for every~$n$, which is the power trick of \cref{sec:beyond} in general form.
+Fekete's lemma also gives $Q(T^{\otimes n})\le\Qt(T)^n$ for every~$n$, which is the power trick of \cref{sec:capbound} in general form.
 
 Border rank bounds asymptotic rank~\cite{BCS97}, so $\Rt(W)\le2$.
 The flattenings of $W^{\otimes n}$ have rank~$2^n$, so $\Rt(W)\ge2$.
@@ -1175,7 +1182,7 @@ The asymptotic values are the ones that extremal problems measure.
 This section defines Strassen's spectral points~\cite{Str86,Str87,Str88}, the functions between subrank and rank that are additive under $\oplus$ and multiplicative under~$\otimes$, and computes the explicit examples known before ETG.
 Wigderson and Zuiddam~\cite{WZ} survey the theory.
 
-\subsection{The definition}
+\subsection{Definition and first consequences}
 \begin{definition}\label{def:spectral}
 Fix a field~$\K$.
 A \emph{spectral point} is a function $F$ from $3$-tensors over $\K$ to $\R_{\ge0}$ with four properties:
@@ -1189,32 +1196,52 @@ The set of spectral points is the \emph{asymptotic spectrum}.
 \end{definition}
 The asymptotic spectrum is compact in the topology of pointwise convergence (\cref{sec:dualityproof}).
 
-\subsection{Matrices have only one}
 For two parties the tensors are matrices.
 If $M$ has rank~$r$, Gaussian elimination gives both $M\le I_r$ and $I_r\le M$, so monotonicity and normalisation force $F(M)=F(I_r)=r$.
-So the only spectral point on matrices is the rank.
-For three parties there are many spectral points, and the rest of this section computes the explicit ones known before ETG.
+So the only spectral point on matrices is the rank, and spectral points carry new information only from three parties on.
+
+The next proposition is how a single spectral point bounds extremal problems, and \cref{sec:duality} shows that it is sharp.
+
+\begin{proposition}\label{prop:sandwich}
+Every spectral point satisfies $\Qt(T)\le F(T)\le\Rt(T)$.
+\end{proposition}
+
+\begin{proof}
+If $\unit q\le T^{\otimes n}$, then normalisation, monotonicity and multiplicativity give $q=F(\unit q)\le F(T^{\otimes n})=F(T)^n$.
+Taking $q=Q(T^{\otimes n})$ and $n$th roots gives $\Qt(T)\le F(T)$.
+Applying the same argument to $T^{\otimes n}\le\unit{R(T^{\otimes n})}$ gives $F(T)\le\Rt(T)$.
+\end{proof}
+
+One number, the value of $F$ on the small tensor~$T$, bounds the unit tensors in all powers of $T$ at once.
+Slice rank in \cref{sec:capsets}, by contrast, needed a new computation for each power~$T^{\otimes n}$.
+For three parties there are many spectral points, and the rest of this section computes the explicit ones known before ETG: flattening ranks, support functionals and quantum functionals.
 
 \subsection{Flattening ranks}\label{sec:flat3}
-The flattening ranks of \cref{sec:arrays} are spectral points.
-Write $M_1(T)$ for the flattening of $T$ with rows indexed by $x$ and columns by pairs $(y,z)$, and $R_1(T)$ for its rank.
-Define $M_2,R_2$ and $M_3,R_3$ in the same way.
-Each of the four properties reduces to a fact about matrices.
+The flattening ranks $R_C$ of \cref{def:flattening} are spectral points.
+Each of the four properties reduces to a fact about the matrix~$M_C(T)$.
 \begin{itemize}
-  \item \emph{Normalised.} $M_1(\unit q)$ has a single $1$ in each of its $q$ rows, in different columns, so its rank is~$q$.
+  \item \emph{Normalised.}
+    The nonzero entries of $M_C(\unit q)$ are $q$ ones, one for each value of the shared index, in different rows and different columns, so its rank is~$q$.
   \item \emph{Monotone.}
     A restriction acts on the flattening by
+\ifmobile
+    \begin{align*}
+      &M_C\bigl((\textstyle\bigotimes_j\varphi_j)T\bigr)\\
+      &\quad=\bigl(\textstyle\bigotimes_{j\in C}\varphi_j\bigr)\,M_C(T)\,\bigl(\textstyle\bigotimes_{j\notin C}\varphi_j\bigr)^{\mathsf T},
+    \end{align*}
+\else
     \[
-      M_1\bigl((\varphi_1\otimes\varphi_2\otimes\varphi_3)T\bigr)=\varphi_1\,M_1(T)\,(\varphi_2\otimes\varphi_3)^{\mathsf T},
+      M_C\bigl((\textstyle\bigotimes_j\varphi_j)T\bigr)=\bigl(\textstyle\bigotimes_{j\in C}\varphi_j\bigr)\,M_C(T)\,\bigl(\textstyle\bigotimes_{j\notin C}\varphi_j\bigr)^{\mathsf T},
     \]
+\fi
     and multiplying by matrices cannot raise the rank.
   \item \emph{Multiplicative.}
-    After reordering columns, $M_1(T\otimes T')$ is the Kronecker product $M_1(T)\otimes M_1(T')$, and $\rank(M\otimes M')=\rank M\cdot\rank M'$.
+    After reordering rows and columns, $M_C(T\otimes T')$ is the Kronecker product $M_C(T)\otimes M_C(T')$, and $\rank(M\otimes M')=\rank M\cdot\rank M'$.
   \item \emph{Additive.}
-    After reordering rows and columns, $M_1(T\oplus T')$ is block diagonal, with blocks $M_1(T)$ and $M_1(T')$.
+    After reordering rows and columns, $M_C(T\oplus T')$ is block diagonal with blocks $M_C(T)$ and $M_C(T')$, padded with zero rows and columns for the tuples that mix indices of $T$ and of~$T'$.
 \end{itemize}
-These facts hold over every field, so flattening ranks are spectral points over every field.
-\Cref{tab:flat} lists their values on the four examples.
+These facts hold over every field and for any number of parties, so flattening ranks are spectral points over every field.
+For three parties, \cref{tab:flat} lists the values of $R_1$, $R_2$ and $R_3$ on the four examples.
 
 \begin{table}[htbp]
   \centering\small
@@ -1232,7 +1259,7 @@ These facts hold over every field, so flattening ranks are spectral points over 
   \label{tab:flat}
 \end{table}
 
-By \cref{prop:sandwich} below, every flattening rank bounds $\Qt$ from above and $\Rt$ from below.
+By \cref{prop:sandwich}, every flattening rank bounds $\Qt$ from above and $\Rt$ from below.
 On the examples these bounds are as follows.
 \begin{itemize}
   \item \emph{Matrix multiplication.} $R_i(\unit{q,q,q})=q^2$ gives $\Rt(\unit{q,q,q})\ge q^2$, that is, $\omega\ge2$.
@@ -1246,21 +1273,7 @@ In each case the flattening rank cannot tell the tensor apart from a unit tensor
 A spectral point that does must take a value below $2$ on~$W$, or below $3$ on $T_1$ over~$\F_3$.
 \Cref{sec:flatcuts} describes flattening ranks for many parties, and \cref{sec:cutsflats} compares them with the Euclidean spectral points of ETG.
 
-\subsection{Bounds from one spectral point}
-\begin{proposition}\label{prop:sandwich}
-Every spectral point satisfies $\Qt(T)\le F(T)\le\Rt(T)$.
-\end{proposition}
-
-\begin{proof}
-If $\unit q\le T^{\otimes n}$, then normalisation, monotonicity and multiplicativity give $q=F(\unit q)\le F(T^{\otimes n})=F(T)^n$.
-Taking $q=Q(T^{\otimes n})$ and $n$th roots gives $\Qt(T)\le F(T)$.
-Applying the same argument to $T^{\otimes n}\le\unit{R(T^{\otimes n})}$ gives $F(T)\le\Rt(T)$.
-\end{proof}
-
-One number, the value of $F$ on the small tensor~$T$, bounds the unit tensors in all powers of $T$ at once.
-Slice rank in \cref{sec:capsets}, by contrast, needed a new computation for each power~$T^{\otimes n}$.
-
-\subsection{Support functionals, computed on \texorpdfstring{$W$}{W}}\label{sec:supportW}
+\subsection{Support functionals}\label{sec:supportW}
 Strassen~\cite{Str91} introduced the support functionals, which can take values below the flattening ranks.
 Fix weights $\theta=(\theta_1,\theta_2,\theta_3)$, nonnegative with sum~$1$.
 For a probability distribution $\mu$ on the support of~$T$, write $\mu_1$, $\mu_2$ and $\mu_3$ for its three marginals and $h$ for Shannon entropy in bits.
@@ -1271,6 +1284,10 @@ The \emph{support functional} $\zeta^\theta$ is given by
 The maximum runs over distributions on the support.
 The minimum runs over choices of basis in each coordinate, since the support depends on the basis.
 
+On all tensors, support functionals are monotone and submultiplicative, which is enough to bound~$\Qt$.
+On a large class called \emph{oblique} tensors, which includes $W$ and matrix multiplication, they are spectral points.
+
+\paragraph{The $W$ tensor.}
 For~$W$, in the standard basis, the support is $\{(1,0,0),(0,1,0),(0,0,1)\}$, so $\mu$ is given by three probabilities $p_1$, $p_2$ and~$p_3$.
 The $i$th marginal is a coin showing $1$ with probability~$p_i$, so its entropy is $h(p_i)$.
 \begin{itemize}
@@ -1283,10 +1300,7 @@ So the support functionals of $W$ take the flattening ranks at the corners and $
 Strassen proved that for a class of tensors he called \emph{tight}, which includes~$W$, the minimum of $\zeta^\theta(T)$ over $\theta$ equals $\Qt(T)$.
 For $W$ the minimum is at the centre, so $\Qt(W)=2^{h(1/3)}$.
 
-On all tensors, support functionals are monotone and submultiplicative, which is enough to bound~$\Qt$.
-On a large class called \emph{oblique} tensors, which includes $W$ and matrix multiplication, they are spectral points.
-
-\subsection{The cap set bound is a support functional}\label{sec:supportcap}
+\paragraph{The cap set tensor.}\label{sec:supportcap}
 Now take $T_1$ over $\F_3$ with the centre weights.
 In the standard basis, the uniform distribution on the support has uniform marginals, so the standard basis gives the value~$3$.
 
@@ -1966,6 +1980,21 @@ The map turns $\unit2_{ab}\otimes\unit2_{bc}$ into $\unit2_{ac}$, so
 \]
 \end{proof}
 
+\begin{example}[Three parties]\label{sec:threeparties}
+Take $J=\{a,b,c\}$ and compute the distances of the spectral points of \cref{sec:spectral}.
+\begin{itemize}
+  \item \textbf{Flattening rank across $\{a\}\mid\{b,c\}$.}
+    The matrix $\unit2_{ab}$ flattens to a $2\times2$ identity matrix of rank~$2$, so $d(a,b)=1$, and likewise $d(a,c)=1$.
+    The matrix $\unit2_{bc}$ has nothing at~$a$, so its flattening has a single row and $d(b,c)=0$.
+  \item \textbf{Support functional with weights $\theta$.}
+    The support of $\unit2_{ab}$ is the two triples $(0,0,0)$ and $(1,1,0)$, since $c$ holds a one-dimensional space.
+    The uniform distribution makes the marginals at $a$ and $b$ fair coins, so $d(a,b)=\theta_a+\theta_b$.
+\end{itemize}
+So the flattening rank puts $b$ and $c$ at the same point, with $a$ at distance~$1$.
+The support functional puts the parties at the leaves of a star, where the leg to $a$ has length~$\theta_a$.
+With the centre weights all three distances are $2/3$, an equilateral triangle.
+\end{example}
+
 \subsection{Why unit matrices matter}\label{sec:whyunit}
 The values of a spectral point on unit matrices bound its values on all tensors from above and on many tensors from below.
 They also determine its values on the tensors built from unit matrices, such as matrix multiplication.
@@ -2070,20 +2099,6 @@ So the distances bound both tensors but do not tell them apart, and the full spe
 Matrix multiplication sits at $H=P=2$ in both columns, as the formula $F(\unit{q,q,q})=q^P$ predicts.
 \end{example}
 
-\subsection{Example: three parties}\label{sec:threeparties}
-Take $J=\{a,b,c\}$ and compute the distances of the spectral points of \cref{sec:spectral}.
-\begin{itemize}
-  \item \textbf{Flattening rank across $\{a\}\mid\{b,c\}$.}
-    The matrix $\unit2_{ab}$ flattens to a $2\times2$ identity matrix of rank~$2$, so $d(a,b)=1$, and likewise $d(a,c)=1$.
-    The matrix $\unit2_{bc}$ has nothing at~$a$, so its flattening has a single row and $d(b,c)=0$.
-  \item \textbf{Support functional with weights $\theta$.}
-    The support of $\unit2_{ab}$ is the two triples $(0,0,0)$ and $(1,1,0)$, since $c$ holds a one-dimensional space.
-    The uniform distribution makes the marginals at $a$ and $b$ fair coins, so $d(a,b)=\theta_a+\theta_b$.
-\end{itemize}
-So the flattening rank puts $b$ and $c$ at the same point, with $a$ at distance~$1$.
-The support functional puts the parties at the leaves of a star, where the leg to $a$ has length~$\theta_a$.
-With the centre weights all three distances are $2/3$, an equilateral triangle.
-
 \subsection{Unit tensors on larger sets}
 For a nonempty set $S$ of parties, write
 \[
@@ -2115,10 +2130,9 @@ For the star metric of \cref{sec:threeparties} and $|S|\ge2$, $\delta(S)=\theta(
 \Cref{sec:flatcuts} shows that flattening ranks also have $\delta(S)$ equal to the length of the cheapest tree.
 
 \subsection{Flattening ranks: the geometry of a cut}\label{sec:flatcuts}
-For many parties, a flattening rank is attached to a cut.
-Split $J$ into two nonempty sets $C$ and $J\setminus C$, merge each side into one party and take the rank of the resulting matrix, whose rows are indexed by the indices held in $C$ and whose columns by the rest.
-Write $R_C(T)$ for this rank.
-By \cref{sec:points}, $R_C$ is matrix rank pulled back along a merge, so it is a spectral point on~$J$, over every field.
+For many parties, a flattening rank is attached to a cut: \cref{def:flattening} defines $R_C$ for every set $C$ of parties with $\varnothing\neq C\subsetneq J$.
+Merging each side of the cut into one party turns a tensor on $J$ into the matrix $M_C(T)$, so $R_C$ is matrix rank pulled back along a merge, as in \cref{sec:points}.
+By \cref{sec:flat3}, $R_C$ is a spectral point on~$J$, over every field.
 
 The metric space of $R_C$ has two points.
 \begin{itemize}
@@ -2150,7 +2164,8 @@ Karam's argument starts from the first of these cuts and refines it with test fu
 The refined rank is no longer a spectral point.
 \end{example}
 
-\subsection{Three geometries on four parties}
+\subsection{Towards Euclidean spectral points}
+\paragraph{Three geometries on four parties.}
 \Cref{fig:geos} shows the three kinds of distance side by side.
 The flattening rank collapses each side of its cut to a point.
 The support and quantum functionals give star metrics, which are trees.
@@ -2162,7 +2177,7 @@ Neither can produce the square on the right.
   \label{fig:geos}
 \end{figure}
 
-\subsection{Three points are easy, four are not}\label{sec:threepoints}
+\paragraph{Three points are easy, four are not.}\label{sec:threepoints}
 Any three distances obeying the triangle inequality form a star metric.
 Put
 \[
@@ -2188,7 +2203,7 @@ the two largest are equal.
 For the corners of the unit square, in cyclic order, these sums are $2$, $2\sqrt2$ and~$2$.
 So no tree metric, and in particular no star metric, places four parties at the corners of a square.
 
-\subsection{Averaging flattening ranks over random cuts}\label{sec:randomcut}
+\paragraph{Averaging flattening ranks over random cuts.}\label{sec:randomcut}
 Crofton's formula~\cite{Cro68,Sch14} suggests what a Euclidean spectral point should look like.
 Pick a random hyperplane in~$\R^D$, with a uniformly random direction and a uniformly random offset over a range containing the points of interest.
 The hyperplane separates two points with probability proportional to their distance, and it splits a finite set $S$ with probability proportional to the mean width of~$S$, defined in \cref{sec:flats}, with the same constant.
@@ -2205,7 +2220,7 @@ Additivity would demand $\sqrt2+\sqrt2=2\sqrt2\approx2.83$.
 On unit matrices, the average of the two cuts gives the sides of the square the distance $\frac12$ and the diagonals the distance~$1$.
 These distances violate the four-point inequality of \cref{sec:fourpoint}, so no spectral point has them.
 
-\subsection{The question}
+\paragraph{The question.}
 Two questions remain: whether a spectral point can give its parties Euclidean distances, and what $\delta(S)$ is then for a finite Euclidean set~$S$.
 ETG answers both.
 Euclidean configurations occur in every dimension over every field, and on them $\delta(S)$ is the mean width of~$S$, as the random-cut average predicts.
@@ -2218,7 +2233,7 @@ ETG works throughout with $H(T)=\log_2F(T)$.
 Logarithms turn products into sums, so $H$ adds up along a tensor network the way length adds up along a path.
 This section proves three lemmas that bound $H$ on tensor networks, with an example for each.
 
-\subsection{Assigning indices to parties}
+\subsection{Assigning and moving indices}
 Fix a tensor $T$ with $r$ indices of dimensions $q_1,\dots,q_r$, and assign each index to a party, the $i$th index to the party~$a_i$.
 Several indices may go to the same party.
 Write $H(T;a_1,\dots,a_r)$ for $\log_2F$ of the resulting tensor on the parties, in which each party holds the indices assigned to it.
@@ -2238,7 +2253,6 @@ Hence
 \]
 \end{example}
 
-\subsection{Moving an index}
 \begin{lemma}[Moving an index]\label{lem:move}
 For two assignments $(a_1,\dots,a_r)$ and $(b_1,\dots,b_r)$ of the indices of~$T$,
 \ifmobile
@@ -2366,54 +2380,6 @@ For $\unit2_{ab}\otimes\unit2_{bc}$ contracted at~$b$, \cref{lem:network} is the
 The converse direction, in which inequalities between values of~$H$ at all spectral points become actual restrictions, is strict comparison (\cref{thm:strict}).
 \Cref{sec:duality-uses} lists where ETG uses it.
 \Cref{sec:geodesics,sec:flats} determine which geometries these lengths of networks can have.
-
-\subsection{A dictionary for reading ETG}
-These notes avoid ETG's own vocabulary where a standard term exists.
-\Cref{tab:terms} translates, so that ETG and the standard literature can be read alongside.
-
-\begin{center}
-  \ifmobile\footnotesize\setlength{\tabcolsep}{3pt}\else\small\fi
-  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}X@{}}
-    \toprule
-    ETG's term & In these notes\\
-    \midrule
-    party, site & party (\cref{def:parties}), point. Standard in quantum information~\cite{DVC00,VC17}.\\
-    \addlinespace
-    wire $E_{ab}(q)$ & unit matrix $\unit q_{ab}$: an EPR pair and an edge of a graph tensor~\cite{CZ19,CVZ19}.\\
-    \addlinespace
-    shared label, diagonal $\Delta_S(q)$ & unit tensor $\unit q_S$: a GHZ state on~$S$~\cite{VC17} and a hyperedge of a hypergraph tensor~\cite{CZ19}.\\
-    \addlinespace
-    price $H(T)$ & $H(T)=\log_2F(T)$.\\
-    \addlinespace
-    placement & assignment of indices to parties.\\
-    \addlinespace
-    spectral space & metric space of parties.\\
-    \addlinespace
-    spectral flat & flat: an isometric copy of $\R^D$, as in metric geometry~\cite{BH99}.\\
-    \addlinespace
-    borrowed wires & catalysts, as in quantum information.\\
-    \addlinespace
-    port graph & expander with respect to a metric space, in the sense of Mendel and Naor~\cite{MN15}.\\
-    \addlinespace
-    tagged permutation $\mathrm{Tag}(h,w)$ & permutation-check tensor $\Perm(m,w)$, with $m=h$.\\
-    \addlinespace
-    tick & block.\\
-    \addlinespace
-    cube exclusion & excluding near-cubes.\\
-    \addlinespace
-    mean-width law & mean-width formula (\cref{thm:meanwidth}).\\
-    \addlinespace
-    Exact extension (Thm.~3.1) & adding a party (\cref{thm:extension}).\\
-    \addlinespace
-    Strict spectral comparison (Lemma~2.2) & strict comparison (\cref{thm:strict}).\\
-    \addlinespace
-    Lemma~2.3 and field transfer (Lemma~7.1) & changing the field (\cref{cor:field}).\\
-    \bottomrule
-  \end{tabularx}
-  \captionof{table}{ETG's terms and the terms used in these notes.
-  Restriction, unit tensor and spectral point are Strassen's terms~\cite{Str87,Str88,BCS97}.}
-  \label{tab:terms}
-\end{center}
 % ---- end sec-c ----
 % ---- sec-d ----
 % ===============================================================
@@ -2628,7 +2594,8 @@ The value of $s$ that balances the two terms makes each of them equal to
 \]
 and taking $n$th roots gives the lemma.
 
-\subsection{Moving several indices together}
+\subsection{Convexity and curvature}
+\paragraph{Moving several indices together.}
 When several indices move at once, $H$ is convex in their common parameter, and the coupling of the moves matters.
 If both indices of $\unit2$ travel from $a$ to $b$ together, they always sit at the same point, so $H$ stays~$0$.
 Moving them one at a time would only bound it by $2t(1-t)\cdot d(a,b)$.
@@ -2652,7 +2619,7 @@ In particular, if $[a,b]_t$ is the point at fraction $t$ from $a$ to~$b$, then
 This inequality is \emph{Busemann convexity}~\cite{Bus48}.
 Every strictly convex normed space satisfies it, for instance $\R^2$ with the $\ell_3$ norm, so convexity alone does not single out Euclidean space.
 
-\subsection{Nonpositive curvature}
+\paragraph{Nonpositive curvature.}
 Among normed spaces, the CAT(0) condition of \cref{sec:catzero} holds only for Euclidean ones (\cref{ex:catzero}).
 ETG proves that metric spaces of parties satisfy it.
 
@@ -2927,7 +2894,8 @@ Diagonalisation turns a hypothetical speedup into a contradiction.
 This section explains both from scratch, with small examples, and Arora and Barak~\cite{AB09} cover the background.
 The section ends with Williams's method, which combines the two tools and is the template for \cref{sec:existence}.
 
-\subsection{Circuits are tensor networks}
+\subsection{Circuits and machines}
+\paragraph{Circuits are tensor networks.}
 The AND gate is the $2\times2\times2$ tensor with entry $1$ at $(x,y,z)$ when $z=x\wedge y$, and $0$ otherwise.
 Its support is
 \[
@@ -2947,7 +2915,7 @@ Contracting this network counts the satisfying assignments.
 So networks of $0/1$ tensors are circuits, and summing over free internal bits is counting.
 With field elements as entries, one gets weighted counting over any field.
 
-\subsection{Machines, guesses and weights}
+\paragraph{Machines, guesses and weights.}
 A \emph{random-access machine} (RAM) has a few registers and a large memory of $w$-bit words, and it can read or write any address in one step.
 Turing machines instead have tapes, which they access sequentially.
 Time is the number of steps.
@@ -2981,7 +2949,7 @@ In tensor form, the value of a run is a contraction of window checks:
 \fi
 For a machine with unique witnesses this value is the acceptance indicator, over any field.
 
-\subsection{Small and succinct}
+\paragraph{Small and succinct.}
 The naive tableau for time $t$ has $t^2$ cells.
 Oblivious simulations, due to Pippenger and Fischer~\cite{PF79}, cut the size to $O(t\log t)$.
 Following Schnorr~\cite{Sch78} and Cook~\cite{Coo88}, nondeterministic time $t$ reduces to satisfiability instances of size $t\cdot\polylog(t)$.
@@ -3027,7 +2995,7 @@ The same memory check appears in proof systems for RAM programs, such as SNARKs 
 The core of the memory check is a permutation check: the guessed records must form a permutation of the steps that sorts them by address.
 The permutation-check tensors of \cref{sec:existence} test exactly such conditions.
 
-\subsection{Diagonalisation}
+\subsection{Diagonalisation and self-reference}
 Cantor's argument~\cite{Can91} lists binary sequences $s_1,s_2,s_3,\dots$ and flips the diagonal.
 If
 \[
@@ -3053,7 +3021,7 @@ Flipping a nondeterministic answer is costly, so the proof uses lazy diagonalisa
 So no universal speedup exists.
 If every computation of a given size could be simulated much faster, a diagonal program could run its own fast simulation and do the opposite.
 
-\subsection{Self-reference: Kleene's recursion theorem}
+\paragraph{Self-reference: Kleene's recursion theorem.}
 The diagonal program needs its own description.
 Kleene's recursion theorem~\cite{Kleene} of 1938 provides such a description: for every computable transformation $f$ of programs, some program $e$ computes the same function as $f(e)$.
 
@@ -3120,14 +3088,15 @@ Its \S~numbers refer to sections of ETG, not of these notes.
   \label{fig:proofflow}
 \end{figure}
 
-\subsection{Step 1: a largest flat over a finite field}
+\subsection{Steps 1--3: a largest flat, near-cubes and catalysts}
+\paragraph{Step 1: a largest flat over a finite field.}
 Changing the field reduces everything to finite prime fields: if flats of dimension $D$ exist over every finite prime field, they exist over every field.
 The proof extends scalars by \cref{cor:field}, reduces modulo primes and passes to limits.
 
 So if the theorem fails, some finite prime field $\F$ has a largest flat dimension~$D$.
 And $D\ge1$, because a line always exists: start from a two-party flattening rank, insert parties along the segment by \cref{thm:extension}, rescale and pass to a limit.
 
-\subsection{Step 2: excluding near-cubes}
+\paragraph{Step 2: excluding near-cubes.}
 The corners of a Euclidean $(D+1)$-cube cannot even be approximated over~$\F$.
 There is an $\varepsilon>0$ such that no metric space of parties over $\F$ contains $2^{D+1}$ points whose distances, after rescaling, are within $\varepsilon$ of those of the corners of the cube.
 
@@ -3137,7 +3106,7 @@ The rigidity statement of \cref{sec:fourpoint} would then give a solid cube, and
 So a missing dimension becomes a quantitative geometric obstruction.
 The rest of the proof uses the obstruction twice, once locally and once globally.
 
-\subsection{Step 3: catalysts and the size of an error}
+\paragraph{Step 3: catalysts and the size of an error.}
 Fix a maximal $D$-flat with coordinate vectors $e_1,\dots,e_D$.
 A network may use \emph{catalysts}: unit matrices $\unit2$ with ends at $-e_j$ and $+e_j$, provided it returns them at the end, as in entanglement catalysis.
 Write $I_G$ for the product of the catalysts used by a network~$G$.
@@ -3163,7 +3132,8 @@ More robustly, suppose $H(G-\alpha I)$ and $H(G-\alpha'I)$ are both at most $H(I
 Then \cref{lem:sums}, applied to their difference $(\alpha'-\alpha)I$, shows that $g\le\delta(S)$, where $S$ holds the ends of~$I$.
 The final step produces an error that both has smaller $H$ than $I$ and equals~$I$.
 
-\subsection{Step 4: routing and permutation checks}
+\subsection{Steps 4--6: permutation checks, expanders and compression}
+\paragraph{Step 4: routing and permutation checks.}
 The permutation-check tensor $\Perm(m,w)$, which ETG calls a tagged permutation, takes $2^m$ records, each with an $m$-bit address and a $w$-bit payload, plus a list of $2^m$ payloads.
 Its entry is $1$ exactly when the addresses form a permutation and each record's payload matches the listed payload at its address.
 So $\Perm(m,w)$ is the permutation check of \cref{sec:gurevich} in tensor form.
@@ -3190,7 +3160,7 @@ For every fixed $\varepsilon>0$, $\Perm(m,m)$ has an approximation of size $O(2^
 \]
 That size is within a factor $m^\varepsilon$ of the size of the data of $\Perm(m,m)$.
 
-\subsection{Step 5: metric expanders}
+\paragraph{Step 5: metric expanders.}
 The global use of the exclusion of near-cubes produces expanders with respect to metric spaces of parties, in the sense of Mendel and Naor~\cite{MN15}.
 ETG calls them port graphs.
 
@@ -3202,7 +3172,7 @@ Over $\F$ there are bounded-degree graphs with the same property for maps into m
 The property is a Poincaré inequality with values in CAT(0) spaces, proved with the nonlinear spectral calculus of Mendel and Naor~\cite{MN14,MN15} and a zig-zag-type product of Reingold, Vadhan and Wigderson~\cite{RVW02}.
 The exclusion of near-cubes supplies the strict inequality that the construction starts from.
 
-\subsection{Step 6: exact compression}
+\paragraph{Step 6: exact compression.}
 A fixed identity between graph tensors replaces a network by a sum of networks with fewer bits crossing between groups of vertices.
 The identity comes from the metric inequalities through the strict comparison form of duality (\cref{thm:strict}).
 Metric expanders restore bounded degree after each round, and permutation-check tensors keep track of which records went where.
@@ -3215,7 +3185,8 @@ For a trivalent network $G$ of size $s$ with $e$ open bits, some power $G^{\otim
 that uses $\Perm(m,m)$ gates.
 Here $\eta>0$ is fixed, so the size per copy drops by a power of~$m$.
 
-\subsection{Step 7: the speedup}
+\subsection{Steps 7 and 8: the speedup and the diagonal argument}
+\paragraph{Step 7: the speedup.}
 Now substitute the approximate checks of Step~4 into the exact compression of Step~6.
 Catalysts are reused along grid lines, so each one passes through many cells and only its two ends stay exposed.
 
@@ -3230,7 +3201,7 @@ A computation with $2^w$ gates is then simulated by about $2^w/w^3$ gates per co
 Any fixed power of the logarithm can be saved, at the cost of an error whose $H$ is below that of the catalysts.
 Step~8 shows that this speedup is impossible.
 
-\subsection{Step 8: the diagonal argument}
+\paragraph{Step 8: the diagonal argument.}
 ETG's last section builds the diagonal computation of the toy version from four ingredients.
 
 First, put $N$ blocks in each cell of a $D$-dimensional grid.
@@ -3279,7 +3250,7 @@ The equality contradicts the strict inequality~\eqref{eq:lens}.
 So flats over each finite field have unbounded dimension.
 Restricting to coordinate subspaces gives every dimension, and changing the field gives every field.
 
-\subsection{Where the two inputs enter}
+\paragraph{Where the two inputs enter.}
 The complexity-theoretic inputs appear only in Step~8.
 The geometry of \cref{sec:points,sec:prices,sec:geodesics,sec:flats} uses neither of them.
 \Cref{tab:inputs} records what each input does.
@@ -3368,8 +3339,8 @@ All of these results are claims in OpenAI preprints from November and December 2
 ETG's own entry point is the triangle example of \cref{sec:flats}.
 Matrix multiplication is the graph tensor of a triangle, whose value of $H$ is the perimeter, while in a flat the unit tensor on the same three parties has only half the perimeter.
 
-\subsection{Where these problems stood before}
-Before these preprints, the published bounds were as follows.
+\paragraph{What was known before.}
+The published bounds before these preprints were as follows.
 \begin{itemize}
   \item \textbf{Sunflowers.}
     Erdős and Rado showed that more than $k!\,(r-1)^k$ sets of size $k$ contain an $r$-sunflower~\cite{ER60}.
@@ -3418,12 +3389,63 @@ Each has its own preprint~\cite{OAINT}.
 These claims are far from extremal combinatorics and beyond the scope of these notes.
 
 % ===============================================================
+\section*{A dictionary for reading ETG}
+\addcontentsline{toc}{section}{A dictionary for reading ETG}
+
+These notes avoid ETG's own vocabulary where a standard term exists.
+\Cref{tab:terms} translates, so that ETG and the standard literature can be read alongside.
+
+\begin{center}
+  \ifmobile\footnotesize\setlength{\tabcolsep}{3pt}\else\small\fi
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    ETG's term & In these notes\\
+    \midrule
+    party, site & party (\cref{def:parties}), point. Standard in quantum information~\cite{DVC00,VC17}.\\
+    \addlinespace
+    wire $E_{ab}(q)$ & unit matrix $\unit q_{ab}$: an EPR pair and an edge of a graph tensor~\cite{CZ19,CVZ19}.\\
+    \addlinespace
+    shared label, diagonal $\Delta_S(q)$ & unit tensor $\unit q_S$: a GHZ state on~$S$~\cite{VC17} and a hyperedge of a hypergraph tensor~\cite{CZ19}.\\
+    \addlinespace
+    price $H(T)$ & $H(T)=\log_2F(T)$.\\
+    \addlinespace
+    placement & assignment of indices to parties.\\
+    \addlinespace
+    spectral space & metric space of parties.\\
+    \addlinespace
+    spectral flat & flat: an isometric copy of $\R^D$, as in metric geometry~\cite{BH99}.\\
+    \addlinespace
+    borrowed wires & catalysts, as in quantum information.\\
+    \addlinespace
+    port graph & expander with respect to a metric space, in the sense of Mendel and Naor~\cite{MN15}.\\
+    \addlinespace
+    tagged permutation $\mathrm{Tag}(h,w)$ & permutation-check tensor $\Perm(m,w)$, with $m=h$.\\
+    \addlinespace
+    tick & block.\\
+    \addlinespace
+    cube exclusion & excluding near-cubes.\\
+    \addlinespace
+    mean-width law & mean-width formula (\cref{thm:meanwidth}).\\
+    \addlinespace
+    Exact extension (Thm.~3.1) & adding a party (\cref{thm:extension}).\\
+    \addlinespace
+    Strict spectral comparison (Lemma~2.2) & strict comparison (\cref{thm:strict}).\\
+    \addlinespace
+    Lemma~2.3 and field transfer (Lemma~7.1) & changing the field (\cref{cor:field}).\\
+    \bottomrule
+  \end{tabularx}
+  \captionof{table}{ETG's terms and the terms used in these notes.
+  Restriction, unit tensor and spectral point are Strassen's terms~\cite{Str87,Str88,BCS97}.}
+  \label{tab:terms}
+\end{center}
+
+% ===============================================================
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
   \item (\S\ref{sec:capsets}) Show that $(1+t+t^2)/t^{2/3}$ has its minimum on $(0,1)$ at the positive root of $4t^2+t-2=0$, and check that the minimum is $2.7551046\ldots$
-  \item (\S\ref{sec:beyond}) Show that $A\times B$ is a cap set when $A$ and $B$ are.
+  \item (\S\ref{sec:capsets}) Show that $A\times B$ is a cap set when $A$ and $B$ are.
   \item (\S\ref{sec:beyond}) Check the change of basis of \cref{sec:beyond} that turns $x+y+z-2$ into~$W$, and explain why it fails over~$\F_3$.
   \item (\S\ref{sec:arrays}) Check that every slice of $T_1$ is a permutation matrix.
     Verify the formula $T_1=\frac13\sum_af_a\otimes f_a\otimes f_a$ of \cref{sec:capsets}, and explain why no basis makes $T_1$ diagonal with three nonzero entries over~$\F_3$.
