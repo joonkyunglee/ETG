@@ -1,5 +1,5 @@
 % From Cook--Levin and diagonalisation to Euclidean tensor geometry
-% Notes prepared for Joonkyung, 19 December 2026.
+% Notes prepared for Joonkyung, 20 December 2026.
 %
 % Print version (US Letter):   latexmk -pdf notes.tex        -> notes.pdf
 % Phone version (100 x 190 mm): latexmk -pdf notes-phone.tex  -> notes-phone.pdf
@@ -459,7 +459,7 @@
   \title{From Cook--Levin and diagonalisation\\to Euclidean tensor geometry}
 \fi
 \author{Notes prepared for Joonkyung}
-\date{19 December 2026}
+\date{20 December 2026}
 
 \begin{document}
 \maketitle
@@ -1851,6 +1851,19 @@ In bases, $T$ is an array $T(x_j:j\in J)$ with one index for each party.
     A \emph{spectral point on $J$} is a function on tensors on $J$ with the four properties of \cref{def:spectral}.
 \end{enumerate}
 \end{definition}
+
+\begin{example}\label{ex:basis}
+Take two parties $a$ and~$b$, each holding~$\K^2$.
+In bases, a tensor $T$ on $\{a,b\}$ is the $2\times2$ matrix with entry $T(x_a,x_b)$ in row $x_a$ and column~$x_b$.
+So $e_1^{(a)}\otimes e_2^{(b)}$ has a single entry~$1$, in row $1$ and column~$2$, and $e_2^{(a)}\otimes e_1^{(b)}$ has its entry~$1$ in row $2$ and column~$1$.
+The superscript names the party that holds the vector, so $e_2^{(b)}\otimes e_1^{(a)}$ is the same tensor as $e_1^{(a)}\otimes e_2^{(b)}$.
+The unit tensor of size $2$ on $\{a,b\}$ is the identity matrix:
+\[
+  \unit2=e_1^{(a)}\otimes e_1^{(b)}+e_2^{(a)}\otimes e_2^{(b)}=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+For the three parties $1$, $2$ and~$3$ of \cref{sec:arrays}, holding $x$, $y$ and~$z$, the tensor $e_s^{(1)}\otimes e_s^{(2)}\otimes e_s^{(3)}$ has a single entry~$1$, at $(x,y,z)=(s,s,s)$.
+So $\unit q$ on $\{1,2,3\}$ has entry $1$ exactly when $x=y=z\in\{1,\dots,q\}$, which is the unit tensor of \cref{sec:arrays}.
+\end{example}
 
 So a party is a label for one tensor factor, and the label says which indices may be transformed together.
 A party may apply any linear map to what it holds, but it never touches what another party holds.
