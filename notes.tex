@@ -807,11 +807,13 @@ A local map is an operation that one party performs on its own index without see
 A party is a tensor factor, which other texts call a coordinate, a leg or a mode.
 \Cref{def:parties} gives the general definition, for any number of parties.
 
-The term is standard and comes from quantum information theory.
-There, a tensor in $V_1\otimes V_2\otimes V_3$ is, up to normalisation, a pure quantum state shared by three spatially separated parties.
+The term is standard in quantum information theory, and nothing in these notes depends on physics.
+There, a complex tensor $T$ with $\sum_{x,y,z}|T(x,y,z)|^2=1$ is a \emph{pure quantum state} of three particles, and the parties are laboratories that each hold one particle.
 Restriction is the relation studied there as SLOCC, short for stochastic local operations and classical communication~\cite{DVC00}.
 Work connecting tensors with quantum information uses this language throughout~\cite{VC15,VC17,CZ19,CVZ19,CVZ23}, and ETG adopts it with exactly this meaning~\cite[\S2.1]{ETG}.
-In that dictionary, $\unit q$ is a GHZ state, $W$ is the W state of D\"ur, Vidal and Cirac~\cite{DVC00} and the identity matrix shared by two parties is an EPR pair.
+After rescaling so that the squares of the entries sum to~$1$, physicists call the $2\times2$ identity matrix shared by two parties an \emph{EPR pair}, after Einstein, Podolsky and Rosen~\cite{EPR35}.
+They call $\unit2$ the \emph{GHZ state}, after Greenberger, Horne and Zeilinger~\cite{GHZ89}, and $W$ the \emph{W state}, which D\"ur, Vidal and Cirac introduced~\cite{DVC00}.
+Elsewhere these notes use the names EPR pair and GHZ state only in the dictionary after \cref{sec:below}.
 
 \paragraph{Products and sums.}
 The tensor product $T\otimes T'$ pairs up indices coordinate by coordinate:
@@ -1597,7 +1599,7 @@ Each alternative occurs already for the smallest tensors.
     The centre quantum functional has $F(W)\approx1.8899<2=F(\unit2)$, an obstruction.
     At best $W^{\otimes n}$ restricts to $\unit2^{\otimes0.918n}$, since $\log_21.8899\approx0.918$.
 \end{itemize}
-In quantum information these are conversions between the GHZ state and the W state, and Vrana and Christandl~\cite{VC15} computed both rates.
+Vrana and Christandl~\cite{VC15} computed the rates of both conversions.
 \end{example}
 
 In Strassen's theorem, spectral points play the role of the vector~$y$.
@@ -1877,8 +1879,7 @@ So these two tensors, incomparable for three parties, become restrictions of eac
 In the other direction, a spectral point on $J'$ composed with the merge is a spectral point on~$J$.
 Matrix rank is the only spectral point for two parties (\cref{sec:spectral}), so the spectral points obtained by merging into two groups are exactly the flattening ranks.
 
-In the language of quantum information, $J$ is a set of laboratories, $V_j$ is the state space of the subsystem held in laboratory~$j$ and restriction is SLOCC~\cite{DVC00}.
-Merging parties lets two laboratories act as one.
+In the language of quantum information of \cref{sec:arrays}, where parties are laboratories, merging parties lets two laboratories act as one.
 
 \subsection{The picture in brief}\label{sec:picture}
 This subsection summarises the results of \cref{sec:points,sec:prices,sec:geodesics,sec:flats} before their proofs.
@@ -1913,7 +1914,7 @@ Once the distances are known, the values of $F$ on other tensors are bounded in 
     \midrule
     Unit matrix $\unit q_{ab}$ & $d(a,b)\log_2q$: the distance from $a$ to~$b$.\\
     \addlinespace
-    Network of local tensors joined by $\unit{q_e}$ along edges~$e$ & At most $\sum_ed(e)\log_2q_e$, the total length of the edges (\cref{lem:network}), where $d(e)$ is the distance between the ends of~$e$. Equality holds for the graph tensor itself.\\
+    Network of local tensors joined by unit matrices $\unit{q_{ab}}_{ab}$ along edges~$ab$ & At most $\sum_{ab}d(a,b)\log_2q_{ab}$, the total length of the edges (\cref{lem:network}). Equality holds when there are no local tensors.\\
     \addlinespace
     Unit tensor $\unit q_S$ & $\delta(S)\log_2q$, where $\delta(S)$ lies between the diameter of $S$ and the length of the cheapest tree joining~$S$ (\cref{lem:tree}). In a flat, $\delta(S)$ is the mean width of~$S$.\\
     \addlinespace
@@ -1948,13 +1949,21 @@ Flats behave differently in both respects.
 So the spectral points of ETG differ from all the classical ones, and by Strassen's duality (\cref{sec:duality}), each new spectral point is a new obstruction.
 
 \subsection{Unit matrices and distances}
-For a nonempty set $S$ of parties and $q\ge1$, write $\unit q_S$ for the unit tensor of size $q$ on the parties of~$S$, with nothing at the other parties.
-For $S=\{a,b\}$ with $a\neq b$ this tensor is the identity matrix shared by $a$ and~$b$:
+For a nonempty set $S$ of parties and an integer $q\ge1$, the unit tensor of size $q$ on~$S$ is
 \[
-  \unit q_{ab}=\sum_{s=1}^{q}e_s^{(a)}\otimes e_s^{(b)}.
+  \unit q_S=\sum_{s=1}^{q}\bigotimes_{j\in S}e_s^{(j)},
 \]
-In quantum information $\unit q_{ab}$ is an EPR pair and $\unit q_S$ is a GHZ state on~$S$.
-In the language of graph tensors they are the tensors on a single edge and on a single hyperedge~\cite{CZ19,CVZ19}.
+with nothing at the parties outside~$S$.
+Here, as in \cref{def:parties}, $e_s^{(j)}$ is the $s$th basis vector of~$\K^q$ held by party~$j$.
+For $S=\{a,b\}$ with $a\neq b$, write $\unit q_{ab}$ for~$\unit q_S$.
+The tensor
+\[
+  \unit q_{ab}=\sum_{s=1}^{q}e_s^{(a)}\otimes e_s^{(b)}
+\]
+is the $q\times q$ identity matrix shared by $a$ and~$b$, and we call it a \emph{unit matrix}.
+
+For a graph $G$ with vertex set~$J$ and an integer $q_{ab}\ge1$ for each edge $ab$ of~$G$, the \emph{graph tensor} of $G$ is the product $\bigotimes_{ab}\unit{q_{ab}}_{ab}$ over the edges of~$G$~\cite{CZ19,CVZ19}.
+Products are formed party by party, so in the graph tensor each party holds one index for each edge at it.
 
 A unit matrix moves indices.
 If a tensor $T$ has an index of dimension $q$ held by~$a$, contract that index with the $a$-side of $\unit q_{ab}$.
@@ -2143,8 +2152,8 @@ The metric space of $R_C$ has two points.
   \item \emph{Unit tensors.} $R_C(\unit2_S)$ is $2$ if $S$ meets both sides, and $1$ otherwise.
     So $\delta(S)$ is $1$ or~$0$, which is exactly the length of the cheapest tree joining $S$ in the two-point space.
   \item \emph{Graph tensors.}
-    Edges inside one side contribute rank~$1$, and an edge carrying $\unit{q_e}$ across the cut contributes rank~$q_e$.
-    So a graph tensor has $H=\sum\log_2q_e$ over the edges that cross the cut: a flattening rank measures a graph by a weighted cut.
+    An edge $ab$ inside one side contributes rank~$1$, and an edge $ab$ across the cut contributes rank~$q_{ab}$.
+    So a graph tensor has $H=\sum\log_2q_{ab}$ over the edges $ab$ that cross the cut: a flattening rank measures a graph by a weighted cut.
 \end{itemize}
 
 \begin{example}[Triangles and progressions]\label{ex:cutvalues}
@@ -2802,19 +2811,19 @@ The argument resembles Hadwiger's characterisation~\cite{Had57,Sch14} of mean wi
 Here no invariance is assumed.
 The triangle bound and segment additivity determine the values.
 
-\subsection{A GHZ state versus a network of unit matrices}
+\subsection{A unit tensor versus a network of unit matrices}
 The opening example of ETG compares tensors on a triangle of perimeter~$P$ (\cref{fig:triangle}).
 The graph tensor of the triangle, with $\unit2$ on each edge, has $H=P$.
-The unit tensor $\unit2$ on the three vertices, supported on the triples $(i,i,i)$, has only $H=P/2$.
+The unit tensor $\unit2_S$ on the set $S$ of the three vertices, supported on the triples $(i,i,i)$, has only $H=P/2$.
 
 \begin{figure}[htbp]
   \threepanels{\tripanelwires}{\tripaneltree}{\tripanelshared}
-  \caption{The triangle graph tensor, the best tree and the GHZ state $\unit2_S$ on the vertices $S$ of a unit equilateral triangle, with their values of $H=\log_2F$.}
+  \caption{The triangle graph tensor, the best tree and the unit tensor $\unit2_S$ on the vertices $S$ of a unit equilateral triangle, with their values of $H=\log_2F$.}
   \label{fig:triangle}
 \end{figure}
 
 For the unit equilateral triangle $\delta=3/2$.
-The diameter is~$1$ and the shortest Steiner tree has length $\sqrt3\approx1.73$, so the GHZ state is strictly cheaper than any tree of unit matrices that builds it.
+The diameter is~$1$ and the shortest Steiner tree has length $\sqrt3\approx1.73$, so $\unit2_S$ is strictly cheaper than any tree of unit matrices that builds it.
 
 This example is the first place where the new geometry departs from \cref{sec:points}, where $\delta(S)$ always equalled the length of the cheapest tree.
 The difference grows with the number of parties: for $m$ parties at mutual distance~$1$, $\delta$ is about $\sqrt{2\pi\ln m}$, while every tree joining them has length at least $m/2$.
@@ -2846,7 +2855,7 @@ Flattening ranks were the main example of spectral points before ETG, and \cref{
 Crofton's formula connects the two columns (\cref{sec:randomcut}).
 Each hyperplane in $\R^D$ is a cut of the parties, with its own flattening rank, so one can average $\log_2R_C$ over random hyperplane cuts.
 On unit matrices this average is proportional to $d(a,b)$, and on unit tensors to $\delta(S)$.
-Both sides are additive under tensor products, so the agreement extends to every tensor product of unit tensors: graph tensors, GHZ states and products of these.
+Both sides are additive under tensor products, so the agreement extends to every tensor product of unit tensors $\unit q_S$, graph tensors among them.
 On all of them, the $H$ of a Euclidean spectral point is exactly a rescaled average of $\log_2R_C$ over random cuts.
 
 The Euclidean spectral point is not that average, which is not additive (\cref{sec:randomcut}).
@@ -3403,9 +3412,9 @@ These notes avoid ETG's own vocabulary where a standard term exists.
     \midrule
     party, site & party (\cref{def:parties}), point. Standard in quantum information~\cite{DVC00,VC17}.\\
     \addlinespace
-    wire $E_{ab}(q)$ & unit matrix $\unit q_{ab}$: an EPR pair and an edge of a graph tensor~\cite{CZ19,CVZ19}.\\
+    wire $E_{ab}(q)$ & unit matrix $\unit q_{ab}$, the graph tensor of one edge~\cite{CZ19,CVZ19}. For $q=2$, an EPR pair (\cref{sec:arrays}).\\
     \addlinespace
-    shared label, diagonal $\Delta_S(q)$ & unit tensor $\unit q_S$: a GHZ state on~$S$~\cite{VC17} and a hyperedge of a hypergraph tensor~\cite{CZ19}.\\
+    shared label, diagonal $\Delta_S(q)$ & unit tensor $\unit q_S$, a hyperedge of a hypergraph tensor~\cite{CZ19}. For $q=2$, a GHZ state on~$S$~\cite{VC17}.\\
     \addlinespace
     price $H(T)$ & $H(T)=\log_2F(T)$.\\
     \addlinespace
@@ -3511,12 +3520,14 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \bibitem[Ede04]{Ede04} Y.~Edel, \href{https://doi.org/10.1023/A:1027365901231}{Extensions of generalized product caps}, \emph{Des.\ Codes Cryptogr.}\ 31 (2004), 5--14.
 \bibitem[EG17]{EG} J.~S.~Ellenberg and D.~Gijswijt, \href{https://arxiv.org/abs/1605.09223}{On large subsets of $\F_q^n$ with no three-term arithmetic progression}, \emph{Ann.\ of Math.}\ (2) 185 (2017), 339--343.
 \bibitem[Ege31]{Ege31} J.~Egerv\'ary, Matrixok kombinatorius tulajdons\'agair\'ol, \emph{Mat.\ Fiz.\ Lapok} 38 (1931), 16--28.
+\bibitem[EPR35]{EPR35} A.~Einstein, B.~Podolsky and N.~Rosen, \href{https://doi.org/10.1103/PhysRev.47.777}{Can quantum-mechanical description of physical reality be considered complete?}, \emph{Phys.\ Rev.}\ 47 (1935), 777--780.
 \bibitem[ER60]{ER60} P.~Erd\H{o}s and R.~Rado, Intersection theorems for systems of sets, \emph{J.\ London Math.\ Soc.}\ 35 (1960), 85--90.
 \bibitem[ES78]{ES78} P.~Erd\H{o}s and E.~Szemer\'edi, Combinatorial properties of systems of sets, \emph{J.\ Combin.\ Theory Ser.\ A} 24 (1978), 308--313.
 \bibitem[ETG]{ETG} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Euclidean geometry in the asymptotic spectrum of tensors}, preprint, November 24, 2026.
 \bibitem[Far02]{Far02} J.~Farkas, Theorie der einfachen Ungleichungen, \emph{J.\ Reine Angew.\ Math.}\ 124 (1902), 1--27.
 \bibitem[Fek23]{Fek23} M.~Fekete, \"Uber die Verteilung der Wurzeln bei gewissen algebraischen Gleichungen mit ganzzahligen Koeffizienten, \emph{Math.\ Z.}\ 17 (1923), 228--249.
 \bibitem[Fri21]{Fri21} T.~Fritz, A generalization of Strassen's Positivstellensatz, \emph{Comm.\ Algebra} 49 (2021), 482--499.
+\bibitem[GHZ89]{GHZ89} D.~M.~Greenberger, M.~A.~Horne and A.~Zeilinger, \href{https://arxiv.org/abs/0712.0921}{Going beyond Bell's theorem}, in \emph{Bell's Theorem, Quantum Theory and Conceptions of the Universe} (M.~Kafatos, ed.), Kluwer, Dordrecht, 1989, 69--72.
 \bibitem[GS89]{GS} Y.~Gurevich and S.~Shelah, \href{https://doi.org/10.1007/3-540-51237-3_10}{Nearly linear time}, in \emph{Logic at Botik '89}, Lecture Notes in Comput.\ Sci.\ 363, Springer, 1989, 108--118.
 \bibitem[GW11]{GW11} W.~T.~Gowers and J.~Wolf, \href{https://arxiv.org/abs/1002.2208}{Linear forms and higher-degree uniformity for functions on $\F_p^n$}, \emph{Geom.\ Funct.\ Anal.}\ 21 (2011), 36--69.
 \bibitem[Had57]{Had57} H.~Hadwiger, \emph{Vorlesungen \"uber Inhalt, Oberfl\"ache und Isoperimetrie}, Springer, 1957.
