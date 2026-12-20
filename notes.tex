@@ -462,6 +462,52 @@
   \centering
   \ifmobile \partitionA\par\bigskip\partitionB\par
   \else \partitionA\hspace{2.2em}\partitionB\par\fi}
+
+% --- The price delta(S) of a shared bit: a star and a flat ---
+\newcommand{\deltastarpanel}{%
+\begin{tikzpicture}[font=\footnotesize,baseline=(base)]
+  \coordinate (base) at (0,-2.1);
+  \node[font=\footnotesize\bfseries] at (0,2.55) {Support functional};
+  \begin{scope}[shift={(0,0.62)}]
+    \coordinate (o) at (0,0);
+    \coordinate (a) at (145:1.5);
+    \coordinate (b) at (35:1.1);
+    \coordinate (c) at (255:1.25);
+    \coordinate (p) at (335:1.55);
+    \draw[edgecol, line width=0.6pt] (o) -- (p);
+    \foreach \v in {a,b,c} \draw[acc, line width=1.2pt] (o) -- (\v);
+    \draw[draw=quiet, fill=white, line width=0.5pt] (o) circle (1.4pt);
+    \foreach \v/\pos in {a/left, b/right, c/below, p/right}
+      \fill (\v) circle (1.5pt) node[\pos] {$\v$};
+    \node at ([shift={(55:0.25)}]145:0.78) {$\theta_a$};
+    \node at ([shift={(125:0.24)}]35:0.6) {$\theta_b$};
+    \node at ([shift={(345:0.25)}]255:0.66) {$\theta_c$};
+    \node[quiet] at ([shift={(65:0.24)}]335:0.85) {$\theta_p$};
+  \end{scope}
+  \node at (0,-1.22) {$d(a,b)=\theta_a+\theta_b$};
+  \node at (0,-1.62) {$\delta(\{a,b,c\})=\theta_a+\theta_b+\theta_c$};
+\end{tikzpicture}}
+\newcommand{\deltaflatpanel}{%
+\begin{tikzpicture}[font=\footnotesize,baseline=(base)]
+  \coordinate (base) at (0,-2.1);
+  \node[font=\footnotesize\bfseries] at (0.36,2.55) {Unit square in a flat};
+  \begin{scope}[rotate=25]
+    \coordinate (a1) at (0,0); \coordinate (a2) at (1.5,0);
+    \coordinate (a3) at (1.5,1.5); \coordinate (a4) at (0,1.5);
+    \coordinate (s1) at (0.75,0.433); \coordinate (s2) at (0.75,1.067);
+    \fill[acc!9] (a1) -- (a2) -- (a3) -- (a4) -- cycle;
+    \draw[edgecol, line width=0.5pt] (a1) -- (a2) -- (a3) -- (a4) -- cycle;
+    \draw[dashed, line width=0.6pt] (a1) -- (s1) -- (a2) (s1) -- (s2) (a4) -- (s2) -- (a3);
+  \end{scope}
+  \foreach \v in {a1,a2,a3,a4} \draw[quiet, dotted, line width=0.6pt] (\v) -- (\v |- 0,-0.5);
+  \draw[acc, line width=1.4pt] (a4 |- 0,-0.5) -- (a2 |- 0,-0.5);
+  \node[acc] at (0.36,-0.75) {shadow};
+  \foreach \v/\pos/\lab in {a1/below left/{a_1}, a2/right/{a_2}, a3/above/{a_3}, a4/left/{a_4}}
+    \fill (\v) circle (1.5pt) node[\pos] {$\lab$};
+  \node at (0.36,-1.22) {$\delta(S)=2$};
+  \node at (0.36,-1.62) {shortest tree (dashed)};
+  \node at (0.36,-2.02) {$1+\sqrt3\approx2.73$};
+\end{tikzpicture}}
 % ---- end figs ----
 
 \ifmobile
@@ -1353,7 +1399,7 @@ This computation is the Ellenberg--Gijswijt bound~\cite{EG} in the language of s
 The polynomial method chose a good basis, and the Chernoff estimate of \cref{sec:capsets} was this entropy maximisation.
 Since $\Qt(T_1)=\Gamma$, no basis can do better.
 
-\subsection{Quantum functionals}
+\subsection{Quantum functionals}\label{sec:quantum}
 Support functionals depend on a choice of basis.
 Outside oblique tensors it was long unknown whether they are spectral points, a question that Strassen asked in 1991~\cite{Str91}.
 Over~$\C$ there is a construction that uses no basis at all.
@@ -2176,8 +2222,41 @@ What remains is the unit tensor $\unit2$ on all vertices of the tree, and the ve
 By multiplicativity the graph tensor has value $\prod_{ab}2^{d(a,b)}$ over the edges.
 \end{proof}
 
-For the star metric of \cref{sec:threeparties} and $|S|\ge2$, $\delta(S)=\theta(S)=\sum_{a\in S}\theta_a$, the length of the star joining $S$ through its centre.
+\paragraph{What $\delta(S)$ measures.}
+The unit tensor $\unit2_S$ is one bit known to every party of~$S$, so $\delta(S)$ is the price of a bit shared by~$S$.
+\Cref{lem:tree} compares this price with wires.
+The shared bit restricts to a wire between any two parties of~$S$, so it costs at least the longest such wire.
+A tree of wires carries one bit to all of~$S$, so the shared bit costs at most the length of any such tree.
+\Cref{fig:delta} shows two cases that place $\delta(S)$ differently between these bounds.
+
+\begin{figure}[htbp]
+  \centering
+  \deltastarpanel\hspace{\ifmobile0.3cm\else1.6cm\fi}\deltaflatpanel
+  \caption{The price $\delta(S)$ of a bit shared by the parties of a set~$S$.
+  Left: a support functional puts the parties at the leaves of a star, and $\delta(S)$ is the total length of the legs of~$S$, drawn in blue for $S=\{a,b,c\}$.
+  Right: for the corners of a unit square in a flat, $\delta(S)$ is the mean width~$2$, the scaled average length of the shadow, and every tree joining the corners is longer.}
+  \label{fig:delta}
+\end{figure}
+
+The support functional $\zeta^\theta$ of \cref{sec:supportW} charges each party $a$ the weight $\theta_a$ for every bit of entropy at~$a$.
+For $|S|\ge2$, the bit shared by $S$ puts one bit of entropy at each party of~$S$, so
+\[
+  \delta(S)=\theta(S)=\sum_{a\in S}\theta_a.
+\]
+In particular $d(a,b)=\theta_a+\theta_b$, as in \cref{sec:threeparties}.
+Geometrically, the parties sit at the leaves of a star with a leg of length $\theta_a$ to each party~$a$, and $\theta(S)$ is the length of the star joining $S$ through its centre.
+So for a support functional a shared bit costs exactly the length of a tree.
+The quantum functionals of \cref{sec:quantum} give the same star, and \cref{sec:insert} adds its centre as a party, at distance $\theta_a$ from each~$a$.
 \Cref{sec:flatcuts} shows that flattening ranks also have $\delta(S)$ equal to the length of the cheapest tree.
+
+In a flat, a shared bit can cost less than every tree joining~$S$.
+There $\delta(S)$ is the mean width of~$S$: the length of the shadow of $S$ on a line through the origin, averaged over all directions of the line and scaled so that a segment has its own length (\cref{thm:meanwidth}).
+For the four corners of a unit square, $\delta(S)=2$, strictly between the diameter $\sqrt2\approx1.41$ and the shortest tree $1+\sqrt3\approx2.73$.
+
+Later sections use $\delta(S)$ in three ways.
+\Cref{sec:spaces} rescales a spectral point by $\delta(S)$ to pass from $S$ to larger sets of parties.
+\Cref{lem:sums} charges $\delta(S)\log_2m$ for the parties of $S$ to agree on one of $m$ alternatives.
+\Cref{sec:flats} prices a copy of an index given to a new party $p$ by $\delta(S\cup\{p\})-\delta(S)$ and proves that $\delta(S)$ is the mean width in a flat.
 
 \subsection{Flattening ranks: the geometry of a cut}\label{sec:flatcuts}
 For many parties, a flattening rank is attached to a cut: \cref{def:flattening} defines $R_C$ for every set $C$ of parties with $\varnothing\neq C\subsetneq J$.
@@ -2350,6 +2429,7 @@ ETG calls such a structure a spectral space, and we say \emph{metric space of pa
 The factor $\delta(S)$ makes the numbers $H$ independent of the finite set of parties on which they are computed.
 A spectral point $F$ on a large set~$J$, evaluated on tensors on a subset $S\subseteq J$, gives $\unit q_S$ the value $q^{\delta(S)}$ rather than~$q$.
 Raising it to the power $1/\delta(S)$ restores the normalisation on~$S$.
+So $F_S$ measures prices on $S$ in units of $\delta(S)$, the price of a bit shared by all of~$S$ (\cref{fig:delta}).
 
 \begin{example}
 Take $S=\{a,b\}$.
