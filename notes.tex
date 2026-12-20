@@ -843,7 +843,7 @@ In words, $T'\le T$ when the three coordinates can turn $T$ into $T'$, each by i
 Restriction is the three-dimensional version of row and column operations.
 The matrices $\varphi_j$ may have any sizes, so $T'$ may have smaller or larger index sets than~$T$.
 Local maps compose, so $\le$ is reflexive and transitive.
-Three special cases of restriction occur most often.
+Four special cases of restriction occur most often.
 \begin{itemize}
   \item \textbf{Changing bases} in each coordinate.
     The cap set proof did this when it expanded $\mathbf 1[x+y+z=0]$ in monomials.
@@ -851,6 +851,17 @@ Three special cases of restriction occur most often.
     Restricting $T$ to a box $X'\times Y'\times Z'$, as for cap sets, uses coordinate projections as $\varphi_1$, $\varphi_2$ and~$\varphi_3$.
   \item \textbf{Merging, scaling or killing indices.}
     A map may send two basis vectors to the same vector, or a vector to zero.
+  \item \textbf{Discarding a coordinate.}
+    A matrix $\varphi_3$ with a single row is a linear map $\K^Z\to\K$, called a \emph{covector}.
+    Applying it leaves the third coordinate with one index value, so the result is the matrix
+    \[
+      T'(x,y)=\sum_{z\in Z}\varphi_3(z)\,T(x,y,z).
+    \]
+    The covector $e_z^*$, which sends $e_z$ to~$1$ and every other basis vector to~$0$, keeps the slice at~$z$.
+    The covector $e_s\mapsto1$, which sends every basis vector to~$1$, adds up all the slices.
+    For example, $e_s\mapsto1$ turns $\unit2$ into the $2\times2$ identity matrix, because $\sum_z\mathbf 1[x=y=z]=\mathbf 1[x=y]$.
+    The covector $e_0^*$ turns $W$ into its slice $\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$.
+    The other two coordinates can be discarded in the same way.
 \end{itemize}
 For a matrix $M$ of rank~$r$, Gaussian elimination gives $M\le I_r$ and $I_r\le M$, where $I_r$ is the $r\times r$ identity matrix.
 A restriction $\varphi_1M\varphi_2^{\mathsf T}$ of $M$ has rank at most $\rank M$.
@@ -1823,8 +1834,8 @@ The spectral points that match any finite subfamily form a nonempty closed set, 
 So the existence of a spectral point becomes a family of checks, one for each restriction that might contradict the targets.
 ETG's proof of \cref{thm:extension}, which adds a new party $p$ to a metric space of parties, is the main example.
 The parties are $J\cup\{p\}$, and the targets are the old values on $J$ together with the prescribed lengths of the new unit matrices at~$p$.
-A restriction that might contradict them is tested by contracting the leg at $p$ with a covector.
-The contraction turns it into a restriction among old tensors, whose values are known.
+A restriction that might contradict them is tested by letting $p$ apply a covector (\cref{sec:arrays}), which leaves $p$ with a single index value.
+The covector turns the restriction into one among old tensors, whose values are known.
 
 \begin{corollary}[Changing the field, ETG's Lemma~2.3]\label{cor:field}
 Let $\K$ be a subfield of a field~$\mathbb L$.
@@ -2066,7 +2077,9 @@ $d$ is a pseudometric with values in $[0,1]$.
 \end{lemma}
 
 \begin{proof}
-The parties outside $\{a,b\}$ can apply the covector that sends both basis vectors to~$1$, which turns the unit tensor $\unit2_J$ into $\unit2_{ab}$.
+Let each party outside $\{a,b\}$ apply the covector $e_s\mapsto1$ of \cref{sec:arrays}, which sums the array over the index of that party.
+The unit tensor $\unit2_J$ has entry~$1$ exactly when all its indices are equal, so the sums leave entry~$1$ exactly when the indices of $a$ and $b$ are equal.
+So the covectors turn $\unit2_J$ into $\unit2_{ab}$.
 Also $\unit1\le\unit2_{ab}$, so $1\le F(\unit2_{ab})\le F(\unit2_J)=2$.
 
 For the triangle inequality, let $b$ apply the map $e_s\otimes e_t\mapsto[s=t]$ to the two indices it holds.
@@ -2116,7 +2129,7 @@ Either way, the distances alone bound $F$ on every tensor.
 \paragraph{Unit matrices detect correlation, which gives lower bounds.}
 If $\unit q_{ab}\le T$, monotonicity gives $H(T)\ge d(a,b)\log_2q$.
 Many tensors restrict to unit matrices.
-The unit tensor $\unit2_S$ on a set $S$ containing $a$ and $b$ restricts to $\unit2_{ab}$ when the other parties of $S$ apply the covector that sends both basis vectors to~$1$.
+The unit tensor $\unit2_S$ on a set $S$ containing $a$ and $b$ restricts to $\unit2_{ab}$ when the other parties of $S$ apply the covector $e_s\mapsto1$.
 The tensor $W$ restricts to a unit matrix between any two of its parties (\cref{ex:wunit}).
 So distances also bound $F$ from below, on every tensor that restricts to a unit matrix between two parties.
 
@@ -2156,7 +2169,7 @@ By the computations above, that spectral point would be none of the explicit one
 Take three parties $a$, $b$ and $c$, the tensor~$W$ and the perimeter $P$ of the triangle of parties.
 \begin{itemize}
   \item \emph{Lower bound.}
-    If $c$ applies $e_0^*$, what remains is $e_1\otimes e_0+e_0\otimes e_1$ on $a$ and~$b$.
+    If $c$ applies the covector $e_0^*$, which keeps the slice at~$0$, what remains is $e_1\otimes e_0+e_0\otimes e_1$ on $a$ and~$b$.
     This tensor becomes $\unit2_{ab}$ after $b$ swaps its two basis vectors.
     So $\unit2_{ab}\le W$, and likewise for the other two pairs.
     Hence $H(W)$ is at least the longest side.
