@@ -103,6 +103,7 @@
   ebox/.style={draw=acc, fill=acc!12, rounded corners=2.5pt, line width=0.8pt},
   arr/.style={draw=edgecol, line width=0.5pt, -{Stealth[length=3.4pt,width=2.8pt]}},
   ln/.style={draw=edgecol, line width=0.5pt},
+  nbox/.style={draw=edgecol, dashed, rounded corners=2.5pt, line width=0.5pt},
 }
 
 % --- Roadmap, print layout (after the original graph) ---
@@ -146,11 +147,16 @@
     {\draw[rbox] (\x-64,704) rectangle (\x+64,744); \node[font=\figsmall] at (\x,724) {\lab};}
   \draw[rbox] (24,784) rectangle (160,824); \node[font=\figsmall] at (92,804) {$p$-adic Schanuel};
   \draw[rbox] (24,864) rectangle (240,904); \node[font=\figsmall] at (132,884) {Leopoldt, Gross--Kuz'min};
+  % added: preprints of 19 December 2026
+  \draw[arr,dashed] (540,480) -- (540,496) -- (752,496) -- (752,818) -- (736,818);
+  \draw[arr,dashed] (470,648) -- (470,664) -- (596,664) -- (596,790);
+  \draw[nbox] (436,790) rectangle (736,846);
+  \node[align=flush center] at (586,818) {\textbf{BSD rank over $\Q$}\\[-1pt]{\scriptsize\color{quiet}preprints of 19 December 2026}};
 \end{tikzpicture}}
 
 % --- Roadmap, phone layout ---
 \newcommand{\roadmapmobile}{%
-\begin{tikzpicture}[x=0.225mm,y=-0.225mm,font=\figtiny]
+\begin{tikzpicture}[x=0.225mm,y=-0.217mm,font=\figtiny]
   \draw[arr] (98,56) |- (170,70) -- (170,84);
   \draw[arr] (262,56) |- (190,70) -- (190,84);
   \draw[arr] (180,132) -- (180,152);
@@ -166,7 +172,7 @@
   \foreach \y in {521,565,609,653} \draw[arr] (26,\y) -- (36,\y);
   \draw[arr] (136,521) -- (150,521);
   \draw[arr] (197,536) -- (197,556);
-  \draw[arr] (290,480) -- (290,506);
+  \draw[arr] (299,480) -- (299,506);
   \draw[ibox] (20,8) rectangle (176,56);
   \node[align=flush center] at (98,32) {\textbf{Succinct Cook--Levin}\\[-1pt]Gurevich--Shelah NRAM};
   \draw[ibox] (184,8) rectangle (340,56);
@@ -188,7 +194,12 @@
     {\draw[rbox] (36,\y-15) rectangle (136,\y+15); \node at (86,\y) {\lab};}
   \draw[rbox] (150,506) rectangle (244,536); \node at (197,521) {$p$-adic Schanuel};
   \draw[rbox] (150,556) rectangle (244,596); \node[align=flush center] at (197,576) {Leopoldt,\\[-1pt]Gross--Kuz'min};
-  \draw[rbox] (250,506) rectangle (330,536); \node at (290,521) {abc};
+  \draw[rbox] (264,506) rectangle (334,536); \node at (299,521) {abc};
+  % added: preprints of 19 December 2026
+  \draw[arr,dashed] (312,346) -- (312,357) -- (355,357) -- (355,640) -- (340,640);
+  \draw[arr,dashed] (222,480) -- (222,493) -- (254,493) -- (254,616);
+  \draw[nbox] (160,616) rectangle (340,664);
+  \node[align=flush center] at (250,640) {\textbf{BSD rank over $\Q$}\\[-1pt]{\color{quiet}preprints of 19 December 2026}};
 \end{tikzpicture}}
 \newcommand{\roadmapfigure}{\ifmobile\roadmapmobile\else\roadmapprint\fi}
 
@@ -479,13 +490,14 @@ Its main theorem is that every finite set of points in a Euclidean space arises 
 \begin{figure}[htbp]
   \centering
   \roadmapfigure
-  \caption{The dependency graph posted by Ryan Williams on 13 December 2026, redrawn.
+  \caption{Ryan Williams's dependency graph of 13 December 2026, redrawn, with dashed additions from preprints of 19 December 2026.
   Arrows point from a result to the results that use it.
-  These notes cover the two complexity-theoretic inputs (orange) and ETG (blue).}
+  These notes cover the orange and blue boxes.}
   \label{fig:roadmap}
 \end{figure}
 
-The two long arrows at the sides go from the complexity-theoretic inputs directly to arithmetic tensor geometry~\cite{ATG}, whose proof adapts ETG's existence proof to an arithmetic setting.
+The two long arrows from the top go from the complexity-theoretic inputs directly to arithmetic tensor geometry~\cite{ATG}, whose proof adapts ETG's existence proof to an arithmetic setting.
+The dashed box is the rank part of the conjecture of Birch and Swinnerton-Dyer over~$\Q$, which preprints of 19 December 2026 claim to prove with ATG (\cref{sec:atg}).
 The sections cover the following.
 \begin{enumerate}
   \item Sections \ref{sec:capsets} and~\ref{sec:beyond} prove the cap set bound with slice rank and apply the same argument to tri-coloured sum-free sets and to sunflowers.
@@ -3403,7 +3415,7 @@ The published bounds before these preprints were as follows.
 \end{itemize}
 Each claim in the applications list goes far beyond these bounds.
 
-\subsection{Arithmetic tensor geometry and the two long arrows}
+\subsection{Arithmetic tensor geometry and the two long arrows}\label{sec:atg}
 Arithmetic tensor geometry~\cite{ATG} is a preprint dated 9 December 2026.
 It asks how accurately an algebraic tensor can reproduce unit tensors at one embedding of a number field, when it has simple approximations at other places.
 
@@ -3426,6 +3438,16 @@ The two long arrows from the top come from the proof of ATG, which reruns the di
 Below ATG sit the adelic comparison for Hodge filtrations and then the number-theoretic claims: monodromy of periods, the extended Riemann hypothesis for Dedekind zeta functions and Vojta's conjecture with strong Bombieri--Lang.
 Further down are Schanuel's conjecture, its $p$-adic form, algebraic independence of odd zeta values, Mumford--Tate, effective Zilber--Pink, abc and the Leopoldt and Gross--Kuz'min conjectures.
 Each has its own preprint~\cite{OAINT}.
+
+The dashed box in \cref{fig:roadmap} records preprints of 19 December 2026.
+The main one claims the rank part of the conjecture of Birch and Swinnerton-Dyer~\cite[Theorem~1.1]{OAIBSD}.
+The claim is that for every elliptic curve $E$ over~$\Q$, the rank of the group $E(\Q)$ of rational points equals the order of vanishing of the $L$-function $L(E,s)$ at $s=1$.
+The leading coefficient of $L(E,s)$ at $s=1$ is not determined in general.
+The proof relies on constructions from two companion preprints, on the Riemann hypothesis for the symmetric powers of~$E$~\cite{OAIRHE} and on finiteness of Tate--Shafarevich groups~\cite{OAISha}, though not on that finiteness itself.
+These constructions use Theorem~5.8 of ATG and Theorem~1.3 of a simultaneous adelic comparison posted on 14 December 2026~\cite{OAISAC}.
+Theorem~5.8 of ATG is the existence of Euclidean flats for its modular comparison, and its proof is the part of ATG that uses the two long arrows.
+The extended Riemann hypothesis for Dedekind zeta functions enters through the preprint on symmetric powers~\cite[\S1]{OAIBSD}.
+A fourth preprint of the same day uses ATG to claim the Tate conjecture for divisors in positive characteristic, and from it the full conjecture of Birch and Swinnerton-Dyer over global function fields~\cite{OAITate}.
 These claims are far from extremal combinatorics and beyond the scope of these notes.
 
 % ===============================================================
@@ -3590,12 +3612,17 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \bibitem[Nor19]{Nor19} S.~Norin, \href{https://doi.org/10.1017/fms.2019.47}{A distribution on triples with maximum entropy marginal}, \emph{Forum Math.\ Sigma} 7 (2019), e46.
 \bibitem[NS17]{NS} E.~Naslund and W.~Sawin, \href{https://arxiv.org/abs/1606.09575}{Upper bounds for sunflower-free sets}, \emph{Forum Math.\ Sigma} 5 (2017), e15.
 \bibitem[OAI-ATG]{ATG} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}, preprint dated December 9, 2026.
+\bibitem[OAI-BSD]{OAIBSD} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026}{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over~$\Q$}, preprint, December 19, 2026.
 \bibitem[OAI-FT]{OAIFT} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026}{The logarithmic exponent of finite Fourier transforms}, preprint, November 24, 2026.
 \bibitem[OAI-HC]{OAIHC} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026}{Circuit lower bounds for Hamiltonian cycle and the permanent}, preprint, November 24, 2026.
 \bibitem[OAI-Int]{OAIInt} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026}{The logarithmic exponent of integer multiplication on tapes}, preprint, November 24, 2026.
 \bibitem[OAI-MM]{OAIMM} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026}{The matrix multiplication exponent is nine fourths}, preprint, November 24, 2026.
 \bibitem[OAI-NT]{OAINT} OpenAI, \href{https://github.com/openai/math/tree/main/preprints}{Eleven number-theory preprints} (adelic comparison, monodromy of periods, extended Riemann hypothesis, Vojta and Bombieri--Lang, Schanuel, $p$-adic Schanuel, odd zeta values, Mumford--Tate, effective Zilber--Pink, abc, Leopoldt and Gross--Kuz'min), December 11, 2026.
+\bibitem[OAI-RHE]{OAIRHE} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026}{The Riemann hypothesis for elliptic curves over~$\Q$ and their symmetric powers}, preprint, December 19, 2026.
+\bibitem[OAI-SAC]{OAISAC} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{Simultaneous adelic comparison and arithmetic tensor geometry}, preprint, December 14, 2026.
+\bibitem[OAI-Sha]{OAISha} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026}{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields}, preprint, December 19, 2026.
 \bibitem[OAI-Sun]{OAISun} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026}{An exponential bound for sunflowers}, preprint, November 24, 2026.
+\bibitem[OAI-Tate]{OAITate} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026}{The Tate conjecture for divisors in positive characteristic}, preprint, December 19, 2026.
 \bibitem[OAI-VP]{OAIVP} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026}{Paths, trees and grids separate Valiant's hierarchy}, preprint, November 24, 2026.
 \bibitem[Peb18]{Peb18} L.~Pebody, \href{https://arxiv.org/abs/1608.05740}{Proof of a conjecture of Kleinberg--Sawin--Speyer}, \emph{Discrete Anal.}\ 2018:13.
 \bibitem[PF79]{PF79} N.~Pippenger and M.~J.~Fischer, Relations among complexity measures, \emph{J.\ ACM} 26 (1979), 361--381.
