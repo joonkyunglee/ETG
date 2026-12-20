@@ -1911,8 +1911,8 @@ Different spectral points turn the same $J$ into different spaces.
 A flattening rank across a cut puts each side of the cut at a single point, at distance~$1$ from the other side.
 The centre support functional makes three parties an equilateral triangle with side~$2/3$.
 
-When the parties are points of~$\R^D$, write $\|x\|=(x_1^2+\dots+x_D^2)^{1/2}$.
-We say that $F$ gives them \emph{Euclidean distances} if $d_F(a,b)$ is a fixed positive multiple of $\|a-b\|$ for all parties $a$ and~$b$.
+When $J$ is a finite subset of~$\R^D$, so that each party is a point, write $\|x\|=(x_1^2+\dots+x_D^2)^{1/2}$.
+We say that $F$ gives the parties \emph{Euclidean distances} if $d_F(a,b)$ is a fixed positive multiple of $\|a-b\|$ for all parties $a$ and~$b$.
 The multiple is needed because $d_F\le1$ (\cref{lem:pseudometric}).
 For instance, the centre support functional gives Euclidean distances to the three corners of an equilateral triangle in~$\R^2$.
 No flattening rank, support functional or quantum functional gives Euclidean distances to the four corners of a square (\cref{sec:threepoints}).
@@ -1935,7 +1935,7 @@ Once the distances are known, the values of $F$ on other tensors are bounded in 
     \addlinespace
     Network of local tensors joined by unit matrices $\unit{q_{ab}}_{ab}$ along edges~$ab$ & At most $\sum_{ab}d(a,b)\log_2q_{ab}$, the total length of the edges (\cref{lem:network}). Equality holds when there are no local tensors.\\
     \addlinespace
-    Unit tensor $\unit q_S$ & $\delta(S)\log_2q$, where $\delta(S)$ lies between the diameter of $S$ and the length of the cheapest tree joining~$S$ (\cref{lem:tree}). In a flat, $\delta(S)$ is the mean width of~$S$.\\
+    Unit tensor $\unit q_S$ & $\delta(S)\log_2q$, where $\delta(S)$ lies between the diameter of $S$ and the length of the cheapest tree joining~$S$ (\cref{lem:tree}).\\
     \addlinespace
     Any tensor, with one index of dimension $q$ moved from $a$ to~$b$ & $H$ changes by at most $d(a,b)\log_2q$ (\cref{lem:move}).\\
     \bottomrule
@@ -1944,17 +1944,27 @@ Once the distances are known, the values of $F$ on other tensors are bounded in 
   \label{tab:picture}
 \end{center}
 
+\paragraph{Infinitely many parties.}
+A spectral point is defined on a finite set of parties, so $d_F$ is a distance between finitely many parties.
+To place parties at all points of~$\R^D$, ETG assigns one number $H(T)$ to every tensor $T$ on a finite set of parties, the same number on every larger set.
+For tensors on a finite set $S$ of at least two parties, $H$ must be a positive multiple of $\log_2F_S$, for one spectral point $F_S$ on~$S$.
+The multiple is $\delta(S)=H(\unit2_S)$, because $F_S(\unit2_S)=2$.
+So the spectral points fit together: if $S\subseteq S'$ and $T$ is a tensor on~$S$, then $\delta(S)\log_2F_S(T)=\delta(S')\log_2F_{S'}(T)$.
+The distance $d(a,b)=H(\unit2_{ab})$ is then defined for all distinct parties $a$ and~$b$, and it equals $\delta(S)\,d_{F_S}(a,b)$ for every finite set $S$ containing $a$ and~$b$.
+\Cref{sec:spaces} gives the precise definition, under the name \emph{metric space of parties}.
+A \emph{flat} of dimension~$D$ is a set of parties identified with the points of~$\R^D$ so that $d(a,b)=\|a-b\|$.
+On each finite set $S$ in a flat, $F_S$ then gives Euclidean distances, with the multiple $1/\delta(S)$.
+
 \paragraph{Which spaces occur.}
-ETG's theorems say which metric spaces arise in this way.
+ETG's theorems say which metric spaces of parties occur.
 \begin{itemize}
   \item They can be made geodesic: a new party can always be inserted between two others (\cref{thm:extension}).
     Geodesics are defined in \cref{sec:geodesicbg}.
   \item They are nonpositively curved: complete geodesic ones are CAT(0) (\cref{thm:curvature}).
     So their triangles are at least as thin as Euclidean ones, and \cref{sec:catzero} gives the definition.
-  \item Copies of~$\R^D$ with the distances $d(a,b)=\|a-b\|$, called flats, occur for every~$D$ (\cref{sec:existence}).
+  \item Over every field, flats occur in every dimension~$D$ (\cref{sec:existence}).
     In a flat, $\delta(S)$ is the mean width of~$S$ (\cref{thm:meanwidth}).
 \end{itemize}
-Infinitely many parties are allowed, provided every finite set of them carries a consistent spectral point (\cref{sec:spaces}), so all of $\R^D$ can be a space of parties.
 
 \paragraph{What is new.}
 The classical spectral points, namely flattening ranks, support functionals and quantum functionals, give only cut metrics, with two points at distance~$1$, and star metrics, with distances $\theta_a+\theta_b$.
@@ -2708,7 +2718,7 @@ Four points with the six distances of a Euclidean rectangle span a flat rectangl
 % ===============================================================
 \section{Euclidean flats and mean width}\label{sec:flats}
 
-A \emph{flat} of dimension $D$ in a metric space is an isometric copy of~$\R^D$~\cite{BH99}.
+As in \cref{sec:picture}, a flat of dimension $D$ is an isometric copy of~$\R^D$~\cite{BH99}.
 This section shows that if a metric space of parties contains a flat, then $\delta(S)$ is the mean width of $S$ for every finite set $S$ in the flat.
 
 \subsection{Mean width}
