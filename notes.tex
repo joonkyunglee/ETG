@@ -528,9 +528,9 @@
 \addcontentsline{toc}{section}{Roadmap}
 
 These notes explain Euclidean tensor geometry~\cite{ETG}, abbreviated ETG, and the two results from complexity theory that its main proof uses.
-ETG studies Strassen's spectral points, the functions on tensors that are monotone, additive and multiplicative (\cref{sec:spectral}).
-ETG shows that each spectral point turns the factors of a tensor product into the points of a pseudometric space.
-Its main theorem is that every finite set of points in a Euclidean space arises in this way, up to scaling.
+ETG studies Strassen's spectral points, real functions on tensors with four properties defined in \cref{sec:spectral}.
+ETG shows that each spectral point gives a distance between any two factors of a tensor product.
+Its main theorem is that the distances between the points of any finite subset of~$\R^D$ arise in this way, up to scaling.
 \Cref{fig:roadmap} places ETG and its two inputs in a dependency graph of recent preprints.
 
 \begin{figure}[htbp]
@@ -549,12 +549,12 @@ The sections cover the following.
   \item Sections \ref{sec:capsets} and~\ref{sec:beyond} prove the cap set bound with slice rank and apply the same argument to tri-coloured sum-free sets and to sunflowers.
   \item Sections \ref{sec:arrays}--\ref{sec:duality} define the rank and the subrank of a tensor and their growth rates along tensor powers.
     They introduce spectral points and Strassen's duality theorem, which says that the two growth rates are the maximum and the minimum of the spectral points.
-    \Cref{sec:duality} also lists where ETG uses duality.
-  \item Sections \ref{sec:points}--\ref{sec:flats} define the metric space of a spectral point and prove ETG's geometric results.
-    These spaces are nonpositively curved, and on their Euclidean parts the values of a spectral point on diagonal tensors are mean widths.
+  \item Sections \ref{sec:points}--\ref{sec:flats} define the distances of a spectral point and prove ETG's geometric results.
+    Triangles in these spaces are no fatter than triangles in the plane.
+    On copies of~$\R^D$, the values of a spectral point on unit tensors, the analogues of identity matrices with more than two factors, are mean widths, averages of widths over all directions.
     \Cref{sec:picture} summarises these results on one page.
   \item \Cref{sec:complexity} explains the two inputs: succinct Cook--Levin with the Gurevich--Shelah theorem, and diagonalisation with Kleene's recursion theorem.
-  \item \Cref{sec:existence} sketches how the two inputs prove that Euclidean spaces of every dimension occur.
+  \item \Cref{sec:existence} sketches how the two inputs prove that copies of~$\R^D$ occur for every~$D$, and \cref{sec:duality-uses} lists where the proof uses duality.
   \item \Cref{sec:below} records what the results below ETG in \cref{fig:roadmap} claim.
 \end{enumerate}
 Sections \ref{sec:capsets}--\ref{sec:flats} need no complexity theory, and \cref{sec:complexity} is self-contained.
@@ -565,7 +565,7 @@ The dictionary after \cref{sec:below} translates ETG's vocabulary into the terms
 
 This section proves that a cap set in $\F_3^n$ has at most $3\cdot2.7552^n$ elements.
 The bound is due to Ellenberg and Gijswijt~\cite{EG}, who adapted a polynomial argument of Croot, Lev and Pach~\cite{CLP}.
-We follow Tao's reformulation with slice rank~\cite{Tao}, the first of the tensor invariants in these notes.
+We follow Tao's reformulation with slice rank~\cite{Tao}, the first of several measures of size for functions of three variables in these notes.
 
 A \emph{cap set} is a set $A\subseteq\F_3^n$ with no three distinct points on a line.
 Three distinct points $x$, $y$ and $z$ of $\F_3^n$ lie on a line exactly when $x+y+z=0$.
@@ -663,11 +663,14 @@ Taking $N$th roots and letting $N\to\infty$ gives $|A|\le\Gamma^n$ for every cap
 The proof used three properties of slice rank: it equals $|A|$ on the functions of \cref{lem:diagonal}, it does not increase under restriction to a box and it is small on~$T$.
 So any function on tensors with the first two properties bounds the size of every cap set by its value on~$T$.
 
-The function $T$ is the $n$th tensor power of the $3\times3\times3$ tensor
+Functions of three variables, such as~$T$, are called \emph{tensors}, and \cref{sec:arrays} develops their theory.
+For functions $u$, $v$ and $w$ on~$\F_3$, write $u\otimes v\otimes w$ for the function $(x,y,z)\mapsto u(x)\,v(y)\,w(z)$, and write $e_x$ for the function that is $1$ at~$x$ and $0$ elsewhere.
+Then $T$ is the $n$th \emph{tensor power} of the $3\times3\times3$ tensor
 \[
   T_1=\sum_{x+y+z=0}e_x\otimes e_y\otimes e_z
 \]
-over~$\F_3$, where $x$, $y$ and $z$ range over~$\F_3$.
+over~$\F_3$.
+In coordinates, $T_1(x,y,z)=\mathbf 1[x+y+z=0]$ for $x,y,z\in\F_3$, and $T(x,y,z)=\prod_{i=1}^nT_1(x_i,y_i,z_i)$ for $x,y,z\in\F_3^n$.
 \Cref{sec:beyond} shows that $\Gamma$ depends only on~$T_1$: it is also the growth rate of the largest tri-coloured sum-free sets.
 
 The argument needs the field~$\F_3$.
@@ -686,7 +689,7 @@ Slice rank does not change under a change of basis in each coordinate, so over $
 The argument of \cref{sec:capsets} used only the tensor $T_1$ and its tensor powers.
 This section applies it to tri-coloured sum-free sets and to sunflowers.
 In each problem the answer grows like $c^n$ for a constant $c$ that depends on one small tensor, and \cref{tab:pattern} lists these tensors together with matrix multiplication.
-Shannon capacity of graphs follows the same pattern, and \cref{sec:duality} compares Zuiddam's duality theorem for graphs with Strassen's theorem for tensors.
+The Shannon capacity of graphs follows the same pattern, and \cref{sec:duality} defines it and compares Zuiddam's duality theorem for graphs with Strassen's theorem for tensors.
 
 \begin{table}[htbp]
   \centering\small
@@ -696,9 +699,9 @@ Shannon capacity of graphs follows the same pattern, and \cref{sec:duality} comp
     \midrule
     Cap sets and tri-coloured sum-free sets in $\F_3^n$ & $T_1$ over $\F_3$ & at most $2.7551$, exact for tri-coloured sum-free sets\\
     \addlinespace
-    Uniform sunflower-free families in $2^{[n]}$ & $W$ over $\Q$ & at most $2^{h(1/3)}\approx1.8899$\\
+    Uniform sunflower-free families in $2^{[n]}$ & $W$ over $\Q$ & at most $3/2^{2/3}\approx1.8899$\\
     \addlinespace
-    Multiplying $2^n\times2^n$ matrices & $\unit{2,2,2}$ & $2^\omega$, the asymptotic rank\\
+    Multiplying $2^n\times2^n$ matrices & $\unit{2,2,2}$ (\cref{sec:arrays}) & $2^\omega$, where $\omega$ is the exponent of matrix multiplication (\cref{sec:asymp})\\
     \bottomrule
   \end{tabularx}
   \caption{One small tensor behind each problem.}
@@ -717,7 +720,7 @@ This bound is due to Blasiak, Church, Cohn, Grochow, Naslund, Sawin and Umans~\c
 For tri-coloured sum-free sets the bound is sharp up to lower-order terms.
 Kleinberg, Sawin and Speyer~\cite{KSS} reduced a matching construction to a conjecture about distributions with prescribed marginals, which Norin~\cite{Nor19} and Pebody~\cite{Peb18} then proved.
 So the largest tri-coloured sum-free sets in $\F_3^n$ have size $\Gamma^{n-o(n)}$.
-\Cref{ex:subranks} restates this result as $\Qt(T_1)=\Gamma$ over~$\F_3$, where $\Qt$ is the asymptotic subrank of \cref{sec:arrays}.
+\Cref{ex:subranks} restates this result in the language of \cref{sec:arrays}.
 
 \subsection{Sunflowers}
 Three distinct sets form a \emph{sunflower} if their pairwise intersections are all equal.
@@ -759,25 +762,24 @@ In the basis $1$, $x-\frac23$ of functions on $\{0,1\}$,
   x+y+z-2=\bigl(x-\tfrac23\bigr)\cdot1\cdot1+1\cdot\bigl(y-\tfrac23\bigr)\cdot1+1\cdot1\cdot\bigl(z-\tfrac23\bigr),
 \]
 which is the $W$ tensor $e_1\otimes e_0\otimes e_0+e_0\otimes e_1\otimes e_0+e_0\otimes e_0\otimes e_1$ of \cref{sec:arrays}.
-\Cref{sec:supportW} shows that $2^{h(1/3)}$ is the asymptotic subrank of~$W$.
 
 The sunflower bound in \cref{fig:roadmap} concerns a different problem, the Erdős--Rado conjecture~\cite{ER60} about $k$-element sets without an $r$-sunflower, that is, without $r$ sets whose pairwise intersections are all equal.
 \Cref{sec:below} returns to this conjecture.
 
 \subsection{Other ranks}
-Naslund's partition rank~\cite{Nas20} extends slice rank to tensors of higher order.
-Gowers and Wolf's analytic rank~\cite{GW11} measures the bias of a multilinear form, and Lovett~\cite{Lov19} showed that it is at most partition rank.
-Kopparty, Moshkovitz and Zuiddam's geometric rank~\cite{KMZ23} lies between subrank and slice rank.
+Naslund's partition rank~\cite{Nas20} extends slice rank to functions of more than three variables.
+A term of partition rank one is a product of a function of some of the variables and a function of the others, for a split of the variables into two nonempty groups.
+Analytic rank~\cite{GW11,Lov19} and geometric rank~\cite{KMZ23} are further variants, which these notes do not use.
 
-Slice rank is not multiplicative under tensor products.
-The $W$ tensor has slice rank~$2$, while its $n$th power has slice rank $1.8899^{n+o(n)}$~\cite{CVZ23}.
+Slice rank is not multiplicative: the slice rank of a tensor product need not be the product of the slice ranks.
+The $W$ tensor has slice rank~$2$, while its $n$th power has slice rank $1.8899^{n+o(n)}$~\cite{CVZ23}, and \cref{sec:supportW} computes the base $1.8899$ in another way.
 The spectral points of \cref{sec:spectral} are multiplicative, and multiplicativity is what lets one value on a small tensor bound all of its powers at once (\cref{prop:sandwich}).
 
 Karingula and Lovett~\cite{KL26} showed that a tensor encoding the whole four-term progression relation has maximal slice rank, so the slice rank argument applied to it gives only the trivial bound.
 In a preprint of December 2026, Karam~\cite{Kar26} avoided this obstruction for~$\Z_4^n$.
-He collapses the progression tensor along residues modulo~$2$ into a matrix and bounds the rank of that matrix using only test functions of low degree.
+He collapses the progression tensor along residues modulo~$2$ into a matrix and bounds a rank of that matrix that allows only projections satisfying a degree condition.
 His argument shows that a subset of $\Z_4^n$ without a four-term progression of distinct terms has at most $3e^{-n/200}\,4^n$ elements.
-Without the degree restriction, Karam's rank is a flattening rank (\cref{def:flattening}), as \cref{ex:cutvalues} shows.
+Without the degree condition, Karam's rank is the usual rank of that matrix, which \cref{ex:cutvalues} computes as a flattening rank (\cref{def:flattening}).
 % ---- end sec-a ----
 % ---- sec-b ----
 % ===============================================================
@@ -789,7 +791,8 @@ Four small tensors serve as examples throughout the notes.
 The book of Bürgisser, Clausen and Shokrollahi~\cite{BCS97} and the survey of Wigderson and Zuiddam~\cite{WZ} are standard references for this section and the next.
 
 For finite sets $X$, $Y$ and $Z$ and a field~$\K$, a \emph{$3$-tensor} over $\K$ with index sets $X$, $Y$ and $Z$ is an array of entries $T(x,y,z)\in\K$, one for each $x\in X$, $y\in Y$ and $z\in Z$.
-In basis notation, $T=\sum_{x,y,z}T(x,y,z)\,e_x\otimes e_y\otimes e_z$.
+In the notation of \cref{sec:capsets}, $T=\sum_{x,y,z}T(x,y,z)\,e_x\otimes e_y\otimes e_z$, where $e_x\otimes e_y\otimes e_z$ has a single entry~$1$, at $(x,y,z)$.
+For vectors $u\in\K^X$, $v\in\K^Y$ and $w\in\K^Z$, the \emph{product tensor} $u\otimes v\otimes w$ has entries $u(x)\,v(y)\,w(z)$.
 Fixing $z$ gives a matrix, the \emph{slice} at~$z$, so a $3$-tensor is a stack of matrices of equal size.
 \begin{enumerate}
   \item \textbf{The unit tensor $\unit q$} has entry $1$ when $x=y=z\in\{1,\dots,q\}$ and $0$ otherwise.
@@ -839,7 +842,7 @@ Write $T'\le T$, and call $T'$ a \emph{restriction} of~$T$, if
 for some matrices $\varphi_1\in\K^{X'\times X}$, $\varphi_2\in\K^{Y'\times Y}$ and $\varphi_3\in\K^{Z'\times Z}$.
 \end{definition}
 
-In words, $T'\le T$ when the three coordinates can turn $T$ into $T'$, each by its own linear map.
+In words, $T'\le T$ when the three coordinates can turn $T$ into $T'$, each by its own linear map~$\varphi_j$, which we call a \emph{local map}.
 Restriction is the three-dimensional version of row and column operations.
 The matrices $\varphi_j$ may have any sizes, so $T'$ may have smaller or larger index sets than~$T$.
 Local maps compose, so $\le$ is reflexive and transitive.
@@ -898,6 +901,7 @@ The tensor product $T\otimes T'$ pairs up indices coordinate by coordinate:
 \fi
 The tensor product is the product construction of \cref{sec:capsets,sec:beyond}.
 For example, $T_1^{\otimes n}$ is the cap set tensor on~$\F_3^n$, and $\unit{q,q,q}\otimes\unit{q',q',q'}=\unit{qq',qq',qq'}$ is block matrix multiplication.
+For matrices, which are tensors with two coordinates, the same rule is the \emph{Kronecker product}: $M\otimes M'$ has entry $M(i,j)\,M'(i',j')$ in row $(i,i')$ and column $(j,j')$.
 
 The direct sum $T\oplus T'$ takes disjoint unions of the index sets.
 Its entries are those of $T$ and of $T'$ on their own blocks, and $0$ when the three indices come from different tensors.
@@ -923,7 +927,7 @@ If $T=\sum_{s=1}^{r}u_s\otimes v_s\otimes w_s$, the local maps sending $e_s$ to 
 Grouping the parties into two sides turns a tensor into a matrix.
 
 \begin{definition}[Flattening rank]\label{def:flattening}
-Let $T$ be a tensor whose parties form a finite set~$J$, and let $C$ be a set of parties with $\varnothing\neq C\subsetneq J$.
+Let $J$ be a finite set of parties, let $T$ be an array with one index for each party, and let $C$ be a set of parties with $\varnothing\neq C\subsetneq J$, called a \emph{cut}.
 The \emph{flattening} $M_C(T)$ is the matrix whose rows are indexed by the tuples of indices of the parties in~$C$ and whose columns are indexed by the tuples of indices of the other parties.
 Its entry in row $u$ and column $v$ is the entry of $T$ at the tuple that combines $u$ and~$v$.
 The \emph{flattening rank} $R_C(T)$ is the rank of~$M_C(T)$.
@@ -964,8 +968,8 @@ But the combinations of the two slices are the matrices $\bigl(\begin{smallmatri
 Only $t=0$ gives rank one, so there is just one rank-one matrix up to scaling, a contradiction.
 \end{proof}
 
-Nevertheless $W$ is a limit of tensors of rank~$2$.
-Expanding the cube gives
+Nevertheless $W$ can be approximated by tensors of rank~$2$.
+Expanding the tensor power $(e_0+\varepsilon e_1)^{\otimes3}$ gives
 \ifmobile
 \begin{align*}
   (e_0+\varepsilon e_1)^{\otimes3}={}&e_0^{\otimes3}+\varepsilon\,W\\
@@ -977,10 +981,12 @@ Expanding the cube gives
   (e_0+\varepsilon e_1)^{\otimes3}=e_0^{\otimes3}+\varepsilon\,W+\varepsilon^2(e_0\otimes e_1\otimes e_1+e_1\otimes e_0\otimes e_1+e_1\otimes e_1\otimes e_0)+\varepsilon^3e_1^{\otimes3},
 \]
 \fi
-so the tensor $\varepsilon^{-1}\bigl((e_0+\varepsilon e_1)^{\otimes3}-e_0^{\otimes3}\bigr)$, a sum of two products, tends to $W$ as $\varepsilon\to0$.
-One says that $W$ has \emph{border rank}~$2$.
+so the tensor $\varepsilon^{-1}\bigl((e_0+\varepsilon e_1)^{\otimes3}-e_0^{\otimes3}\bigr)$, a sum of two products, is $W$ plus terms with factors $\varepsilon$ and~$\varepsilon^2$.
+Over $\R$ or~$\C$ it tends to $W$ as $\varepsilon\to0$.
+In general, $T$ has \emph{border rank} at most $r$ if, for some $h\ge0$, a sum of $r$ product tensors whose entries are polynomials in a variable~$\varepsilon$ equals $\varepsilon^hT$ plus a tensor whose entries are multiples of~$\varepsilon^{h+1}$.
+The display shows that $W$ has border rank~$2$, with $h=1$.
 Approximate decompositions of this kind go back to Bini, Capovani, Romani and Lotti~\cite{BCRL79}.
-\Cref{sec:asymp} uses the border rank to show that the asymptotic rank of $W$ is~$2$.
+\Cref{sec:asymp} uses the border rank to show that the ranks of the powers $W^{\otimes n}$ grow like $2^{n+o(n)}$.
 
 \subsection{Subrank}
 The \emph{subrank} $Q(T)$, introduced by Strassen~\cite{Str87}, is the largest $q$ with $\unit q\le T$.
@@ -1178,7 +1184,7 @@ There are six mixed choices of $(i,j,l)$, and each one fails to give a partition
   \end{tabular}
 \end{center}
 So the two partitions form an induced matching.
-Restricting $W^{\otimes2}$ to the box they span leaves the diagonal tensor $\unit2$, and therefore $Q(W^{\otimes2})\ge2$, although $Q(W)=1$.
+Restricting $W^{\otimes2}$ to the box they span leaves the unit tensor $\unit2$, and therefore $Q(W^{\otimes2})\ge2$, although $Q(W)=1$.
 A short case check shows that no three partitions of $[2]$ form an induced matching.
 \end{example}
 
@@ -1213,8 +1219,11 @@ The asymptotic versions of rank and subrank are their growth rates along powers:
   \Qt(T)=\lim_{n\to\infty}Q\bigl(T^{\otimes n}\bigr)^{1/n}.
 \]
 \fi
-Rank is submultiplicative and subrank is supermultiplicative, so Fekete's lemma~\cite{Fek23} shows that both limits exist.
-Fekete's lemma also gives $Q(T^{\otimes n})\le\Qt(T)^n$ for every~$n$, which is the power trick of \cref{sec:capbound} in general form.
+Rank is \emph{submultiplicative}, $R(T\otimes T')\le R(T)\,R(T')$, because the products of the terms of two decompositions decompose $T\otimes T'$.
+Subrank is \emph{supermultiplicative}, $Q(T\otimes T')\ge Q(T)\,Q(T')$, because $\unit q\otimes\unit{q'}=\unit{qq'}$.
+Fekete's lemma~\cite{Fek23} says that a sequence of reals with $a_{m+n}\le a_m+a_n$ for all $m$ and $n$ satisfies $\lim_na_n/n=\inf_na_n/n$.
+For nonzero~$T$, applying it to $a_n=\log R(T^{\otimes n})$ and to $a_n=-\log Q(T^{\otimes n})$ shows that both limits exist.
+The equality of the limit with the infimum also gives $Q(T^{\otimes n})\le\Qt(T)^n$ for every~$n$, which is the power trick of \cref{sec:capbound} in general form.
 
 Border rank bounds asymptotic rank~\cite{BCS97}, so $\Rt(W)\le2$.
 The flattenings of $W^{\otimes n}$ have rank~$2^n$, so $\Rt(W)\ge2$.
@@ -1265,7 +1274,6 @@ A \emph{spectral point} is a function $F$ from $3$-tensors over $\K$ to $\R_{\ge
 \end{enumerate}
 The set of spectral points is the \emph{asymptotic spectrum}.
 \end{definition}
-The asymptotic spectrum is compact in the topology of pointwise convergence (\cref{sec:dualityproof}).
 
 For two parties the tensors are matrices.
 If $M$ has rank~$r$, Gaussian elimination gives both $M\le I_r$ and $I_r\le M$, so monotonicity and normalisation force $F(M)=F(I_r)=r$.
@@ -1308,6 +1316,8 @@ Each of the four properties reduces to a fact about the matrix~$M_C(T)$.
     and multiplying by matrices cannot raise the rank.
   \item \emph{Multiplicative.}
     After reordering rows and columns, $M_C(T\otimes T')$ is the Kronecker product $M_C(T)\otimes M_C(T')$, and $\rank(M\otimes M')=\rank M\cdot\rank M'$.
+    For the last identity, Gaussian elimination writes $M=PDQ$ and $M'=P'D'Q'$ with $P$, $Q$, $P'$ and $Q'$ invertible and $D$ and $D'$ diagonal $0/1$ matrices of ranks $\rank M$ and $\rank M'$.
+    Then $M\otimes M'=(P\otimes P')(D\otimes D')(Q\otimes Q')$, by the rule $(A\otimes B)(A'\otimes B')=AA'\otimes BB'$ that the entry formula gives.
   \item \emph{Additive.}
     After reordering rows and columns, $M_C(T\oplus T')$ is block diagonal with blocks $M_C(T)$ and $M_C(T')$, padded with zero rows and columns for the tuples that mix indices of $T$ and of~$T'$.
 \end{itemize}
@@ -1342,12 +1352,13 @@ On the examples these bounds are as follows.
 \end{itemize}
 In each case the flattening rank cannot tell the tensor apart from a unit tensor of the same size: $W$ from $\unit2$, or $T_1$ from $\unit3$.
 A spectral point that does must take a value below $2$ on~$W$, or below $3$ on $T_1$ over~$\F_3$.
-\Cref{sec:flatcuts} describes flattening ranks for many parties, and \cref{sec:cutsflats} compares them with the Euclidean spectral points of ETG.
+\Cref{sec:flatcuts} describes flattening ranks for many parties, and \cref{sec:cutsflats} compares them with the spectral points that ETG obtains from~$\R^D$.
 
 \subsection{Support functionals}\label{sec:supportW}
 Strassen~\cite{Str91} introduced the support functionals, which can take values below the flattening ranks.
 Fix weights $\theta=(\theta_1,\theta_2,\theta_3)$, nonnegative with sum~$1$.
-For a probability distribution $\mu$ on the support of~$T$, write $\mu_1$, $\mu_2$ and $\mu_3$ for its three marginals and $h$ for Shannon entropy in bits.
+For a probability distribution $\mu$ on the support of~$T$, write $\mu_1$, $\mu_2$ and $\mu_3$ for its three marginals.
+For a distribution $\nu$ on a finite set, write $h(\nu)=-\sum_x\nu(x)\log_2\nu(x)$ for its \emph{Shannon entropy}, which for two outcomes is the binary entropy of \cref{sec:beyond}.
 The \emph{support functional} $\zeta^\theta$ is given by
 \[
   \log_2\zeta^\theta(T)=\min_{\text{bases}}\,\max_{\mu}\,\sum_{i=1}^{3}\theta_i\,h(\mu_i).
@@ -1356,7 +1367,11 @@ The maximum runs over distributions on the support.
 The minimum runs over choices of basis in each coordinate, since the support depends on the basis.
 
 On all tensors, support functionals are monotone and submultiplicative, which is enough to bound~$\Qt$.
-On a large class called \emph{oblique} tensors, which includes $W$ and matrix multiplication, they are spectral points.
+A tensor is \emph{oblique} if, in some bases and for some orderings of the three index sets, its support contains no two distinct triples $(x,y,z)$ and $(x',y',z')$ with $x\le x'$, $y\le y'$ and $z\le z'$.
+Strassen showed that support functionals are spectral points on oblique tensors~\cite{Str91}.
+A tensor is \emph{tight} if, in some bases, there are injective maps $\alpha_1$, $\alpha_2$ and $\alpha_3$ from the three index sets to~$\Z$ with $\alpha_1(x)+\alpha_2(y)+\alpha_3(z)=0$ for every support triple.
+Tight tensors are oblique, and in a basis where the support is tight, the minimum over bases is attained~\cite{Str91}.
+For example, $W$ is tight with $\alpha_i(0)=1$ and $\alpha_i(1)=-2$, and so is $\unit{q,q,q}$.
 
 \paragraph{The $W$ tensor.}
 For~$W$, in the standard basis, the support is $\{(1,0,0),(0,1,0),(0,0,1)\}$, so $\mu$ is given by three probabilities $p_1$, $p_2$ and~$p_3$.
@@ -1368,7 +1383,7 @@ The $i$th marginal is a coin showing $1$ with probability~$p_i$, so its entropy 
     By symmetry and concavity the best choice is $p_1=p_2=p_3=\frac13$, giving $2^{h(1/3)}\approx1.8899$.
 \end{itemize}
 So the support functionals of $W$ take the flattening ranks at the corners and $1.8899$ at the centre.
-Strassen proved that for a class of tensors he called \emph{tight}, which includes~$W$, the minimum of $\zeta^\theta(T)$ over $\theta$ equals $\Qt(T)$.
+Strassen proved that for tight tensors the minimum of $\zeta^\theta(T)$ over $\theta$ equals $\Qt(T)$.
 For $W$ the minimum is at the centre, so $\Qt(W)=2^{h(1/3)}$.
 
 \paragraph{The cap set tensor.}\label{sec:supportcap}
@@ -1407,7 +1422,7 @@ Equality holds for the distribution proportional to $(1,t,t^2)$, with $t\approx0
 So the centre support functional of $T_1$ is at most $\Gamma\approx2.7551$.
 
 This computation is the Ellenberg--Gijswijt bound~\cite{EG} in the language of support functionals.
-The polynomial method chose a good basis, and the Chernoff estimate of \cref{sec:capsets} was this entropy maximisation.
+The expansion in monomials in \cref{sec:capsets} chose a good basis, and the Chernoff-type count there was this entropy maximisation.
 Since $\Qt(T_1)=\Gamma$, no basis can do better.
 
 \subsection{Quantum functionals}\label{sec:quantum}
@@ -1443,6 +1458,7 @@ Christandl, Vrana and Zuiddam~\cite{CVZ23} define the \emph{quantum functional} 
   F^\theta(T)=\sup_{T'}\ 2^{\theta_1h(\rho_1(T'))+\theta_2h(\rho_2(T'))+\theta_3h(\rho_3(T'))}.
 \]
 The supremum runs over all nonzero $T'$ that are limits of tensors $(\varphi_1\otimes\varphi_2\otimes\varphi_3)T$ with $\varphi_1$, $\varphi_2$ and $\varphi_3$ invertible, each $T'$ normalised before its marginals are taken.
+These tensors $(\varphi_1\otimes\varphi_2\otimes\varphi_3)T$ form the \emph{orbit} of~$T$.
 The definition has three features.
 \begin{itemize}
   \item \emph{No basis is involved}, since invertible local maps do not change the set of tensors~$T'$.
@@ -1489,7 +1505,7 @@ Over other fields, such as~$\F_3$, only the combinatorial description is availab
 Together with the flattening ranks, which are their corners, quantum functionals were the main explicit spectral points on all complex tensors before ETG.
 A few variants appeared in 2026~\cite{ALP26,BCFLN26}.
 Each quantum functional values a matrix shared by two parties through the sum of the two weights, as in the second computation.
-\Cref{sec:points} shows that, as a consequence, these spectral points give the parties the geometry of cuts and trees, while ETG's Euclidean spectral points have other geometries.
+\Cref{sec:points} shows that, as a consequence, these spectral points give the parties the geometry of cuts and trees, while ETG constructs spectral points with Euclidean geometry.
 \Cref{sec:duality} shows that all spectral points together determine $\Qt$ and $\Rt$ exactly, although only a few are known explicitly.
 % ---- end sec-b ----
 % ---- sec-dual ----
@@ -1498,7 +1514,7 @@ Each quantum functional values a matrix shared by two parties through the sum of
 
 This section states Strassen's duality theorem, which says that the bounds of \cref{prop:sandwich} are sharp: $\Qt(T)$ is the minimum and $\Rt(T)$ the maximum of $F(T)$ over all spectral points~$F$.
 It compares the theorem with duality theorems from combinatorics, sketches its proof and derives the two sharper forms that ETG uses.
-\Cref{sec:duality-uses} lists the places where ETG uses duality.
+\Cref{sec:duality-uses}, at the end of \cref{sec:existence}, lists the places where ETG uses duality.
 
 \subsection{The theorem}
 Fix a field and a number of parties.
@@ -1603,8 +1619,9 @@ In other words, a cohomomorphism is a homomorphism between the complements.
 Write $G\le G'$ if there is a cohomomorphism from $G$ to~$G'$.
 
 The edgeless graph $\overline{K_q}$ plays the role of the unit tensor~$\unit q$, and $\overline{K_q}\le G$ says that $G$ has $q$ pairwise nonadjacent vertices.
-So the independence number $\alpha(G)$ plays the role of subrank.
-The strong product $\boxtimes$ plays the role of~$\otimes$, and disjoint union that of~$\oplus$.
+So the \emph{independence number} $\alpha(G)$, the largest number of pairwise nonadjacent vertices, plays the role of subrank.
+The \emph{strong product} $G\boxtimes G'$ has vertex set $V(G)\times V(G')$, and two distinct vertices $(u,u')$ and $(v,v')$ are adjacent when $u$ and $v$ are equal or adjacent and $u'$ and $v'$ are equal or adjacent.
+It plays the role of~$\otimes$, and disjoint union that of~$\oplus$.
 The \emph{Shannon capacity}~\cite{Sha56}
 \[
   \Theta(G)=\lim_{n\to\infty}\alpha\bigl(G^{\boxtimes n}\bigr)^{1/n}
@@ -1613,7 +1630,9 @@ plays the role of asymptotic subrank.
 
 Zuiddam~\cite{Zui19} defined the asymptotic spectrum of graphs by the four properties of \cref{def:spectral}, with $\boxtimes$, disjoint union and cohomomorphism in place of $\otimes$, $\oplus$ and restriction, and with $F(K_1)=1$.
 He proved the analogue of \cref{thm:duality}: $\Theta(G)=\min_FF(G)$.
-The Lovász theta function~$\vartheta$, the fractional clique cover number and the fractional Haemers bounds are points of this spectrum.
+Points of this spectrum include the Lovász theta function~$\vartheta$, the fractional clique cover number and the fractional Haemers bounds~\cite{Zui19}.
+Only $\vartheta$ is used below.
+The number $\vartheta(G)$ is the minimum of $\max_v1/\langle c,u_v\rangle^2$ over unit vectors $c$ and $u_v$ in some~$\R^N$, one $u_v$ for each vertex~$v$, with $\langle u_v,u_w\rangle=0$ whenever $v$ and $w$ are distinct and nonadjacent~\cite{Lov79}.
 
 \begin{example}[The pentagon]\label{ex:pentagon}
 Let $G$ be the pentagon, with vertex set $\Z_5$ and $i$ adjacent to $i\pm1$.
@@ -1678,8 +1697,10 @@ Choosing it multiplicative as well needs an extra argument, given in \cref{sec:d
 \subsection{Why the theorem is true}\label{sec:dualityproof}
 The proof runs Farkas' lemma in a ring in which tensors can be subtracted and divided.
 ETG reproves the part it needs in about a page~\cite[\S2.4]{ETG}, following Strassen~\cite{Str88} and Fritz~\cite{Fri21}, and we follow ETG.
+This subsection and the proofs in \cref{sec:strict,sec:jointvalues} use tools from outside linear algebra and discrete mathematics: rings of fractions, compactness, extreme points of convex sets, the Kadison--Dubois theorem and, for \cref{cor:field}, Zariski's lemma.
+We name these tools where they enter.
+Later sections use only the statements of \cref{thm:duality,thm:strict,thm:extensionform} and \cref{cor:field}, so readers who want only the statements can skip to \cref{sec:strict}.
 Fix a field and a set of parties.
-Readers who want only the statements can skip to \cref{sec:strict}.
 
 Formal differences of tensors form a commutative ring, in which $T-T'=U-U'$ means $T\oplus U'\oplus V\cong U\oplus T'\oplus V$ for some tensor~$V$.
 Inverting the nonzero tensors gives a commutative algebra $\mathcal A$ over~$\Q$, and the rationals appear because each $\unit q$ becomes invertible.
@@ -1703,8 +1724,10 @@ Each new value is chosen between the supremum of $\psi$ over old elements below 
 The integer bounds make both sets nonempty.
 
 The functionals $\psi$ with $\psi(1)=1$ that are nonnegative on $\mathcal P$ form a compact convex set, again by the integer bounds.
-Those that minimise $\psi(z)$ form a closed face.
-An extreme point of that face is an extreme point of the whole set, and it still has $\psi(z)\le0$.
+Those that minimise $\psi(z)$ form a compact convex subset.
+An \emph{extreme point} of a convex set is a point that is not the midpoint of two distinct points of the set, and the Krein--Milman theorem gives every nonempty compact convex set an extreme point.
+An extreme point of the subset of minimisers is also an extreme point of the whole set, since if it were the midpoint of two points of the whole set, both would be minimisers.
+It still has $\psi(z)\le0$.
 
 Such an extreme $\psi$ is multiplicative.
 To see this, fix a nonzero tensor $U$ and put
@@ -1792,7 +1815,7 @@ and $K=R(U')$ works.
 In the language of quantum information, $U'$ is a \emph{catalyst}~\cite{JP99}.
 One may not be able to obtain $T$ from $T'$ directly, but one can obtain $U'\otimes T$ from $U'\otimes T'$, and the catalyst $U'$ comes back unchanged.
 So the catalyst can be used again for every factor, and since it is a fixed tensor, it costs only the constant~$K$.
-\Cref{sec:existence} uses catalysts in the same way, as unit matrices that a network uses and returns.
+\Cref{sec:existence} uses catalysts in the same way, as unit matrices that a computation uses and returns.
 
 \paragraph{Why strictness matters.}
 Pólya's theorem~\cite{Pol28} is the classical model.
@@ -1828,14 +1851,9 @@ Adding $1$ to both keeps $f(U)$ and $g(U)$ nonzero.
 Then $F(f(U))<F(g(U))$ at every spectral point, so $f(U)\lesssim g(U)$ by \cref{thm:strict}, while $f(t)>g(t)$.
 \end{proof}
 
-The theorem extends to infinitely many prescribed values by compactness.
-The spectral points that match any finite subfamily form a nonempty closed set, and these sets have the finite intersection property.
-
-So the existence of a spectral point becomes a family of checks, one for each restriction that might contradict the targets.
-ETG's proof of \cref{thm:extension}, which adds a new party $p$ to a metric space of parties, is the main example.
-The parties are $J\cup\{p\}$, and the targets are the old values on $J$ together with the prescribed lengths of the new unit matrices at~$p$.
-A restriction that might contradict them is tested by letting $p$ apply a covector (\cref{sec:arrays}), which leaves $p$ with a single index value.
-The covector turns the restriction into one among old tensors, whose values are known.
+The theorem also holds for infinitely many prescribed values, by a compactness argument that we omit.
+So the existence of a spectral point becomes a family of checks, one for each asymptotic restriction that might contradict the prescribed values.
+\Cref{sec:insert} uses the theorem in this way to add a new party.
 
 \begin{corollary}[Changing the field, ETG's Lemma~2.3]\label{cor:field}
 Let $\K$ be a subfield of a field~$\mathbb L$.
@@ -1858,72 +1876,42 @@ Hence $F(T)^{mn}\le[\K':\K]^{|J|}\,K^n\,F(T')^{mn}$ at every spectral point over
 Taking $n$th roots and letting $n\to\infty$ gives $F(T)^m\le K\,F(T')^m$, and then $m\to\infty$ gives $F(T)\le F(T')$.
 At the spectral point with values~$t$, this inequality contradicts $f(t)>g(t)$.
 \end{proof}
-
-\subsection{How ETG uses duality}\label{sec:duality-uses}
-This subsection uses the notation of \cref{sec:points}: $\unit q_S$ is the unit tensor on a set $S$ of parties, so $\unit2_{ab}$ is the identity matrix shared by $a$ and~$b$, and $d(a,b)=\log_2F(\unit2_{ab})$.
-
-ETG's geometric theorems are statements about all spectral points at once.
-Every complete geodesic metric space of parties is CAT(0), and in every flat the values of unit tensors are mean widths.
-ETG's existence proof needs actual restrictions, that is, tensor networks that can be evaluated and compared.
-Duality connects the two in three ways.
-
-\begin{enumerate}
-  \item \textbf{From restrictions to inequalities.}
-    The first way is weak duality, and the inequalities of \cref{sec:points,sec:prices} are proved by it: exhibit a restriction and apply monotonicity.
-    For example, contracting the two indices at $b$ turns $\unit2_{ab}\otimes\unit2_{bc}$ into~$\unit2_{ac}$, which gives the triangle inequality $d(a,c)\le d(a,b)+d(b,c)$ at every spectral point (\cref{lem:pseudometric}).
-  \item \textbf{From inequalities to new spectral points.}
-    The second way is \cref{thm:extensionform}, which ETG uses to enlarge metric spaces of parties.
-    Adding a party (\cref{thm:extension}) gives midpoints, and with them the geodesics, the curvature bound and the rigidity of cubes in \cref{sec:geodesics}.
-    Changing the field (\cref{cor:field}) lets ETG pass to an algebraically closed field in its proof of submodularity.
-    Changing the field also reduces the existence of flats to finite prime fields (Step~1 of \cref{sec:existence}) and shows that metric expanders depend only on the characteristic.
-  \item \textbf{From inequalities back to restrictions.}
-    The third way is \cref{thm:strict}, which turns geometry into networks.
-    In ETG's routing theorem, a demand for unit matrices on some pairs of parties is compared with a supply of unit matrices on other pairs.
-    Suppose every spectral point values the supply above the demand, by a uniform margin.
-    Then \cref{thm:strict} produces each power of the demand from a bounded number of copies of the same power of the supply.
-    In Step~4 of \cref{sec:existence}, this conversion justifies a cheaper rewiring.
-
-  ETG's Theorem~12.1 uses the same mechanism.
-  Suppose a weighted sum of squared distances along one graph is at most a constant times the corresponding sum along another graph, at every spectral point.
-  Then the graph tensor of the first graph is a sum of local images of graph tensors of the second, with controlled widths.
-  Step~6 of \cref{sec:existence} uses these identities to compress networks.
-\end{enumerate}
-
-When reading~ETG, ``by Lemma~2.2'' marks a place where an inequality valid at every spectral point becomes a restriction, and ``by Lemma~2.3'' marks a change of field.
 % ---- end sec-dual ----
 % ---- sec-c ----
 % ===============================================================
 \section{Parties become points}\label{sec:points}
 
 So far there were three parties, one for each coordinate of a $3$-tensor.
-ETG uses any number of parties, and this section shows that every spectral point makes its parties the points of a pseudometric space.
+ETG uses any number of parties, and this section shows that every spectral point gives a distance between any two parties.
 
-\subsection{Parties}
+\subsection{Parties}\label{sec:parties}
 From now on there may be any finite number of parties, a party may hold several indices or none, and parties will be added and merged.
 The following definition extends the informal one of \cref{sec:arrays}.
 
 \begin{definition}[Parties]\label{def:parties}
 Fix a field~$\K$.
 A \emph{set of parties} is a finite set~$J$, and its elements are called \emph{parties}.
-A \emph{tensor on $J$} is an element
-\[
-  T\in\bigotimes_{j\in J}V_j,
-\]
-where each $V_j$ is a finite-dimensional vector space over~$\K$, the space \emph{held} by party~$j$.
-In bases, $T$ is an array $T(x_j:j\in J)$ with one index for each party.
+A \emph{tensor on $J$} is an array $T(x_j:j\in J)$ of entries in~$\K$, with one index $x_j$ for each party~$j$, where $x_j$ ranges over a finite set~$X_j$.
+Party $j$ \emph{holds} the index $x_j$ and the space $V_j=\K^{X_j}$ of vectors indexed by~$X_j$.
+An index that ranges over $q$ values has \emph{dimension}~$q$.
+We write $\bigotimes_{j\in J}V_j$ for the space of all tensors on $J$ with these index sets.
+For vectors $v_j\in V_j$, the \emph{product tensor} $\bigotimes_{j\in J}v_j$ has entries $\prod_jv_j(x_j)$.
 \begin{enumerate}
   \item \emph{Restriction.}
-    For tensors $T'\in\bigotimes_jU_j$ and $T\in\bigotimes_jV_j$ on the same~$J$, write $T'\le T$ if $T'=\bigl(\bigotimes_{j\in J}\varphi_j\bigr)T$ for linear maps $\varphi_j\colon V_j\to U_j$, one for each party.
+    For tensors $T$ and $T'$ on~$J$, with index sets $X_j$ and~$X'_j$, write $T'\le T$ if $T'=\bigl(\bigotimes_{j\in J}\varphi_j\bigr)T$ for matrices $\varphi_j\in\K^{X'_j\times X_j}$, one for each party.
+    As in \cref{sec:arrays}, the array $\bigl(\bigotimes_j\varphi_j\bigr)T$ has the entry $\sum_xT(x)\prod_j\varphi_j(x'_j,x_j)$ at $x'=(x'_j:j\in J)$, where $x=(x_j:j\in J)$ runs over all tuples of indices.
     For $J=\{1,2,3\}$ this relation is the restriction of \cref{def:restriction}.
-  \item \emph{Products and sums} are formed party by party: $T'\otimes T$ lies in $\bigotimes_j(U_j\otimes V_j)$, and $T'\oplus T$ in $\bigotimes_j(U_j\oplus V_j)$.
-  \item The \emph{unit tensor} of size $q$ on $J$ is $\unit q=\sum_{s=1}^{q}\bigotimes_{j\in J}e_s^{(j)}$, where $e_s^{(j)}$ is the $s$th basis vector of $\K^q$ held by party~$j$.
+  \item \emph{Products and sums} are formed party by party, as in \cref{sec:arrays}.
+    In $T'\otimes T$, party $j$ holds the pair $(x'_j,x_j)$, and the entry is $T'(x')\,T(x)$.
+    In $T'\oplus T$, party $j$ holds an index in the disjoint union of $X'_j$ and~$X_j$, and the entries are those of $T'$ and of $T$ on their own blocks and $0$ elsewhere.
+  \item The \emph{unit tensor} of size $q$ on $J$ is $\unit q=\sum_{s=1}^{q}\bigotimes_{j\in J}e_s^{(j)}$, where $e_s^{(j)}$ is the $s$th basis vector of $\K^q$, held by party~$j$.
     A \emph{spectral point on $J$} is a function on tensors on $J$ with the four properties of \cref{def:spectral}.
 \end{enumerate}
 \end{definition}
 
 \begin{example}\label{ex:basis}
-Take two parties $a$ and~$b$, each holding~$\K^2$.
-In bases, a tensor $T$ on $\{a,b\}$ is the $2\times2$ matrix with entry $T(x_a,x_b)$ in row $x_a$ and column~$x_b$.
+Take two parties $a$ and~$b$, each holding an index in $\{1,2\}$.
+A tensor $T$ on $\{a,b\}$ is then the $2\times2$ matrix with entry $T(x_a,x_b)$ in row $x_a$ and column~$x_b$.
 So $e_1^{(a)}\otimes e_2^{(b)}$ has a single entry~$1$, in row $1$ and column~$2$, and $e_2^{(a)}\otimes e_1^{(b)}$ has its entry~$1$ in row $2$ and column~$1$.
 The superscript names the party that holds the vector, so $e_2^{(b)}\otimes e_1^{(a)}$ is the same tensor as $e_1^{(a)}\otimes e_2^{(b)}$.
 The unit tensor of size $2$ on $\{a,b\}$ is the identity matrix:
@@ -1940,14 +1928,32 @@ For $J=\{1,2,3\}$, with the three parties holding $x$, $y$ and~$z$, the definiti
 Three features are new.
 
 \paragraph{A party may hold several indices.}
-The space $V_j$ may itself be a tensor product, and then party $j$ holds several indices and may act on them jointly.
+The index set $X_j$ may itself be a product $Y_1\times\dots\times Y_k$.
+Then party $j$ holds $k$ indices and may act on them jointly, by a matrix whose rows and columns are indexed by $k$-tuples.
 For example, let $M$ be an $m\times m'$ matrix shared by $a$ and~$b$, and $M'$ an $m'\times m''$ matrix shared by $b$ and~$c$, both viewed as tensors on $J=\{a,b,c\}$.
-In $M\otimes M'$, party $b$ holds two indices, one from each matrix, while $a$ and $c$ hold one each.
-If $b$ contracts its two indices, what remains is the matrix product $MM'$, now shared by $a$ and~$c$.
+In $M\otimes M'$, party $b$ holds two indices, $s$ from $M$ and $t$ from~$M'$, both in $\{1,\dots,m'\}$, while $a$ and $c$ hold one index each.
+
+A party that holds two indices $s$ and $t$ with the same set of values can apply to them the covector that sends the basis vector $e_s\otimes e_t$ to $\mathbf 1[s=t]$, leaving its other indices unchanged.
+Here $\mathbf 1[s=t]$ is $1$ if $s=t$ and $0$ otherwise.
+Applying this covector is called \emph{contracting} the two indices.
+The party then no longer holds $s$ or~$t$, and each entry of the result is the sum of the entries of the array with $s=t$, the other indices being fixed.
+In the example, let $b$ contract $s$ and~$t$.
+The entry of the result in row $i$ and column $k$ is
+\ifmobile
+\begin{align*}
+  \sum_{s,t}\mathbf 1[s=t]\,M(i,s)\,M'(t,k)&=\sum_sM(i,s)\,M'(s,k)\\
+  &=(MM')(i,k).
+\end{align*}
+\else
+\[
+  \sum_{s,t}\mathbf 1[s=t]\,M(i,s)\,M'(t,k)=\sum_sM(i,s)\,M'(s,k)=(MM')(i,k).
+\]
+\fi
+So contracting at $b$ turns $M\otimes M'$ into the matrix product $MM'$, now shared by $a$ and~$c$.
 Neither $a$ nor $c$ could produce $MM'$ alone.
 
 \paragraph{A party may hold nothing.}
-If $V_j=\K$, the index of party $j$ takes a single value, and we say that $j$ holds nothing.
+If $X_j$ has a single element, then $V_j=\K$, and we say that $j$ holds nothing.
 For instance, a tensor on $\{a,b,c\}$ that is trivial at $c$ is just a matrix shared by $a$ and~$b$.
 In particular, every tensor on $J$ is also a tensor on $J\cup\{p\}$, with $p$ holding nothing.
 \Cref{sec:geodesics} adds parties in this way.
@@ -1969,13 +1975,16 @@ This subsection summarises the results of \cref{sec:points,sec:prices,sec:geodes
 \paragraph{The metric belongs to a spectral point.}
 Fix a set $J$ of parties.
 A spectral point $F$ on $J$ is a function on all tensors on~$J$.
-For distinct parties $a$ and~$b$, let $\unit2_{ab}$ be the $2\times2$ identity matrix shared by $a$ and~$b$, with nothing at the other parties.
-Evaluating $F$ on these unit matrices gives a distance between any two parties:
+For distinct parties $a$ and~$b$ and an integer $q\ge1$, the \emph{unit matrix} $\unit q_{ab}$ is the $q\times q$ identity matrix shared by $a$ and~$b$, with nothing at the other parties.
+More generally, for a nonempty set $S$ of parties, $\unit q_S$ is the unit tensor of size $q$ on~$S$, as in \cref{def:parties}, with nothing at the other parties.
+Evaluating $F$ on the unit matrices $\unit2_{ab}$ gives a distance between any two parties:
 \[
   d_F(a,b)=\log_2F\bigl(\unit2_{ab}\bigr).
 \]
 So $d_F(a,b)$ measures how much $F$ charges for one bit shared by $a$ and~$b$.
-Each spectral point turns $J$ into a pseudometric space whose points are the parties, and from now on we also call parties points.
+Set $d_F(a,a)=0$.
+\Cref{lem:pseudometric} shows that $d_F$ is a \emph{pseudometric}: $d_F(a,b)=d_F(b,a)\ge0$ and $d_F(a,c)\le d_F(a,b)+d_F(b,c)$ for all parties $a$, $b$ and~$c$, while distinct parties may be at distance~$0$.
+So each spectral point makes the parties the points of a space with distances, and from now on we also call parties points.
 Different spectral points turn the same $J$ into different spaces.
 A flattening rank across a cut puts each side of the cut at a single point, at distance~$1$ from the other side.
 The centre support functional makes three parties an equilateral triangle with side~$2/3$.
@@ -2000,11 +2009,11 @@ Once the distances are known, the values of $F$ on other tensors are bounded in 
     \toprule
     Tensor & Value of $H$, and what it means\\
     \midrule
-    Unit matrix $\unit q_{ab}$ & $d(a,b)\log_2q$: the distance from $a$ to~$b$.\\
+    Unit matrix $\unit q_{ab}$ & $d(a,b)\log_2q$, a multiple of the distance from $a$ to~$b$.\\
     \addlinespace
-    Network of local tensors joined by unit matrices $\unit{q_{ab}}_{ab}$ along edges~$ab$ & At most $\sum_{ab}d(a,b)\log_2q_{ab}$, the total length of the edges (\cref{lem:network}). Equality holds when there are no local tensors.\\
+    Tensors held by single parties, joined by unit matrices $\unit{q_{ab}}_{ab}$ along the edges $ab$ of a graph & At most $\sum_{ab}d(a,b)\log_2q_{ab}$, the total length of the edges (\cref{lem:network}). Equality holds for the product of the unit matrices alone.\\
     \addlinespace
-    Unit tensor $\unit q_S$ & $\delta(S)\log_2q$, where $\delta(S)$ lies between the diameter of $S$ and the length of the cheapest tree joining~$S$ (\cref{lem:tree}).\\
+    Unit tensor $\unit q_S$ & $\delta(S)\log_2q$, where $\delta(S)$ lies between the largest distance in $S$ and the length of the shortest tree joining~$S$ (\cref{lem:tree}).\\
     \addlinespace
     Any tensor, with one index of dimension $q$ moved from $a$ to~$b$ & $H$ changes by at most $d(a,b)\log_2q$ (\cref{lem:move}).\\
     \bottomrule
@@ -2027,27 +2036,30 @@ On each finite set $S$ in a flat, $F_S$ then gives Euclidean distances, with the
 \paragraph{Which spaces occur.}
 ETG's theorems say which metric spaces of parties occur.
 \begin{itemize}
-  \item They can be made geodesic: a new party can always be inserted between two others (\cref{thm:extension}).
-    Geodesics are defined in \cref{sec:geodesicbg}.
-  \item They are nonpositively curved: complete geodesic ones are CAT(0) (\cref{thm:curvature}).
-    So their triangles are at least as thin as Euclidean ones, and \cref{sec:catzero} gives the definition.
+  \item A new party can always be inserted between two parties $a$ and~$b$: for $s,t\ge0$ with $s+t=d(a,b)$, the spectral point extends to a new party $p$ with $d(a,p)=s$ and $d(p,b)=t$ (\cref{thm:extension}).
+  \item Once enough parties have been inserted, triangles of parties are no fatter than triangles in the plane with the same side lengths (\cref{thm:curvature}).
+    \Cref{sec:catzero} states this precisely.
   \item Over every field, flats occur in every dimension~$D$ (\cref{sec:existence}).
-    In a flat, $\delta(S)$ is the mean width of~$S$ (\cref{thm:meanwidth}).
+    In a flat, $\delta(S)$ is the mean width of~$S$, an average of the widths of $S$ in all directions (\cref{sec:unitlarger,thm:meanwidth}).
 \end{itemize}
 
 \paragraph{What is new.}
-The classical spectral points, namely flattening ranks, support functionals and quantum functionals, give only cut metrics, with two points at distance~$1$, and star metrics, with distances $\theta_a+\theta_b$.
-Both are tree metrics, and for both, $\delta(S)$ is the length of the cheapest tree joining~$S$.
+The classical spectral points are the flattening ranks, the support functionals and the quantum functionals.
+A flattening rank gives distance~$1$ between parties on different sides of its cut and $0$ between parties on the same side, a \emph{cut metric}.
+A support or quantum functional with weights $\theta_a$ gives distance $\theta_a+\theta_b$ between distinct parties $a$ and~$b$, a \emph{star metric}.
+The distance $\theta_a+\theta_b$ is the length of the path from $a$ to $b$ in a star whose leg to each party $a$ has length~$\theta_a$.
+Both are \emph{tree metrics}: the parties sit at vertices of a tree whose edges have positive lengths, several parties possibly at one vertex, and the distance is the length of the path between their vertices.
+For both, $\delta(S)$ is the total length of the smallest subtree containing the parties of~$S$ (\cref{sec:unitlarger,sec:flatcuts}).
 Flats behave differently in both respects.
 \begin{itemize}
   \item In a flat, the four corners of a square have distances that no tree metric has (\cref{fig:geos}).
   \item Unit tensors become cheaper than any tree.
-    Three parties at the corners of a unit equilateral triangle have $\delta=3/2$, while the shortest tree joining them in the plane, the Steiner tree, has length $\sqrt3\approx1.73$ (\cref{fig:triangle}).
+    Three parties at the corners of a unit equilateral triangle in a flat have $\delta=3/2$, while the shortest tree joining them in the plane has length $\sqrt3\approx1.73$ (\cref{fig:triangle}).
 \end{itemize}
-So the spectral points of ETG differ from all the classical ones, and by Strassen's duality (\cref{sec:duality}), each new spectral point is a new obstruction.
+So the spectral points of ETG differ from all the classical ones.
 
-\subsection{Unit matrices and distances}
-For a nonempty set $S$ of parties and an integer $q\ge1$, the unit tensor of size $q$ on~$S$ is
+\subsection{Unit matrices and distances}\label{sec:unitmatrices}
+In formulas, for a nonempty set $S$ of parties and an integer $q\ge1$, the unit tensor of size $q$ on~$S$ is
 \[
   \unit q_S=\sum_{s=1}^{q}\bigotimes_{j\in S}e_s^{(j)},
 \]
@@ -2058,16 +2070,23 @@ The tensor
 \[
   \unit q_{ab}=\sum_{s=1}^{q}e_s^{(a)}\otimes e_s^{(b)}
 \]
-is the $q\times q$ identity matrix shared by $a$ and~$b$, and we call it a \emph{unit matrix}.
+is the unit matrix of \cref{sec:picture}, the $q\times q$ identity matrix shared by $a$ and~$b$.
 
 For a graph $G$ with vertex set~$J$ and an integer $q_{ab}\ge1$ for each edge $ab$ of~$G$, the \emph{graph tensor} of $G$ is the product $\bigotimes_{ab}\unit{q_{ab}}_{ab}$ over the edges of~$G$~\cite{CZ19,CVZ19}.
 Products are formed party by party, so in the graph tensor each party holds one index for each edge at it.
 
 A unit matrix moves indices.
-If a tensor $T$ has an index of dimension $q$ held by~$a$, contract that index with the $a$-side of $\unit q_{ab}$.
-The result is the same array, with that index now held by~$b$.
+Let $T$ be a tensor with an index $s$ of dimension $q$ held by~$a$.
+In $T\otimes\unit q_{ab}$, party $a$ holds $s$ and the index $t$ of $\unit q_{ab}$ at~$a$, and $b$ holds, besides its indices of~$T$, the index $y$ of $\unit q_{ab}$ at~$b$.
+Let $a$ contract $s$ with~$t$.
+Writing $T(\dots,s,\dots)$ for the entries of~$T$, with its other indices fixed, the result has entries
+\[
+  \sum_{s,t}\mathbf 1[s=t]\,T(\dots,s,\dots)\,\mathbf 1[t=y]=T(\dots,y,\dots).
+\]
+So the result is the array~$T$, with the index $s$ replaced by the index~$y$, which $b$ holds.
+We say that the index has moved from $a$ to $b$ along~$\unit q_{ab}$.
 
-Recall from \cref{sec:picture} that a spectral point $F$ on $J$ gives each pair of distinct parties the distance $d(a,b)=\log_2F(\unit2_{ab})$, and set $d(a,a)=0$.
+Recall from \cref{sec:picture} that a spectral point $F$ on $J$ gives each pair of distinct parties the distance $d(a,b)=\log_2F(\unit2_{ab})$, and that $d(a,a)=0$.
 For integers $m$ and $k$ with $2^k\le q^m<2^{k+1}$, the unit matrix $\unit q_{ab}^{\otimes m}=\unit{q^m}_{ab}$ restricts to $\unit2_{ab}^{\otimes k}$ and is a restriction of $\unit2_{ab}^{\otimes(k+1)}$.
 So $2^{k\,d(a,b)}\le F(\unit q_{ab})^m\le2^{(k+1)\,d(a,b)}$.
 Letting $m\to\infty$, with $k/m\to\log_2q$, gives $F(\unit q_{ab})=q^{d(a,b)}$.
@@ -2082,8 +2101,8 @@ The unit tensor $\unit2_J$ has entry~$1$ exactly when all its indices are equal,
 So the covectors turn $\unit2_J$ into $\unit2_{ab}$.
 Also $\unit1\le\unit2_{ab}$, so $1\le F(\unit2_{ab})\le F(\unit2_J)=2$.
 
-For the triangle inequality, let $b$ apply the map $e_s\otimes e_t\mapsto[s=t]$ to the two indices it holds.
-The map turns $\unit2_{ab}\otimes\unit2_{bc}$ into $\unit2_{ac}$, so
+For the triangle inequality, let $b$ contract the two indices it holds in $\unit2_{ab}\otimes\unit2_{bc}$.
+As in the matrix product of \cref{sec:parties}, the result is the product of two identity matrices, which is~$\unit2_{ac}$, so
 \[
   F\bigl(\unit2_{ac}\bigr)\le F\bigl(\unit2_{ab}\bigr)\cdot F\bigl(\unit2_{bc}\bigr).\qedhere
 \]
@@ -2096,7 +2115,7 @@ Take $J=\{a,b,c\}$ and compute the distances of the spectral points of \cref{sec
     The matrix $\unit2_{ab}$ flattens to a $2\times2$ identity matrix of rank~$2$, so $d(a,b)=1$, and likewise $d(a,c)=1$.
     The matrix $\unit2_{bc}$ has nothing at~$a$, so its flattening has a single row and $d(b,c)=0$.
   \item \textbf{Support functional with weights $\theta$.}
-    The support of $\unit2_{ab}$ is the two triples $(0,0,0)$ and $(1,1,0)$, since $c$ holds a one-dimensional space.
+    The support of $\unit2_{ab}$ is the two triples $(1,1,1)$ and $(2,2,1)$, since the index of $c$ takes the single value~$1$.
     The uniform distribution makes the marginals at $a$ and $b$ fair coins, so $d(a,b)=\theta_a+\theta_b$.
 \end{itemize}
 So the flattening rank puts $b$ and $c$ at the same point, with $a$ at distance~$1$.
@@ -2109,15 +2128,15 @@ The values of a spectral point on unit matrices bound its values on all tensors 
 They also determine its values on the tensors built from unit matrices, such as matrix multiplication.
 
 \paragraph{Unit matrices carry indices, which gives upper bounds.}
-Contracting an index with one end of $\unit q_{ab}$ moves it from $a$ to~$b$.
-So every tensor can be assembled in two steps: first let one party $c$ hold all of its indices, and then send each index to its owner along a unit matrix.
-Precisely, let $T_c$ be $T$ with every index held by~$c$, and let $q_j=\dim V_j$.
+A unit matrix $\unit q_{ab}$ can move an index of dimension $q$ from $a$ to~$b$ (\cref{sec:unitmatrices}).
+So every tensor can be assembled in two steps: first let one party $c$ hold all of its indices, and then move each index to its owner along a unit matrix.
+Precisely, let $T_c$ be $T$ with every index held by~$c$, and let $q_j=|X_j|$, so that party $j$ holds an index of dimension~$q_j$.
 Then
 \[
   T\le T_c\otimes\bigotimes_{j\ne c}\unit{q_j}_{cj},
 \]
-since $c$ only has to contract each of its indices with the matching unit matrix.
-A nonzero tensor held by one party is a single vector, so $T_c$ is equivalent to $\unit1$ and $F(T_c)=1$.
+since $c$ only has to move the index of each party $j$ along~$\unit{q_j}_{cj}$.
+A nonzero tensor held by one party is a single nonzero vector, so $T_c\le\unit1$ and $\unit1\le T_c$, and $F(T_c)=1$.
 Hence
 \[
   H(T)\le\sum_{j\ne c}d(c,j)\,\log_2q_j\qquad\text{for every party }c.
@@ -2208,7 +2227,7 @@ So the distances bound both tensors but do not tell them apart, and the full spe
 Matrix multiplication sits at $H=P=2$ in both columns, as the formula $F(\unit{q,q,q})=q^P$ predicts.
 \end{example}
 
-\subsection{Unit tensors on larger sets}
+\subsection{Unit tensors on larger sets}\label{sec:unitlarger}
 For a nonempty set $S$ of parties, write
 \[
   \delta(S)=\log_2F\bigl(\unit2_S\bigr).
@@ -2218,7 +2237,7 @@ By definition $\delta(\{a,b\})=d(a,b)$, and $\delta$ vanishes on single parties.
 By normalisation, $\delta(J)=1$.
 
 \begin{lemma}\label{lem:tree}
-Let $S$ be a nonempty set of parties, and suppose the parties of $S$ are vertices of a tree whose other vertices are also parties.
+Let $S$ be a nonempty set of parties with diameter $\diam(S)=\max_{a,b\in S}d(a,b)$, and suppose the parties of $S$ are vertices of a tree whose other vertices are also parties.
 Then
 \[
   \diam(S)\le\delta(S)\le\sum_{\text{edges }ab\text{ of the tree}}d(a,b).
@@ -2230,7 +2249,8 @@ For the lower bound, take $a,b\in S$ with $d(a,b)=\diam(S)$, and let every other
 The covectors turn $\unit2_S$ into $\unit2_{ab}$.
 
 For the upper bound, take the graph tensor of the tree, with a copy of $\unit2$ on each edge.
-At each vertex, a local map keeps only the terms in which all incident indices agree.
+A vertex with $k$ incident edges holds $k$ indices, and it applies the linear map that sends $e_{s_1}\otimes\dots\otimes e_{s_k}$ to $e_s$ if $s_1=\dots=s_k=s$, and to $0$ otherwise.
+The tree is connected, so the terms that survive at every vertex are those in which all indices are equal.
 What remains is the unit tensor $\unit2$ on all vertices of the tree, and the vertices outside $S$ apply the covector $e_s\mapsto1$ to leave $\unit2_S$.
 By multiplicativity the graph tensor has value $\prod_{ab}2^{d(a,b)}$ over the edges.
 \end{proof}
@@ -2283,7 +2303,7 @@ For $S=\{a\}$, the tensor $\unit2_S$ is the vector $e_1+e_2$ held by~$a$, a chan
 Geometrically, the parties sit at the leaves of a star with a leg of length $\theta_a$ to each party~$a$, and $\theta(S)$ is the length of the star joining $S$ through its centre.
 So for a support functional a shared bit costs exactly the length of a tree.
 The quantum functionals of \cref{sec:quantum} give the same star, and \cref{sec:insert} adds its centre as a party, at distance $\theta_a$ from each~$a$.
-\Cref{sec:flatcuts} shows that flattening ranks also have $\delta(S)$ equal to the length of the cheapest tree.
+\Cref{sec:flatcuts} shows that flattening ranks also have $\delta(S)$ equal to the length of the shortest tree.
 
 In a flat, a shared bit can cost less than every tree joining~$S$.
 There $\delta(S)$ is the mean width of~$S$: the length of the shadow of $S$ on a line through the origin, averaged over all directions of the line and scaled so that a segment has its own length (\cref{thm:meanwidth}).
@@ -2306,7 +2326,7 @@ The metric space of $R_C$ has two points.
     Otherwise both indices are rows or both are columns, and the flattening is a single nonzero column or row, of rank~$1$.
     So $d(a,b)=1$ across the cut and $0$ within a side: the space of parties is two points at distance~$1$.
   \item \emph{Unit tensors.} $R_C(\unit2_S)$ is $2$ if $S$ meets both sides, and $1$ otherwise.
-    So $\delta(S)$ is $1$ or~$0$, which is exactly the length of the cheapest tree joining $S$ in the two-point space.
+    So $\delta(S)$ is $1$ or~$0$, which is exactly the length of the shortest tree joining $S$ in the two-point space.
   \item \emph{Graph tensors.}
     An edge $ab$ inside one side contributes rank~$1$, and an edge $ab$ across the cut contributes rank~$q_{ab}$.
     So a graph tensor has $H=\sum\log_2q_{ab}$ over the edges $ab$ that cross the cut: a flattening rank measures a graph by a weighted cut.
@@ -2325,7 +2345,7 @@ with parties $1$, $2$, $3$ and $4$ for the four terms of a progression.
 The cut $\{1,3\}\mid\{2,4\}$ crosses neither edge, and it gives the number of nonempty sets~$A_r$.
 A cut that separates $1$ from $3$ and $2$ from $4$ gives $\sum_r|A_r|^2$.
 The cut $\{1\}\mid\{2,3,4\}$ gives $\sum_r|A_r|=|A|$.
-Karam's argument starts from the first of these cuts and refines it with test functions of low degree.
+Karam's argument starts from the first of these cuts and bounds a modified rank that allows only projections satisfying a degree condition~\cite{Kar26}.
 The refined rank is no longer a spectral point.
 \end{example}
 
@@ -2333,7 +2353,7 @@ The refined rank is no longer a spectral point.
 \paragraph{Three geometries on four parties.}
 \Cref{fig:geos} shows the three kinds of distance side by side.
 The flattening rank collapses each side of its cut to a point.
-The support and quantum functionals give star metrics, which are trees.
+The support and quantum functionals give star metrics.
 Neither gives Euclidean distances to the four corners of the square on the right.
 
 \begin{figure}[htbp]
@@ -2353,7 +2373,7 @@ Then $\theta_a+\theta_b=d(a,b)$, and $\theta_a\ge0$ by the triangle inequality.
 So over~$\C$, quantum functionals give Euclidean distances to the corners of every triangle, and $\delta(\{a,b,c\})=\theta_a+\theta_b+\theta_c$ is half the perimeter.
 
 Four points need not form a tree metric.
-By Buneman's four-point condition~\cite{Bun74}, a metric on four points $a_1$, $a_2$, $a_3$ and $a_4$ is a tree metric exactly when, of the three sums
+By Buneman's four-point condition~\cite{Bun74}, a pseudometric on four points $a_1$, $a_2$, $a_3$ and $a_4$ is a tree metric exactly when, of the three sums
 \ifmobile
 \begin{gather*}
   d(a_1,a_2)+d(a_3,a_4),\qquad d(a_1,a_3)+d(a_2,a_4),\\
@@ -2371,7 +2391,7 @@ So no tree metric, and in particular no star metric, gives four parties the Eucl
 \paragraph{Averaging flattening ranks over random cuts.}\label{sec:randomcut}
 Crofton's formula~\cite{Cro68,Sch14} suggests which values a spectral point with Euclidean distances should take.
 Let the parties be points of~$\R^D$, and pick a random hyperplane, with a uniformly random direction and a uniformly random offset over a range containing all the parties.
-The hyperplane separates two parties $a$ and $b$ with probability proportional to~$\|a-b\|$, and it splits a finite set $S$ with probability proportional to the mean width of~$S$, defined in \cref{sec:flats}, with the same constant.
+The hyperplane separates two parties $a$ and $b$ with probability proportional to~$\|a-b\|$, and it splits a finite set $S$ with probability proportional to the mean width of~$S$ (\cref{sec:unitlarger}), with the same constant.
 Each such hyperplane is a cut of the parties, with its own flattening rank.
 
 So averaging $\log_2R_C$ over random hyperplane cuts would give $d(a,b)$ proportional to $\|a-b\|$ and $\delta(S)$ proportional to the mean width.
@@ -2383,7 +2403,7 @@ Across these two cuts, $\unit2_{a_1a_2}$ has ranks $1$ and~$2$, and $\unit2_{a_2
 On $\unit2_{a_1a_2}\oplus\unit2_{a_2a_3}$ both ranks are~$3$, so the geometric mean is~$3$.
 Additivity would demand $\sqrt2+\sqrt2=2\sqrt2\approx2.83$.
 On unit matrices, the average of the two cuts gives the sides of the square the distance $\frac12$ and the diagonals the distance~$1$.
-These distances violate the four-point inequality of \cref{sec:fourpoint}, so no spectral point has them.
+These distances violate an inequality on four points that every spectral point satisfies (\cref{sec:fourpoint}), so no spectral point has them.
 
 \paragraph{The question.}
 Two questions remain.
@@ -2397,8 +2417,9 @@ Every finite set of points of~$\R^D$ carries a spectral point with Euclidean dis
 \section{Logarithms of spectral points}\label{sec:prices}
 
 ETG works throughout with $H(T)=\log_2F(T)$.
-Logarithms turn products into sums, so $H$ adds up along a tensor network the way length adds up along a path.
-This section proves three lemmas that bound $H$ on tensor networks, with an example for each.
+Logarithms turn products into sums, so $H$ adds up over the factors of a tensor product the way length adds up along a path.
+This section proves three lemmas, with an example for each.
+They bound the change of $H$ when an index moves, the value of $H$ on a sum, and its value on a network of tensors joined by unit matrices.
 
 \subsection{Assigning and moving indices}
 Fix a tensor $T$ with $r$ indices of dimensions $q_1,\dots,q_r$, and assign each index to a party, the $i$th index to the party~$a_i$.
@@ -2435,7 +2456,7 @@ For two assignments $(a_1,\dots,a_r)$ and $(b_1,\dots,b_r)$ of the indices of~$T
 \end{lemma}
 
 \begin{proof}
-To move the $i$th index from $a_i$ to~$b_i$, tensor with $\unit{q_i}_{a_ib_i}$ and contract its $a_i$-side with the index, as in \cref{sec:points}.
+Move the $i$th index from $a_i$ to $b_i$ along $\unit{q_i}_{a_ib_i}$, as in \cref{sec:unitmatrices}.
 By monotonicity and multiplicativity, the move raises $H$ by at most $d(a_i,b_i)\log_2q_i$.
 Moving the index back is the same construction.
 Moving the indices one at a time gives the lemma.
@@ -2448,6 +2469,8 @@ In particular, parties at distance zero can be merged without changing~$H$.
 
 \subsection{Metric spaces of parties}\label{sec:spaces}
 ETG allows infinitely many parties at once.
+A \emph{metric space} is a set with a pseudometric under which distinct points have positive distance.
+By \cref{lem:move}, parties at distance~$0$ can exchange indices without changing~$H$, so they can be identified, and ETG does so.
 It considers a metric space $(J,d)$ of parties, possibly infinite, together with a number $H(T;a_1,\dots,a_r)$ for every tensor $T$ and every assignment of its indices to parties $a_1,\dots,a_r\in J$.
 These numbers satisfy two conditions.
 \begin{itemize}
@@ -2461,6 +2484,11 @@ These numbers satisfy two conditions.
 \end{itemize}
 Here $\delta(S)=H(\unit2_S)$, so $F_S(\unit2_S)=2$, as normalisation requires.
 ETG calls such a structure a spectral space, and we say \emph{metric space of parties}.
+
+Two operations produce new metric spaces of parties from old ones, and these notes use them without proof.
+\emph{Rescaling} multiplies all distances and all values of $H$ by one positive constant.
+\emph{Passing to a limit} adds the limits of Cauchy sequences of parties, or takes the limit of a sequence of metric spaces of parties whose points have been matched.
+In both cases the new values of $H$ are limits of old ones, and ETG shows that the result is again a metric space of parties~\cite[\S2.3]{ETG}.
 
 The factor $\delta(S)$ makes the numbers $H$ independent of the finite set of parties on which they are computed.
 A spectral point $F$ on a large set~$J$, evaluated on tensors on a subset $S\subseteq J$, gives $\unit q_S$ the value $q^{\delta(S)}$ rather than~$q$.
@@ -2521,27 +2549,25 @@ The bound holds even when terms cancel.
 \Cref{sec:existence} uses this for error terms that are differences of two tensors.
 
 \subsection{Tensor networks}
+A \emph{tensor network} on a set of parties consists of a graph on the parties, an integer $q_{ab}\ge1$ on each edge~$ab$, and a tensor $T_a$ held by each party $a$ alone, called its \emph{local tensor}.
+The network \emph{computes} every restriction of the product $\bigotimes_aT_a\otimes\bigotimes_{ab}\unit{q_{ab}}_{ab}$ of the local tensors and the graph tensor.
+Typically, $a$ moves an index of $T_a$ to $b$ along $\unit{q_{ab}}_{ab}$, and $b$ contracts it with an index of~$T_b$.
+The edge $ab$ then sums over an index shared by $T_a$ and~$T_b$, as in the matrix product of \cref{sec:parties}.
+
 \begin{lemma}[Networks]\label{lem:network}
-If $T$ is built from tensors $T^{(1)},\dots,T^{(m)}$ by tensor products, local maps and contractions, then $H(T)\le\sum_iH(T^{(i)})$.
-For a tensor network in which the parties hold local tensors and each edge $ab$ between parties carries a unit matrix $\unit{q_{ab}}_{ab}$,
-\ifmobile
-\begin{multline}\label{eq:rule3}
-  H(\text{network})\\
-  \le\sum_{\text{edges }ab}d(a,b)\,\log_2q_{ab}.
-\end{multline}
-\else
+If $T$ is built from tensors $T^{(1)},\dots,T^{(m)}$ by tensor products and local maps, then $H(T)\le\sum_iH(T^{(i)})$.
+Every tensor $T$ computed by a tensor network satisfies
 \begin{equation}\label{eq:rule3}
-  H(\text{network})\le\sum_{\text{edges }ab}d(a,b)\,\log_2q_{ab}.
+  H(T)\le\sum_{\text{edges }ab}d(a,b)\,\log_2q_{ab}.
 \end{equation}
-\fi
 \end{lemma}
 
 \begin{proof}
-Tensor products add values of~$H$, by multiplicativity, and local maps and contractions are restrictions, so they do not increase~$H$.
-For the network, the local tensors are held by single parties and have $H=0$, and $H(\unit{q_{ab}}_{ab})=d(a,b)\log_2q_{ab}$.
+Tensor products add values of~$H$, by multiplicativity, and local maps are restrictions, so they do not increase~$H$.
+For the network, each local tensor is held by a single party and has $H\le0$ (\cref{sec:whyunit}), and $H(\unit{q_{ab}}_{ab})=d(a,b)\log_2q_{ab}$.
 \end{proof}
 
-For the graph tensor itself, with no local tensors, multiplicativity makes \eqref{eq:rule3} an equality.
+For the graph tensor itself, with every local tensor equal to the scalar~$1$, multiplicativity makes \eqref{eq:rule3} an equality.
 For the triangle, it recovers $H(\unit{q,q,q})=P\log_2q$ from \cref{sec:whyunit}.
 For $\unit2_{ab}\otimes\unit2_{bc}$ contracted at~$b$, \cref{lem:network} is the triangle inequality of \cref{lem:pseudometric}.
 
@@ -2568,7 +2594,7 @@ For points $x$ and $y$ of~$J$, a \emph{geodesic} from $x$ to $y$ is a map $\gamm
 \[
   d\bigl(\gamma(s),\gamma(t)\bigr)=|s-t|\qquad\text{for all }s,t\in[0,\ell].
 \]
-Then $\ell=d(x,y)$, and the image of $\gamma$, an isometric copy of the interval $[0,\ell]$, is a \emph{segment} from $x$ to~$y$.
+Then $\ell=d(x,y)$, and the image of $\gamma$, a copy of the interval $[0,\ell]$ with the same distances, is a \emph{segment} from $x$ to~$y$.
 The space $J$ is \emph{geodesic} if every two points are joined by a geodesic, and \emph{uniquely geodesic} if they are joined by exactly one.
 A \emph{midpoint} of $x$ and $y$ is a point $m$ with $d(x,m)=d(m,y)=\frac12d(x,y)$.
 \end{definition}
@@ -2580,11 +2606,12 @@ In a uniquely geodesic space, write $[x,y]_t$ for the point at fraction $t$ of t
 
 \begin{example}\label{ex:geodesic}\leavevmode
 \begin{itemize}
-  \item A normed space is geodesic, since straight segments are geodesics.
-    It is uniquely geodesic exactly when the norm is strictly convex.
-    In the plane with the $\ell_1$ norm, every staircase path from $(0,0)$ to $(1,1)$ that only moves right and up is a geodesic.
-  \item A metric tree, such as a star, is uniquely geodesic.
-    The geodesic between two points is the path between them in the tree, so between two leaves of a star it runs through the centre.
+  \item A \emph{normed space} is a real vector space with a norm, a function with $\|x\|>0$ for $x\neq0$, $\|\lambda x\|=|\lambda|\,\|x\|$ and $\|x+y\|\le\|x\|+\|y\|$, and with the distance $\|x-y\|$.
+    It is geodesic, since straight segments are geodesics.
+    It is uniquely geodesic exactly when the norm is \emph{strictly convex}: $\|x+y\|<\|x\|+\|y\|$ unless one of $x$ and $y$ is a nonnegative multiple of the other.
+    In the plane with the $\ell_1$ norm $|x_1|+|x_2|$, every staircase path from $(0,0)$ to $(1,1)$ that only moves right and up is a geodesic.
+  \item A \emph{metric tree} is a tree whose edges are copies of real intervals of given lengths, with the distance between two of its points measured along the path between them.
+    It is uniquely geodesic, and the geodesic between two points is the path between them, so between two leaves of a star it runs through the centre.
   \item The round sphere, with distance measured along great circles, is geodesic but not uniquely so.
     Two antipodal points are joined by infinitely many half great circles.
   \item A finite metric space with at least two points is never geodesic.
@@ -2593,15 +2620,15 @@ In a uniquely geodesic space, write $[x,y]_t$ for the point at fraction $t$ of t
 \end{example}
 
 By the last example, a geodesic space of parties must be infinite, so limits are needed.
-A metric space is \emph{complete} if every Cauchy sequence converges.
+A sequence $(x_n)$ is a \emph{Cauchy sequence} if $d(x_m,x_n)\to0$ as $m,n\to\infty$, and a metric space is \emph{complete} if every Cauchy sequence converges.
 In a complete space, midpoints are enough: if every two points have a midpoint, the space is geodesic.
 For the proof, take a midpoint of $x$ and~$y$, then midpoints of the two halves and so on.
-These midpoints define $\gamma$ on the dyadic points of $[0,\ell]$.
+These midpoints define $\gamma$ at the points $k\ell/2^n$ of $[0,\ell]$.
 The triangle inequality shows that $\gamma$ preserves distances there, and completeness extends it to all of $[0,\ell]$.
 
 \paragraph{In this setting.}
 The points are parties, with distances $d(a,b)=\log_2F(\unit2_{ab})$, and \cref{sec:spaces} allows infinitely many of them.
-A geodesic from $a$ to $b$ is then a continuum of parties $p_t$, one for each $t\in[0,d(a,b)]$, with $p_0=a$, $p_{d(a,b)}=b$ and $d(p_s,p_t)=|s-t|$.
+A geodesic from $a$ to $b$ is then a family of parties $p_t$, one for each $t\in[0,d(a,b)]$, with $p_0=a$, $p_{d(a,b)}=b$ and $d(p_s,p_t)=|s-t|$.
 The spectral point assigns values to tensors whose indices sit at any of these parties.
 \Cref{lem:oneindex} below shows how such a value changes as an index slides along the segment.
 A finite set of parties is never geodesic, and \cref{sec:insert} explains how ETG passes to geodesic spaces.
@@ -2616,9 +2643,8 @@ Each point $u$ on a side of the geodesic triangle has a \emph{comparison point} 
 A geodesic space is \emph{CAT(0)} if every geodesic triangle is at least as thin as its comparison triangle: $d(u,v)\le\|\bar u-\bar v\|$ for all points $u$ and $v$ on its sides.
 \end{definition}
 
-The name is due to Gromov.
-The letters honour Cartan, Alexandrov and Toponogov, and the $0$ is the curvature of the model space, the Euclidean plane.
-Comparing instead with a sphere or a hyperbolic plane of constant curvature~$\kappa$ defines CAT($\kappa$).
+The name is due to Gromov, and the letters honour Cartan, Alexandrov and Toponogov.
+The $0$ is the curvature of the Euclidean plane, with which the triangles are compared.
 
 An equivalent condition uses only midpoints.
 If $m$ is the midpoint of $x$ and $y$ in the Euclidean plane, Apollonius's theorem says
@@ -2650,13 +2676,13 @@ The midpoint inequality, due to Bruhat and Tits, is the form used in proofs.
 \begin{example}\label{ex:catzero}\leavevmode
 \begin{itemize}
   \item Euclidean spaces are CAT(0), with equality in~\eqref{eq:cn}.
-    So are hyperbolic spaces, whose triangles are thinner.
   \item Trees are CAT(0).
     In a tripod with legs of length~$1$, put $x$ and $y$ at two leaves and $z$ at the third, so that $m$ is the centre (\cref{fig:catzero}).
     Then $d(z,m)^2=1$, while the right side of \eqref{eq:cn} is $\frac12\cdot4+\frac12\cdot4-\frac14\cdot4=3$.
   \item Spheres are not CAT(0): their triangles are fatter than Euclidean ones.
   \item A normed plane is CAT(0) only if it is Euclidean.
-    In a normed space, \eqref{eq:cn} for all choices of points forces the parallelogram law, which characterises inner product norms.
+    In a normed space, \eqref{eq:cn} for all choices of points forces the \emph{parallelogram law} $\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2$.
+    By a theorem of Jordan and von Neumann, a norm with this property is $\langle x,x\rangle^{1/2}$ for an inner product.
 \end{itemize}
 \end{example}
 
@@ -2696,12 +2722,13 @@ The extended support functional leaves old values unchanged, since $p$ holds not
 
 \begin{proof}[Idea of proof]
 The proof applies \cref{thm:extensionform}, the existence form of Strassen's duality.
-One prescribes the old values together with the two new unit matrices $\unit2_{ap}$ and $\unit2_{pb}$, and checks that no restriction contradicts the prescription.
-The only dangerous restrictions contract the new party away.
-Contracting $p$ collapses the matrices through $p$ into an old unit matrix from $a$ to~$b$, which stays within the prescription because $s+t=d(a,b)$.
+One prescribes the old values together with the values $2^s$ and $2^t$ of the new unit matrices $\unit2_{ap}$ and $\unit2_{pb}$, and checks that no asymptotic restriction contradicts the prescription.
+A restriction that might contradict it is tested by letting $p$ apply covectors to everything it holds, which turns it into a restriction among old tensors, whose values are known.
+For example, contracting at $p$ turns $\unit2_{ap}\otimes\unit2_{pb}$ into~$\unit2_{ab}$.
+The prescribed value $2^s\cdot2^t$ of the product is $2^{d(a,b)}=F(\unit2_{ab})$, so this restriction passes the test.
 \end{proof}
 
-Inserting midpoints again and again and taking limits, as in \cref{sec:geodesicbg}, gives the complete geodesic spaces of \cref{cor:geodesic}.
+Inserting midpoints again and again and passing to a limit (\cref{sec:geodesicbg,sec:spaces}) gives the complete geodesic spaces of \cref{cor:geodesic}.
 Between any two points runs a segment of parties, a copy of an interval carrying values of~$H$.
 
 \subsection{Moving one index along a segment}
@@ -2721,19 +2748,24 @@ Then $H(T;c)=d(z,c)$, and the lemma says that the distance to $z$ is convex alon
 In Euclidean space this statement is the convexity of $x\mapsto\|x-z\|$.
 \end{example}
 
-The proof uses fermionic operators.
-In the smallest case, take the exterior algebra of a one-dimensional space, spanned by $1$ and~$e$.
-Creation $L$ sends $1\mapsto e$ and $e\mapsto0$, annihilation $L^*$ sends $e\mapsto1$ and $1\mapsto0$, and $L^*L+LL^*$ is the identity, since both $1$ and $e$ are fixed.
-
-In the $n$th power, the marked index has dimension~$q^n$.
-On the exterior algebra of $\K^{q^n}$, creation operators $L_i$ and annihilation operators $L_j^*$ satisfy
+The proof uses the exterior algebra, whose operators physicists call fermionic.
+For an integer $m\ge1$, the \emph{exterior algebra} of $\K^m$ is the vector space with a basis vector $e_A$ for each subset $A\subseteq[m]$.
+Its part of \emph{degree}~$\beta$ is spanned by the $e_A$ with $|A|=\beta$, and has dimension $\binom m\beta$.
+For $i\in[m]$ and $A\subseteq[m]$, let $\sigma=(-1)^{|\{x\in A:x<i\}|}$.
+The \emph{creation operator} $L_i$ sends $e_A$ to $\sigma e_{A\cup\{i\}}$ if $i\notin A$, and to $0$ if $i\in A$.
+The \emph{annihilation operator} $L_i^*$ sends $e_A$ to $\sigma e_{A\setminus\{i\}}$ if $i\in A$, and to $0$ if $i\notin A$.
+For $m=1$, with $1=e_\varnothing$ and $e=e_{\{1\}}$, creation sends $1\mapsto e$ and $e\mapsto0$, and annihilation sends $e\mapsto1$ and $1\mapsto0$.
+So $L_1^*L_1+L_1L_1^*$ fixes both $1$ and~$e$, and it is the identity.
+For general~$m$, checking the signs on each $e_A$ gives
 \begin{equation}\label{eq:fermion}
-  L_j^*L_i+L_iL_j^*=[i=j]\,I.
+  L_j^*L_i+L_iL_j^*=\mathbf 1[i=j]\,I\qquad\text{for all }i,j\in[m].
 \end{equation}
-The identity holds over the integers, hence in every characteristic.
-We use it on exterior degree~$\beta$, of dimension~$N$, whose neighbouring degrees have dimensions $N_+$ and~$N_-$.
+The identity has integer coefficients, so it holds over every field.
 
-Summing the identity against the marked index splits the task ``move the index to~$c$'' into two routes along the segment, drawn in \cref{fig:routes}.
+In the $n$th power, the marked index has dimension~$q^n$, and we take $m=q^n$.
+We use the part of degree $\beta$, of dimension $N=\binom m\beta$, and the parts of degrees $\beta+1$ and $\beta-1$, of dimensions $N_+$ and~$N_-$.
+The right side of \eqref{eq:fermion} is the unit matrix in $i$ and~$j$, times the identity map~$I$.
+So contracting the marked index with $j$ moves it to~$i$, and the left side splits this move into two routes along the segment, drawn in \cref{fig:routes}.
 \begin{itemize}
   \item The first route creates at~$c$, sends the slightly larger space of dimension $N_+$ to~$b$ and annihilates against $T$ there.
   \item The second route annihilates against $T$ at~$a$, sends the slightly smaller space of dimension $N_-$ to~$c$ and creates there.
@@ -2769,8 +2801,9 @@ If both indices of $\unit2$ travel from $a$ to $b$ together, they always sit at 
 Moving them one at a time would only bound it by $2t(1-t)\cdot d(a,b)$.
 
 \begin{corollary}[Geodesics]\label{cor:geodesic}
-Every metric space of parties embeds, with all values of $H$ unchanged, in a complete uniquely geodesic one.
-Along simultaneous geodesics $H$ is convex.
+Every metric space of parties is contained in a complete uniquely geodesic one, with the same values of~$H$ on the old parties.
+In such a space, let each index of a tensor move along a geodesic, all at the same fraction $t$ of the way.
+Then $H$ is a convex function of~$t$.
 \end{corollary}
 
 In particular, if $[a,b]_t$ is the point at fraction $t$ from $a$ to~$b$, then
@@ -2785,7 +2818,7 @@ In particular, if $[a,b]_t$ is the point at fraction $t$ from $a$ to~$b$, then
 \end{equation}
 \fi
 This inequality is \emph{Busemann convexity}~\cite{Bus48}.
-Every strictly convex normed space satisfies it, for instance $\R^2$ with the $\ell_3$ norm, so convexity alone does not single out Euclidean space.
+Every strictly convex normed space satisfies it, for instance $\R^2$ with the $\ell_3$ norm $(|x_1|^3+|x_2|^3)^{1/3}$, so convexity alone does not single out Euclidean space.
 
 \paragraph{Nonpositive curvature.}
 Among normed spaces, the CAT(0) condition of \cref{sec:catzero} holds only for Euclidean ones (\cref{ex:catzero}).
@@ -2798,14 +2831,16 @@ Every complete geodesic metric space of parties is CAT(0).
 So these geometries are nonpositively curved, like trees and Euclidean space.
 \Cref{thm:curvature} is the first strong restriction on the metrics that spectral points can give.
 ETG's proof has four steps.
-First, the product of two unit matrices on four endpoints splits as a sum of two tensors that factor across different cuts, so the rank of the internal connection on one cut can be traded against the other.
+First, the product of two unit matrices $\unit{q}_{ab}$ and $\unit{q'}_{cd}$, with four distinct ends, is a sum $T_++T_-$.
+Here $T_+$ has small flattening rank across the cut $\{a,c\}\mid\{b,d\}$, and $T_-$ across the cut $\{a,d\}\mid\{b,c\}$, and a parameter trades the bound on one rank against the bound on the other.
 ETG credits this construction to a 2026 Anthropic preprint~\cite{Ant26} and to an integral construction with fermionic operators by Khoruzhii~\cite{Kho26}.
-Second, if the distances of a normed plane occur as distances~$d$, the splitting forces the parallelogram law, so the norm is Euclidean.
-Third, two geodesics from one point whose separation grows exactly linearly span a sector with a norm, and by the second step the sector is Euclidean.
-Fourth, rescaling at a point produces such sectors from any pair of geodesics, and convexity carries the sector inequality back to give the midpoint inequality.
+Second, if the distances of a normed plane occur as distances~$d$, the splitting forces the parallelogram law, so the norm comes from an inner product.
+Third, suppose that two geodesics start at one point and that the distance between their points at time $t$ is proportional to~$t$.
+Then the segments between them carry the distances of a region between two rays in a normed plane, and by the second step that norm comes from an inner product.
+Fourth, rescaling by larger and larger factors around a point, followed by a limit, produces such pairs of geodesics from any pair of geodesics, and convexity carries the resulting inequality back to give the midpoint inequality.
 
 \subsection{The four-point inequality}\label{sec:fourpoint}
-\Cref{thm:curvature} implies an inequality that ETG uses throughout, in particular for the exclusion of near-cubes in \cref{sec:existence}.
+\Cref{thm:curvature} implies an inequality that ETG uses throughout, in particular in Step~2 of \cref{sec:existence}, which excludes configurations close to the corners of a cube.
 For any parties $a_1$, $a_2$, $a_3$ and $a_4$ of a metric space of parties,
 \ifmobile
 \begin{multline}\label{eq:fourpoint}
@@ -2837,32 +2872,37 @@ In words, the diagonals of a quadrilateral are controlled by its sides.
 \end{example}
 
 So this average of two cut metrics is not the metric of any spectral point, although each of the two cut metrics is one.
-Averages of cut metrics are exactly the $\ell_1$-embeddable metrics~\cite{DL97}, so the four-point inequality rules out part of $\ell_1$ geometry, while Euclidean geometry meets it with equality for parallelograms.
+The sums of nonnegative multiples of cut metrics are exactly the distances between finitely many points of some~$\R^N$ in the $\ell_1$ norm $\sum_i|x_i|$~\cite{DL97}.
+So the four-point inequality rules out part of $\ell_1$ geometry, while Euclidean geometry meets it with equality for parallelograms.
 
 Equality has rigid consequences.
-Four points with the six distances of a Euclidean rectangle span a flat rectangle, and the corners of a Euclidean cube span a solid isometric cube.
-\Cref{sec:existence} builds its key obstruction, the exclusion of near-cubes, on the statement about cubes.
+Suppose four parties have the six distances of the corners of a rectangle in the plane.
+Then the segments between points on opposite sides form a set of parties with the distances of all points of the solid rectangle.
+Likewise, parties with the distances of the corners of a cube in~$\R^D$ lie in a set of parties with the distances of all points of the solid cube.
+\Cref{sec:existence} builds its key obstruction on the statement about cubes.
 
 % ===============================================================
 \section{Euclidean flats and mean width}\label{sec:flats}
 
-As in \cref{sec:picture}, a flat of dimension $D$ is an isometric copy of~$\R^D$~\cite{BH99}.
+As in \cref{sec:picture}, a flat of dimension $D$ is a set of parties identified with the points of~$\R^D$ so that $d(a,b)=\|a-b\|$.
 This section shows that if a metric space of parties contains a flat, then $\delta(S)$ is the mean width of $S$ for every finite set $S$ in the flat.
 
 \subsection{Mean width}
-With $\xi$ a standard Gaussian vector in~$\R^D$, the \emph{mean width}~\cite{Sch14} of a finite set $S\subset\R^D$ is
+Let $S\subset\R^D$ be a finite set, or more generally a closed bounded set.
+For a unit vector $u\in\R^D$, the \emph{width} of $S$ in direction $u$ is $\max_{x\in S}\langle u,x\rangle-\min_{x\in S}\langle u,x\rangle$, the length of the projection of $S$ onto the line through the origin in direction~$u$.
+The \emph{mean width}~\cite{Sch14} $\MW(S)$ is the average of the width over a uniformly random unit vector~$u$, multiplied by the constant that gives every segment of length $\ell$ the mean width~$\ell$.
+We write $\MW$ rather than $W$ to keep it apart from the tensor~$W$.
+Equivalently, with $\xi$ a vector of $D$ independent standard Gaussian coordinates,
 \begin{equation}\label{eq:meanwidth}
   \MW(S)=\sqrt{2\pi}\;\E\max_{x\in S}\langle\xi,x\rangle.
 \end{equation}
-We write $\MW$ rather than $W$ to keep it apart from the tensor~$W$.
-Geometrically, $\MW(S)$ is the average length of the projections of $S$ onto lines through the origin, scaled so that a segment has its own length.
 
 The proof below uses five properties of~$\MW$.
 \begin{enumerate}
-  \item It depends only on the convex hull of~$S$.
+  \item It depends only on the convex hull of~$S$, the set of convex combinations of points of~$S$.
   \item It is unchanged by translations and rotations, and when $\R^D$ sits inside a larger space.
   \item It is Minkowski additive: $\MW(S+S')=\MW(S)+\MW(S')$, where $S+S'$ is the set of sums $x+y$ with $x\in S$ and $y\in S'$.
-  \item It is continuous in the Hausdorff distance.
+  \item It is continuous in the \emph{Hausdorff distance}, the least $r$ such that every point of each of two sets is within $r$ of some point of the other.
   \item A single point has mean width~$0$.
 \end{enumerate}
 
@@ -2931,11 +2971,11 @@ Index the three edges by $i,j,l\in[q]$, and fix a set $B\subseteq[q/3]$ of size 
 \end{itemize}
 In a surviving triple, $j-i$ and $l-j$ lie in $B$ and add up to $2b$ with $b\in B$.
 Then $j-i$, $b$ and $l-j$ form a $3$-term progression in~$B$, so all three are equal and the triple is $(i,\,i+b,\,i+2b)$.
-Any one party's pair now determines the triple, so the restriction is a diagonal tensor with about $q|B|/3$ entries.
+Any one party's pair now determines the triple, so after renaming the index values, the restriction is a unit tensor of size at least $q|B|/3$.
 
 \subsection{The mean-width formula}
 \begin{theorem}[ETG's Theorem~5.3]\label{thm:meanwidth}
-If $\R^D$ embeds isometrically in a metric space of parties, then $\delta(S)=\MW(S)$ for every finite $S\subset\R^D$.
+If a metric space of parties contains a flat of dimension~$D$, then $\delta(S)=\MW(S)$ for every finite $S\subset\R^D$.
 \end{theorem}
 
 Consequently $H(\unit q_S)=\MW(S)\cdot\log_2q$ for every finite $S\subset\R^D$.
@@ -2963,10 +3003,12 @@ The Minkowski sum of $S$ and its point reflection $-S$ has the convex hull of a 
 So segment additivity and subadditivity force $\delta(S'+S)=\delta(S')+\MW(S)$ for every finite set~$S'$.
 
 In the plane, every convex polygon is a Minkowski sum of triangles and segments, which finishes the proof there.
-In higher dimensions, ETG's Lemma~5.4 shows that combinations of the functions $u\mapsto\max_{x\in S}\langle u,x\rangle$ for triangles $S$ are dense (see also~\cite{SS07}), and continuity finishes the proof.
+In higher dimensions, ETG's Lemma~5.4 shows that every continuous function on the unit sphere is a uniform limit of linear combinations of the functions $u\mapsto\max_{x\in S}\langle u,x\rangle$ for triangles~$S$ (see also~\cite{SS07}).
+Here the three vertices of a triangle may lie on a line.
+Continuity then finishes the proof.
 \end{proof}
 
-The argument resembles Hadwiger's characterisation~\cite{Had57,Sch14} of mean width as the only continuous, rigid-motion invariant, Minkowski additive functional.
+The argument resembles Hadwiger's characterisation~\cite{Had57,Sch14} of mean width as the only function on closed bounded convex sets, up to a constant factor, that is continuous in the Hausdorff distance, unchanged by translations and rotations, and Minkowski additive.
 Here no invariance is assumed.
 The triangle bound and segment additivity determine the values.
 
@@ -2982,9 +3024,9 @@ The unit tensor $\unit2_S$ on the set $S$ of the three vertices, supported on th
 \end{figure}
 
 For the unit equilateral triangle $\delta=3/2$.
-The diameter is~$1$ and the shortest Steiner tree has length $\sqrt3\approx1.73$, so $\unit2_S$ is strictly cheaper than any tree of unit matrices that builds it.
+The diameter is~$1$ and the shortest tree joining the vertices in the plane has length $\sqrt3\approx1.73$, so $\unit2_S$ is strictly cheaper than any tree of unit matrices that builds it.
 
-This example is the first place where the new geometry departs from \cref{sec:points}, where $\delta(S)$ always equalled the length of the cheapest tree.
+This example is the first place where the new geometry departs from \cref{sec:points}, where $\delta(S)$ always equalled the length of the shortest tree.
 The difference grows with the number of parties: for $m$ parties at mutual distance~$1$, $\delta$ is about $\sqrt{2\pi\ln m}$, while every tree joining them has length at least $m/2$.
 
 \subsection{Cuts versus flats}\label{sec:cutsflats}
@@ -3002,12 +3044,12 @@ Flattening ranks were the main example of spectral points before ETG, and \cref{
     $d(a,b)$ & $1$ if $C$ separates $a$ and~$b$, else $0$ & $\|a-b\|$\\
     $\delta(S)$ & $1$ if $C$ splits $S$, else $0$ & mean width of $S$\\
     Graph tensors & weighted cut of the graph & weighted length of its edges\\
-    $\delta$ and trees & equal to the cheapest tree & can be smaller, as $3/2<\sqrt3$\\
+    $\delta$ and trees & equal to the shortest tree & can be smaller, as $3/2<\sqrt3$\\
     Other tensors & rank of one matrix & no formula known\\
     Origin & linear algebra & an existence proof (\cref{sec:existence})\\
     \bottomrule
   \end{tabularx}
-  \captionof{table}{A flattening rank and a Euclidean spectral point side by side.}
+  \captionof{table}{A flattening rank and a spectral point whose parties lie in a flat, side by side.}
   \label{tab:cutsflats}
 \end{center}
 
@@ -3015,19 +3057,21 @@ Crofton's formula connects the two columns (\cref{sec:randomcut}).
 Each hyperplane in $\R^D$ is a cut of the parties, with its own flattening rank, so one can average $\log_2R_C$ over random hyperplane cuts.
 On unit matrices this average is proportional to $d(a,b)$, and on unit tensors to $\delta(S)$.
 Both sides are additive under tensor products, so the agreement extends to every tensor product of unit tensors $\unit q_S$, graph tensors among them.
-On all of them, the $H$ of a Euclidean spectral point is exactly a rescaled average of $\log_2R_C$ over random cuts.
+On all of them, the values of $H$ for parties in a flat are exactly a rescaled average of $\log_2R_C$ over random cuts.
 
-The Euclidean spectral point is not that average, which is not additive (\cref{sec:randomcut}).
+The spectral point is not that average, which is not additive (\cref{sec:randomcut}).
 ETG shows that a spectral point with these values exists nevertheless: it agrees with the random-cut average on every product of unit tensors, and it is additive.
 No explicit formula for it is known, and its existence comes from the complexity-theoretic argument of \cref{sec:existence}.
 \Cref{sec:hilbert} checks additivity on the direct sum of the two unit matrices from \cref{sec:randomcut}.
 
-One flattening rank gives two points and a star metric gives a tree, and in both cases $\delta(S)$ is the length of the cheapest tree.
-A Euclidean spectral point gives a whole flat, with a continuum of distances, CAT(0) geometry and unit tensors that are cheaper than any tree joining their parties.
+One flattening rank gives two points and a star metric gives a tree, and in both cases $\delta(S)$ is the length of the shortest tree.
+A spectral point with parties in a flat gives a whole flat, with a continuum of distances, CAT(0) geometry and unit tensors that are cheaper than any tree joining their parties.
 
 \subsection{From flats to Hilbert space}\label{sec:hilbert}
+A \emph{real Hilbert space} is a real vector space with an inner product in which every Cauchy sequence converges, such as $\R^D$ or the space of square-summable real sequences.
 If flats exist in every finite dimension, then a whole real Hilbert space can be made a metric space of parties.
-Concentration of measure on high-dimensional frames lets one choose the values of $H$ on the Hilbert space so that they respect all isometries.
+ETG places each finite configuration of points in flats of growing dimension, in random positions.
+Configurations with the same distances then have nearly the same values of~$H$, and in the limit exactly the same values~\cite[\S6]{ETG}.
 
 \begin{namedtheorem}[ETG's Theorem 1.1]
 Over any field, every real Hilbert space carries the structure of a metric space of parties such that:
@@ -3064,6 +3108,9 @@ The section ends with Williams's method, which combines the two tools and is the
 
 \subsection{Circuits and machines}
 \paragraph{Circuits are tensor networks.}
+A \emph{Boolean circuit} is a directed graph without directed cycles whose vertices are input bits and gates.
+Each gate computes a bit from the bits on its incoming edges, called \emph{wires}, such as their AND, their OR or the NOT of one bit, and some gates are marked as outputs.
+The \emph{size} of a circuit is its number of gates and wires.
 The AND gate is the $2\times2\times2$ tensor with entry $1$ at $(x,y,z)$ when $z=x\wedge y$, and $0$ otherwise.
 Its support is
 \[
@@ -3071,29 +3118,35 @@ Its support is
 \]
 and every Boolean gate is a $0/1$ tensor in the same way.
 
-Now wire gates together, and let each internal wire carry a bit that is summed over.
-At given input and output bits, the contraction is $1$ exactly when the circuit maps those inputs to those outputs.
+Now make each gate a party with its gate tensor as local tensor, and let each wire between two gates carry a bit that is summed over.
+The result is a tensor network as in \cref{sec:prices}, with a unit matrix $\unit2$ on each wire.
+At given input and output bits, the sum is $1$ exactly when the circuit maps those inputs to those outputs.
 Only one term of the sum survives, the honest evaluation.
+ETG calls a network of this kind, in which every index is a bit, a \emph{bit network}.
+Its \emph{open bits} are the indices that are not summed over, its size is its number of local tensors and wires, and it is \emph{trivalent} if every local tensor has at most three indices.
 
 A bit used several times needs a \emph{copy tensor}, which is $1$ when all its indices agree.
 A copy tensor is the unit tensor $\unit2_S$ of \cref{sec:points}, with $S$ the set of gates that use the bit.
-For example, a CNF formula becomes a network with one copy tensor per variable, shared among the clauses containing it, and one $0/1$ tensor per clause.
-Contracting this network counts the satisfying assignments.
+For example, a \emph{CNF formula} is an AND of \emph{clauses}, each of which is an OR of variables and negated variables.
+The formula becomes a network with one copy tensor per variable, shared among the clauses containing it, and one $0/1$ tensor per clause, which is $1$ exactly when the clause is true.
+Summing over the bits of the variables counts the \emph{satisfying assignments}, the assignments of bits to the variables that make every clause true.
 
 So networks of $0/1$ tensors are circuits, and summing over free internal bits is counting.
 With field elements as entries, one gets weighted counting over any field.
 
 \paragraph{Machines, guesses and weights.}
-A \emph{random-access machine} (RAM) has a few registers and a large memory of $w$-bit words, and it can read or write any address in one step.
-Turing machines instead have tapes, which they access sequentially.
+A \emph{Turing machine} has a finite set of states and a tape of cells, each holding a symbol from a finite alphabet, and a head that sits at one cell.
+In one step it reads the symbol under the head and, depending on that symbol and its state, writes a symbol, moves the head one cell left or right and changes its state.
+A \emph{random-access machine} (RAM) instead has a few registers and a large memory of $w$-bit words, and it can read or write any address in one step.
 Time is the number of steps.
+A machine \emph{accepts} an input if it ends in an accepting state, and the set of inputs that it accepts is the \emph{language} it recognises.
 
 A \emph{nondeterministic} machine may guess a bit at any step, and it accepts if some sequence of guesses leads to acceptance.
 A \emph{weighted} machine over a field $\K$ instead outputs the sum, over accepting paths, of a weight attached to each path.
-If each accepting input has exactly one accepting path, the weighted value is simply the indicator of acceptance.
+If each accepted input has exactly one accepting path, the weighted value is simply the indicator of acceptance.
 
 \subsection{Cook--Levin: a computation is a system of local constraints}
-Write down the configuration of a machine at each time step, one row per step.
+Write down the \emph{configuration} of a machine at each time step, namely its state, its head position and the contents of its tape, one row per step.
 In this \emph{tableau} each entry of row $s+1$ is determined by a few nearby entries of row~$s$.
 A run is accepting exactly when every small window is valid and the first and last rows are right.
 
@@ -3105,7 +3158,7 @@ It verifies that the head moved one step and flipped the bit under it.
 
 So the statement that the machine accepts an input $x$ becomes the statement that a certain CNF formula is satisfiable, with the tableau as the satisfying assignment.
 This reduction is the Cook--Levin theorem~\cite{Coo71,Lev73}.
-In tensor form, the value of a run is a contraction of window checks:
+In tensor form, the value of a run is a sum over tableaux of products of window checks:
 \ifmobile
 \begin{equation}\label{eq:tableau}
   \operatorname{value}(x)=\sum_{\text{tableaux}}\ \prod_{\substack{\text{windows}\\\chi}}\chi\bigl(\text{cells seen by }\chi\bigr).
@@ -3115,23 +3168,25 @@ In tensor form, the value of a run is a contraction of window checks:
   \operatorname{value}(x)=\sum_{\text{tableaux}}\ \prod_{\text{windows }\chi}\chi\bigl(\text{cells seen by }\chi\bigr).
 \end{equation}
 \fi
-For a machine with unique witnesses this value is the acceptance indicator, over any field.
+For a machine in which each accepted input has exactly one accepting path, this value is the acceptance indicator, over any field.
 
 \paragraph{Small and succinct.}
 The naive tableau for time $t$ has $t^2$ cells.
-Oblivious simulations, due to Pippenger and Fischer~\cite{PF79}, cut the size to $O(t\log t)$.
-Following Schnorr~\cite{Sch78} and Cook~\cite{Coo88}, nondeterministic time $t$ reduces to satisfiability instances of size $t\cdot\polylog(t)$.
+A machine is \emph{oblivious} if the position of its head at each step depends only on the length of the input.
+Pippenger and Fischer~\cite{PF79} simulate a machine running in time $t$ by an oblivious one running in time $O(t\log t)$, whose run is described by $O(t\log t)$ local constraints.
+Write $\polylog(t)$ for $(\log t)^{O(1)}$.
+Following Schnorr~\cite{Sch78} and Cook~\cite{Coo88}, nondeterministic time $t$ reduces to CNF formulas of size $t\cdot\polylog(t)$ whose satisfiability is equivalent to acceptance.
 
 The reduction is also \emph{succinct}.
 The $i$th constraint can be computed from $i$ in time polynomial in $\log t$, because the instance repeats one local rule.
 
-So a problem in nondeterministic time $2^n$ becomes a formula with about $2^n$ clauses that is described by a tiny circuit.
+So a problem in nondeterministic time $2^n$ becomes a formula with about $2^n$ clauses, and a circuit of size polynomial in $n$ computes the $i$th clause from~$i$.
 Williams's version~\cite{Williams} has $O(2^n\cdot n^4)$ clauses, each computable in $O(n^4)$ time.
 
 \subsection{RAMs and the Gurevich--Shelah theorem}\label{sec:gurevich}
 A RAM breaks the locality of the tableau, since a step may read a word written long before.
 Gurevich and Shelah~\cite{GS} showed that the loss of locality costs only polylogarithmic factors for nondeterministic machines.
-Nondeterministic RAMs in nearly linear time recognise the same languages as nondeterministic Turing machines in nearly linear time.
+Nondeterministic RAMs in \emph{nearly linear time}, that is, time $n\cdot\polylog(n)$ on inputs of length~$n$, recognise the same languages as nondeterministic Turing machines in nearly linear time.
 
 The proof is a memory check by sorting.
 The machine guesses a list of records, one per step, holding the time, the address touched, the value read or written and the register contents.
@@ -3156,9 +3211,10 @@ The only adjacent pair with the same address is the last two rows, and this pair
 A dishonest guess such as ``read $6$'' fails exactly there.
 \end{example}
 
-Sorting $t$ records takes a sorting network with $t\cdot\polylog(t)$ comparators, such as Batcher's bitonic network~\cite{Bat68}.
+A \emph{sorting network} is a fixed sequence of \emph{comparators}, each of which compares the entries at two positions of a list and swaps them if they are out of order.
+Batcher's bitonic network~\cite{Bat68} sorts $t$ records with $O(t\log^2t)$ comparators, in an order that does not depend on the records.
 So a RAM computation becomes a nearly linear system of local constraints after all.
-The same memory check appears in proof systems for RAM programs, such as SNARKs for~C~\cite{BCGTV13}.
+The same memory check appears in short proofs that a program in~C ran correctly, the SNARKs for~C of~\cite{BCGTV13}.
 
 The core of the memory check is a permutation check: the guessed records must form a permutation of the steps that sorts them by address.
 The permutation-check tensors of \cref{sec:existence} test exactly such conditions.
@@ -3170,7 +3226,7 @@ If
   s_1=011\ldots,\qquad s_2=110\ldots,\qquad s_3=000\ldots,
 \]
 the diagonal reads $010\ldots$, and the flipped sequence $101\ldots$ differs from $s_i$ in position~$i$ for every~$i$.
-Turing~\cite{Tur37} used the same idea to show that no program decides halting.
+Turing~\cite{Tur37} used the same idea to show that no program decides whether a given program halts.
 
 \begin{theorem}[Time hierarchy~\cite{HS65,HS66}]\label{thm:hierarchy}
 If $t\log t=o(t')$, some problems are solvable in time $t'$ but not in time~$t$.
@@ -3178,13 +3234,14 @@ If $t\log t=o(t')$, some problems are solvable in time $t'$ but not in time~$t$.
 Hartmanis and Stearns~\cite{HS65} proved the theorem with a larger gap, and Hennie and Stearns~\cite{HS66} sharpened it to the form above.
 
 \begin{proof}
-On input~$x$, run the program coded by $x$ on $x$ itself for $t'(|x|)$ steps, using a universal machine.
+On input~$x$, run the program coded by $x$ on $x$ itself for $t'(|x|)$ steps, using a \emph{universal machine}, a fixed machine that runs any program from its code.
 Output the opposite of its answer.
 No program running in time $t$ can agree with this machine on its own code.
 \end{proof}
 
 Nondeterministic time has a similar hierarchy, due to Cook~\cite{Coo73}, Seiferas, Fischer and Meyer~\cite{SFM78} and Žák~\cite{Zak83}.
-Flipping a nondeterministic answer is costly, so the proof uses lazy diagonalisation instead.
+Flipping a nondeterministic answer would require checking all guesses, so the proof uses \emph{lazy diagonalisation} instead.
+The diagonal machine copies the answers of each program along a long interval of inputs and flips an answer only once, at the end of the interval, where a slow deterministic simulation is affordable.
 
 So no universal speedup exists.
 If every computation of a given size could be simulated much faster, a diagonal program could run its own fast simulation and do the opposite.
@@ -3202,8 +3259,11 @@ Here is a quine in Python:
 The trick is Cantor's again: the program holds a template and applies the template to itself.
 
 \subsection{Williams's template}\label{sec:williams}
+Write $\mathsf{NEXP}$ for the class of languages recognised by nondeterministic machines in time $2^{n^{O(1)}}$ on inputs of length~$n$.
+A language has \emph{polynomial-size circuits} if, for each~$n$, a circuit of size polynomial in $n$ decides which inputs of length $n$ belong to it.
+\emph{Circuit satisfiability} asks whether a given circuit outputs~$1$ on some input.
 \begin{theorem}[Williams~\cite{Williams}]\label{thm:williams}
-Suppose that satisfiability of polynomial-size circuits on $n$ inputs can be decided in time $2^n\cdot\poly(n)/s(n)$, for a sufficiently fast-growing superpolynomial~$s$.
+Suppose that circuit satisfiability for circuits of polynomial size with $n$ inputs can be decided in time $2^n\cdot\poly(n)/s(n)$, for a sufficiently fast-growing superpolynomial~$s$.
 Then $\mathsf{NEXP}$ does not have polynomial-size circuits.
 \end{theorem}
 
@@ -3221,7 +3281,7 @@ Its assumption is a largest flat, its compressed objects are tensor networks and
 
 \paragraph{A remark on attribution.}
 ETG does not name Gurevich, Shelah or Kleene.
-It cites Batcher's network, the memory check of SNARKs for~C and Williams~\cite{Williams}.
+It cites Batcher's network, the memory check of~\cite{BCGTV13} and Williams~\cite{Williams}.
 The arithmetic paper~\cite{ATG} cites the proof of Gurevich and Shelah and Kleene's recursion theorem explicitly when it reruns the same argument.
 
 % ===============================================================
@@ -3234,6 +3294,8 @@ Over every field and for every $D\ge1$, some metric space of parties contains a 
 Equivalently, for every finite set $S\subset\R^D$ there is a spectral point on the parties $S$ whose distances are proportional to the Euclidean ones.
 The proof is by contradiction, fills Parts II and III of ETG and has the four parts of Williams's argument (\cref{sec:williams}).
 A largest flat would let tensor networks be compressed, and compression would let a computation evaluate its own accelerated version and differ from it by an impossible amount.
+
+This section is a sketch, and it uses the rescaling and the limits of \cref{sec:spaces} without further comment.
 
 \subsection{A toy version first}
 Suppose a predictor could compute the output of every program that runs in time~$t$, in much less time.
@@ -3259,28 +3321,30 @@ Its \S~numbers refer to sections of ETG, not of these notes.
 \subsection{Steps 1--3: a largest flat, near-cubes and catalysts}
 \paragraph{Step 1: a largest flat over a finite field.}
 Changing the field reduces everything to finite prime fields: if flats of dimension $D$ exist over every finite prime field, they exist over every field.
-The proof extends scalars by \cref{cor:field}, reduces modulo primes and passes to limits.
+The proof uses \cref{cor:field}, reduction modulo primes and limits.
 
 So if the theorem fails, some finite prime field $\F$ has a largest flat dimension~$D$.
 And $D\ge1$, because a line always exists: start from a two-party flattening rank, insert parties along the segment by \cref{thm:extension}, rescale and pass to a limit.
 
 \paragraph{Step 2: excluding near-cubes.}
 The corners of a Euclidean $(D+1)$-cube cannot even be approximated over~$\F$.
-There is an $\varepsilon>0$ such that no metric space of parties over $\F$ contains $2^{D+1}$ points whose distances, after rescaling, are within $\varepsilon$ of those of the corners of the cube.
+There is an $\varepsilon>0$ such that no metric space of parties over $\F$ contains a \emph{near-cube}, that is, $2^{D+1}$ points whose distances, after rescaling, are within $\varepsilon$ of those of the corners of the cube.
 
 Otherwise a limit would realise the corners exactly.
-The rigidity statement of \cref{sec:fourpoint} would then give a solid cube, and rescaling at its centre would give a $(D+1)$-flat.
+The rigidity statement of \cref{sec:fourpoint} would then give a solid cube.
+Rescaling by larger and larger factors around its centre, followed by a limit, would give a $(D+1)$-flat.
 
 So a missing dimension becomes a quantitative geometric obstruction.
 The rest of the proof uses the obstruction twice, once locally and once globally.
 
 \paragraph{Step 3: catalysts and the size of an error.}
 Fix a maximal $D$-flat with coordinate vectors $e_1,\dots,e_D$.
-A network may use \emph{catalysts}: unit matrices $\unit2$ with ends at $-e_j$ and $+e_j$, provided it returns them at the end, as in entanglement catalysis.
+A network may use \emph{catalysts}: unit matrices $\unit2$ with ends at $-e_j$ and $+e_j$, provided it returns them at the end, as in \cref{sec:strict}.
 Write $I_G$ for the product of the catalysts used by a network~$G$.
 Each catalytic bit has $H=2$, its length, so $H(I_G)$ is twice the number of catalytic bits.
 
-A network $G$ \emph{approximates} a data tensor $f$ with gap $g$ if, for every position of this frame in a $D$-flat over~$\F$,
+The other open bits of~$G$, its \emph{data bits}, sit at the origin, and $G$ is meant to compute a tensor $f$ on them.
+The network $G$ \emph{approximates} $f$ with gap $g$ if the following holds for every placement of the points $0$ and $\pm e_j$ at points of a $D$-flat over~$\F$, in any metric space of parties, with the same distances:
 \begin{equation}\label{eq:gap}
   H\bigl(G-f\otimes I_G\bigr)\le H(I_G)-g.
 \end{equation}
@@ -3312,7 +3376,8 @@ The records $(1,10)$ and $(0,01)$ pass: the addresses form a permutation and the
 The records $(1,10)$ and $(1,10)$ fail, since address~$1$ appears twice.
 \end{example}
 
-The routing theorem uses the exclusion of near-cubes locally.
+ETG's routing theorem gives an exact identity that delivers the payload of each record to its address while returning the catalysts, and keeps every term of the identity within a prescribed budget of~$H$.
+Its proof uses the exclusion of near-cubes locally.
 At each tested location, $D$ pairs of distant matrix ends sit along perpendicular axes.
 If the values of $H$ stay as prescribed, the motion of a nearby point can be read off from its distances to the far ends.
 Motion in a new, transverse direction would then produce an excluded cube in the limit.
@@ -3329,15 +3394,14 @@ For every fixed $\varepsilon>0$, $\Perm(m,m)$ has an approximation of size $O(2^
 That size is within a factor $m^\varepsilon$ of the size of the data of $\Perm(m,m)$.
 
 \paragraph{Step 5: metric expanders.}
-The global use of the exclusion of near-cubes produces expanders with respect to metric spaces of parties, in the sense of Mendel and Naor~\cite{MN15}.
+A family of graphs of bounded degree consists of \emph{expanders} if one constant $C$ has the following property.
+For every graph $G$ of the family and every map $f$ from its vertices to~$\R$, the average of $|f(u)-f(v)|^2$ over all pairs of vertices is at most $C$ times its average over the edges.
+Cycles do not form expanders, since for a cycle the best constant grows like the square of its length~\cite{HLW06}.
+Mendel and Naor~\cite{MN15} replace $\R$ by a metric space, with $d(f(u),f(v))^2$ in place of $|f(u)-f(v)|^2$.
+
+The global use of the exclusion of near-cubes produces bounded-degree graphs with this property for maps into every metric space of parties over~$\F$, which we call \emph{metric expanders}.
 ETG calls them port graphs.
-
-For an expander $G$ and any map $f$ from its vertices to~$\R$, the average of $|f(u)-f(v)|^2$ over all pairs is at most a constant times its average over edges.
-The constant does not depend on the size of~$G$.
-For a cycle the constant grows like the square of the length, which is why cycles are not expanders~\cite{HLW06}.
-
-Over $\F$ there are bounded-degree graphs with the same property for maps into metric spaces of parties.
-The property is a Poincaré inequality with values in CAT(0) spaces, proved with the nonlinear spectral calculus of Mendel and Naor~\cite{MN14,MN15} and a zig-zag-type product of Reingold, Vadhan and Wigderson~\cite{RVW02}.
+The proof uses the nonlinear spectral calculus of Mendel and Naor~\cite{MN14,MN15} and a zig-zag-type product of Reingold, Vadhan and Wigderson~\cite{RVW02}.
 The exclusion of near-cubes supplies the strict inequality that the construction starts from.
 
 \paragraph{Step 6: exact compression.}
@@ -3346,7 +3410,7 @@ The identity comes from the metric inequalities through the strict comparison fo
 Metric expanders restore bounded degree after each round, and permutation-check tensors keep track of which records went where.
 
 The result is an exact compression.
-For a trivalent network $G$ of size $s$ with $e$ open bits, some power $G^{\otimes N}$ has an exact network of size
+For a trivalent bit network $G$ of size $s$ with $e$ open bits, some power $G^{\otimes N}$ has an exact network of size
 \[
   O\bigl(N\,(s/m^\eta+e\cdot\polylog m)\bigr)
 \]
@@ -3441,6 +3505,32 @@ The geometry of \cref{sec:points,sec:prices,sec:geodesics,sec:flats} uses neithe
 In the time hierarchy, a predictor that is faster than the programs it predicts cannot exist.
 Here, an approximation of the grid whose error has smaller $H$ than $I$ cannot differ from the grid by~$I$.
 The gap in $H$ plays the role of the time bound.
+
+\subsection{How ETG uses duality}\label{sec:duality-uses}
+The geometric theorems of \cref{sec:geodesics,sec:flats} are statements about all spectral points at once.
+The existence proof of this section needs actual restrictions between tensor networks.
+Strassen's duality connects the two in three ways.
+
+\begin{enumerate}
+  \item \textbf{From restrictions to inequalities.}
+    The inequalities of \cref{sec:points,sec:prices} are proved by exhibiting a restriction and applying monotonicity, which is the easy half of \cref{thm:duality}.
+    For example, contracting the two indices at $b$ turns $\unit2_{ab}\otimes\unit2_{bc}$ into~$\unit2_{ac}$, which gives the triangle inequality $d(a,c)\le d(a,b)+d(b,c)$ at every spectral point (\cref{lem:pseudometric}).
+  \item \textbf{From inequalities to new spectral points.}
+    \Cref{thm:extensionform} builds spectral points with prescribed values.
+    Adding a party (\cref{thm:extension}) gives midpoints, and with them the geodesics, the curvature bound and the rigidity of cubes in \cref{sec:geodesics}.
+    Changing the field (\cref{cor:field}) lets ETG pass, in its proof of the submodularity of~$\delta$, to an \emph{algebraically closed} field, one in which every nonconstant polynomial has a root.
+    Changing the field also reduces the existence of flats to finite prime fields in Step~1.
+    The same corollary shows that metric expanders over a field depend only on its \emph{characteristic}, the least $p\ge1$ with $p\cdot1=0$ in the field, or $0$ if there is none.
+  \item \textbf{From inequalities back to restrictions.}
+    \Cref{thm:strict} turns a strict inequality $F(T)<F(T')$ at every spectral point into the restrictions $T^{\otimes m}\le K\cdot T'^{\otimes m}$.
+    In the routing theorem of Step~4, $T$ and $T'$ are products of unit matrices on two sets of pairs of parties, and these restrictions justify the cheaper rewiring after a failed test.
+    ETG's Theorem~12.1 uses the same mechanism for Step~6.
+    Suppose that a weighted sum of the squared distances along the edges of one graph is at most a constant times the corresponding sum along another graph, at every spectral point.
+    Then the graph tensor of the first graph is a sum of tensors obtained by local maps from graph tensors of the second graph, with a controlled number of unit matrices on each edge.
+    Step~6 uses these identities to compress networks.
+\end{enumerate}
+
+When reading~ETG, ``by Lemma~2.2'' marks a place where an inequality valid at every spectral point becomes a restriction, and ``by Lemma~2.3'' marks a change of field.
 % ---- end sec-e ----
 % ---- sec-f ----
 % ===============================================================
@@ -3449,6 +3539,20 @@ The gap in $H$ plays the role of the time bound.
 The rest of \cref{fig:roadmap} consists of applications of ETG and a second, arithmetic line of work.
 This section records what each box claims and how it uses~ETG.
 All of these results are claims in OpenAI preprints from November and December 2026~\cite{OAISun,OAIVP,OAIFT,OAIInt,OAIMM,OAIHC,ATG,OAINT}, and these notes take them as stated without checking them.
+
+The boxes use some terms that earlier sections did not need, and we explain them briefly.
+An \emph{$r$-sunflower} is a family of $r$ distinct sets whose pairwise intersections are all equal, as in \cref{sec:beyond} for $r=3$.
+An \emph{arithmetic circuit} over a field computes a polynomial from variables and constants by additions and multiplications, and its size is its number of gates.
+A \emph{linear circuit} uses only additions and multiplications by constants, so it computes a linear map.
+$\mathsf{VP}$ is the class of families of polynomials of polynomially bounded degree that have arithmetic circuits of polynomial size.
+$\mathsf{VNP}$ is the class of families of polynomials $\sum_{y\in\{0,1\}^m}g(x,y)$, where $g$ runs over a family in $\mathsf{VP}$ and $m$ is polynomially bounded~\cite{Val79}.
+The \emph{permanent} of an $n\times n$ matrix $(x_{ij})$ is $\sum_\pi\prod_{i=1}^nx_{i\pi(i)}$ over all permutations $\pi$ of~$[n]$.
+The \emph{Hamiltonian cycle polynomial} is the same sum over the permutations that consist of a single cycle of length~$n$.
+A \emph{state sum} on a graph is a sum, over assignments of values to the edges, of a product of local weights at the vertices, so it is a tensor network as in \cref{sec:prices}.
+The \emph{Fourier transform} of a finite abelian group $G$ is the linear map whose matrix is the \emph{character table} $(\chi(g))$, where $\chi$ runs over the homomorphisms from $G$ to the nonzero complex numbers and $g$ over~$G$.
+A \emph{multitape} machine is a Turing machine with several tapes, each with its own head.
+The \emph{exponential time hypothesis} (ETH) says that some $c>0$ makes time $2^{cn}$ necessary to decide satisfiability of CNF formulas with $n$ variables and three variables per clause.
+\emph{Distinctness testing} asks whether given numbers are pairwise distinct.
 
 \subsection{The six applications of ETG}
 \newcommand{\appSunR}{The Erdős--Rado conjecture: for each $r\ge3$, more than $B_r^k$ sets of size at most $k$ contain an $r$-sunflower, with $\log B_r=O\bigl((\log r)^4(\log\log2r)^{5/2}\bigr)$~\cite{OAISun}}
@@ -3533,10 +3637,11 @@ Each claim in the applications list goes far beyond these bounds.
 
 \subsection{Arithmetic tensor geometry and the two long arrows}\label{sec:atg}
 Arithmetic tensor geometry~\cite{ATG} is a preprint dated 9 December 2026.
-It asks how accurately an algebraic tensor can reproduce unit tensors at one embedding of a number field, when it has simple approximations at other places.
+Its setting is algebraic number theory, which these notes do not develop.
+Roughly, ATG asks how accurately a tensor whose entries are algebraic numbers can reproduce unit tensors in one absolute value, when it has simple approximations in the others.
 
 Its abstract states a robust form of the triangle example.
-Let $S$ be the vertices of a unit equilateral triangle, and write $\unit{2^n}_S$ as a sum of subexponentially many local images of products of unit matrices, where a factor $\unit{2^t}_{xy}$ contributes $t\,\|x-y\|$ to the length of a product.
+Let $S$ be the vertices of a unit equilateral triangle, and write $\unit{2^n}_S$ as a sum of subexponentially many restrictions of products of unit matrices, where a factor $\unit{2^t}_{xy}$ contributes $t\,\|x-y\|$ to the length of a product.
 Then some product in the sum has length at least $3n/2-o(n)$.
 The bound holds even with a small error and an error divisible by a large power of two.
 
@@ -3551,6 +3656,7 @@ The two long arrows from the top come from the proof of ATG, which reruns the di
     It cites Kleene's recursion theorem and uses ETG's explicit construction, in which the controller holds its own code as a read-only input.
 \end{itemize}
 
+The remaining boxes are claims in number theory, and these notes list them by name, without definitions.
 Below ATG sit the adelic comparison for Hodge filtrations and then the number-theoretic claims: monodromy of periods, the extended Riemann hypothesis for Dedekind zeta functions and Vojta's conjecture with strong Bombieri--Lang.
 Further down are Schanuel's conjecture, its $p$-adic form, algebraic independence of odd zeta values, Mumford--Tate, effective Zilber--Pink, abc and the Leopoldt and Gross--Kuz'min conjectures.
 Each has its own preprint~\cite{OAINT}.
@@ -3583,7 +3689,7 @@ These notes avoid ETG's own vocabulary where a standard term exists.
     \addlinespace
     wire $E_{ab}(q)$ & unit matrix $\unit q_{ab}$, the graph tensor of one edge~\cite{CZ19,CVZ19}. For $q=2$, an EPR pair (\cref{sec:arrays}).\\
     \addlinespace
-    shared label, diagonal $\Delta_S(q)$ & unit tensor $\unit q_S$, a hyperedge of a hypergraph tensor~\cite{CZ19}. For $q=2$, a GHZ state on~$S$~\cite{VC17}.\\
+    shared label, diagonal $\Delta_S(q)$ & unit tensor $\unit q_S$, the tensor of one hyperedge in~\cite{CZ19}. For $q=2$, a GHZ state on~$S$~\cite{VC17}.\\
     \addlinespace
     price $H(T)$ & $H(T)=\log_2F(T)$.\\
     \addlinespace
@@ -3591,11 +3697,11 @@ These notes avoid ETG's own vocabulary where a standard term exists.
     \addlinespace
     spectral space & metric space of parties.\\
     \addlinespace
-    spectral flat & flat: an isometric copy of $\R^D$, as in metric geometry~\cite{BH99}.\\
+    spectral flat & flat (\cref{sec:picture}), as in metric geometry~\cite{BH99}.\\
     \addlinespace
-    borrowed wires & catalysts, as in quantum information.\\
+    borrowed wires & catalysts (\cref{sec:strict,sec:existence}).\\
     \addlinespace
-    port graph & expander with respect to a metric space, in the sense of Mendel and Naor~\cite{MN15}.\\
+    port graph & metric expander (\cref{sec:existence}), in the sense of Mendel and Naor~\cite{MN15}.\\
     \addlinespace
     tagged permutation $\mathrm{Tag}(h,w)$ & permutation-check tensor $\Perm(m,w)$, with $m=h$.\\
     \addlinespace
@@ -3631,7 +3737,9 @@ These notes avoid ETG's own vocabulary where a standard term exists.
   \item (\S\ref{sec:arrays}) Show that the partitions $(\{1,2,3\},\varnothing,\varnothing)$, $(\{1\},\{2\},\{3\})$ and $(\{3\},\{1\},\{2\})$ form an induced matching in the support of $W^{\otimes3}$, so that $Q(W^{\otimes3})\ge3$.
   \item (\S\ref{sec:spectral}) Compute the three flattening ranks of $\unit{q,q,q}$ and of~$T_1$, and check the values in \cref{tab:flat}.
   \item (\S\ref{sec:spectral}) In the standard basis, $\log_2$ of the support functional bound for $W$ is the maximum of $\theta_1h(p_1)+\theta_2h(p_2)+\theta_3h(p_3)$ over probability vectors~$p$.
-    Use the minimax theorem to show that the minimum over $\theta$ of this maximum is $h(1/3)$.
+    Show that the uniform vector $p=(\frac13,\frac13,\frac13)$ gives the value $h(1/3)$ for every~$\theta$.
+    Then use the concavity of~$h$ to show that for $\theta=(\frac13,\frac13,\frac13)$ the maximum is at most $h(1/3)$.
+    Conclude that the minimum over $\theta$ of this maximum is $h(1/3)$.
   \item (\S\ref{sec:duality}) Deduce the second sentence of \cref{thm:duality} from \cref{thm:strict}, as indicated at the end of \cref{sec:strict}.
   \item (\S\ref{sec:duality}) Prove Pólya's theorem for two variables.
     Let $p(x,y)=\sum_{i=0}^ma_ix^iy^{m-i}$ be positive on the segment $x+y=1$, $x,y\ge0$.
@@ -3641,10 +3749,10 @@ These notes avoid ETG's own vocabulary where a standard term exists.
   \item (\S\ref{sec:prices}) Show that $T+T'\le T\oplus T'$ for tensors $T$ and $T'$ with the same spaces at every party, as used in the proof of \cref{lem:sums}.
   \item (\S\ref{sec:geodesics}) For points $a_1$, $a_2$, $a_3$ and $a_4$ of a Euclidean space, show that the two sides of the four-point inequality differ by $\|a_1-a_2+a_3-a_4\|^2$.
     Check the formula for the difference for star metrics in \cref{sec:fourpoint}.
-  \item (\S\ref{sec:flats}) Compute the mean widths of a disk and of the unit square from the Gaussian formula.
+  \item (\S\ref{sec:flats}) Compute the mean widths of a disk and of the unit square in the plane from the definition.
     For the regular simplex with $m$ vertices and unit edges, show that $\MW=\sqrt\pi\;\E\max(\xi_1,\dots,\xi_m)$, and recover $1$ and $3/2$ for $m=2$ and~$3$.
   \item (\S\ref{sec:flats}) Complete the Behrend argument for the triangle bound, and deduce that the asymptotic subrank of $\unit{q,q,q}$ is~$q^2$.
-  \item (\S\ref{sec:complexity}) Write the XOR gate as a $2\times2\times2$ tensor and contract a circuit of two gates by hand.
+  \item (\S\ref{sec:complexity}) Write the XOR gate as a $2\times2\times2$ tensor, and compute the tensor of a circuit of two XOR gates by summing over the bit on the wire between them.
     Then prove the deterministic time hierarchy, assuming a universal machine with logarithmic overhead.
   \item (\S\ref{sec:existence}) Suppose $H(G-\alpha I)$ and $H(G-\alpha'I)$ are both at most $H(I)-g$, with $\alpha\neq\alpha'$.
     Use \cref{lem:sums} to show that $g\le\delta(S)$, where $S$ holds the ends of~$I$.
