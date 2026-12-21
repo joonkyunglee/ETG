@@ -1,5 +1,5 @@
 % From Cook--Levin and diagonalisation to Euclidean tensor geometry
-% Notes prepared for Joonkyung, 20 December 2026.
+% Notes prepared for Joonkyung, 21 December 2026.
 %
 % Print version (US Letter):   latexmk -pdf notes.tex        -> notes.pdf
 % Phone version (100 x 190 mm): latexmk -pdf notes-phone.tex  -> notes-phone.pdf
@@ -516,7 +516,7 @@
   \title{From Cook--Levin and diagonalisation\\to Euclidean tensor geometry}
 \fi
 \author{Notes prepared for Joonkyung}
-\date{20 December 2026}
+\date{21 December 2026}
 
 \begin{document}
 \maketitle
@@ -2251,12 +2251,35 @@ A tree of wires carries one bit to all of~$S$, so the shared bit costs at most t
   \label{fig:delta}
 \end{figure}
 
-The support functional $\zeta^\theta$ of \cref{sec:supportW} charges each party $a$ the weight $\theta_a$ for every bit of entropy at~$a$.
-For $|S|\ge2$, the bit shared by $S$ puts one bit of entropy at each party of~$S$, so
+For a support functional, $\delta(S)$ can be computed directly.
+Give each party $a$ a weight $\theta_a\ge0$, with $\sum_a\theta_a=1$.
+The formula of \cref{sec:supportW} then reads
 \[
-  \delta(S)=\theta(S)=\sum_{a\in S}\theta_a.
+  \log_2\zeta^\theta(T)=\min_{\text{bases}}\,\max_{\mu}\,\sum_a\theta_a\,h(\mu_a),
 \]
-In particular $d(a,b)=\theta_a+\theta_b$, as in \cref{sec:threeparties}.
+where $\mu$ runs over probability distributions on the support of~$T$ and $\mu_a$ is the marginal of $\mu$ at party~$a$.
+So $\zeta^\theta$ charges $\theta_a$ for each bit of entropy in the marginal at~$a$.
+
+Take $T=\unit2_S$ with $|S|\ge2$.
+In the standard basis its support consists of two tuples: in one every party of $S$ has index~$1$, and in the other every party of $S$ has index~$2$.
+Let $\mu$ give these tuples probabilities $p$ and $1-p$.
+Its marginal at each party of $S$ is $(p,1-p)$, with entropy~$h(p)$.
+A party outside $S$ holds a single index value, so its marginal has entropy~$0$.
+Hence
+\[
+  \sum_a\theta_a\,h(\mu_a)=\theta(S)\,h(p),\qquad\text{where }\theta(S)=\sum_{a\in S}\theta_a,
+\]
+and the maximum over~$p$ is $\theta(S)$, attained at $p=1/2$.
+No other basis gives less.
+In every basis the parties outside $S$ contribute~$0$, so for $\theta(S)>0$ the minimum over bases is $\theta(S)\log_2\zeta^{\theta'}(\unit2)$, where $\unit2$ is the unit tensor on the parties of~$S$ and $\theta'_a=\theta_a/\theta(S)$.
+Support functionals are normalised, so $\zeta^{\theta'}(\unit2)=2$~\cite{Str91,CVZ23}, and therefore
+\[
+  \delta(S)=\theta(S).
+\]
+For $S=\{a,b\}$ this is $d(a,b)=\theta_a+\theta_b$, as in \cref{sec:threeparties}.
+The condition $|S|\ge2$ is needed.
+For $S=\{a\}$, the tensor $\unit2_S$ is the vector $e_1+e_2$ held by~$a$, a change of basis at~$a$ turns it into a basis vector, and $\delta(S)=0$.
+
 Geometrically, the parties sit at the leaves of a star with a leg of length $\theta_a$ to each party~$a$, and $\theta(S)$ is the length of the star joining $S$ through its centre.
 So for a support functional a shared bit costs exactly the length of a tree.
 The quantum functionals of \cref{sec:quantum} give the same star, and \cref{sec:insert} adds its centre as a party, at distance $\theta_a$ from each~$a$.
