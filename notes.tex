@@ -134,9 +134,9 @@
   \node[align=flush center] at (380,188) {\textbf{Euclidean tensor geometry (ETG)}\\[-1pt]{\scriptsize lengths from $\unit2_{ab}$, mean widths from $\unit2_S$}};
   \draw[rbox] (48,240) rectangle (712,376);
   \node[anchor=west] at (60,257) {\textbf{Applications of ETG}};
-  \foreach \x/\y/\lab in {161/290/{Valiant hierarchy}, 380/290/{Sunflower bound}, 599/290/{Finite Fourier exponent},
-      161/342/{Integer mult.\ on tapes}, 380/342/{Matrix mult.\ $\omega=9/4$}, 599/342/{Circuit LBs (HC, permanent)}}
-    {\draw[rbox] (\x-105,\y-18) rectangle (\x+105,\y+18); \node[font=\figsmall] at (\x,\y) {\lab};}
+  \foreach \x/\y/\st/\lab in {161/290/ebox/{Valiant hierarchy}, 380/290/ebox/{Sunflower bound}, 599/290/rbox/{Finite Fourier exponent},
+      161/342/rbox/{Integer mult.\ on tapes}, 380/342/rbox/{Matrix mult.\ $\omega=9/4$}, 599/342/rbox/{Circuit LBs (HC, permanent)}}
+    {\draw[\st] (\x-105,\y-18) rectangle (\x+105,\y+18); \node[font=\figsmall] at (\x,\y) {\lab};}
   \draw[rbox] (210,424) rectangle (550,480);
   \node[align=flush center] at (380,452) {\textbf{Arithmetic tensor geometry}\\[-1pt]{\scriptsize\color{quiet}preprint of 9 December 2026}};
   \draw[rbox] (210,512) rectangle (550,568);
@@ -181,9 +181,9 @@
   \node[align=flush center] at (180,108) {\textbf{Euclidean tensor geometry (ETG)}\\[-1pt]lengths from $\unit2_{ab}$, mean widths from $\unit2_S$};
   \draw[rbox] (20,152) rectangle (340,270);
   \node[anchor=west] at (28,165) {\textbf{Applications of ETG}};
-  \foreach \x/\y/\lab in {101/190/{Valiant hierarchy}, 259/190/{Sunflower bound}, 101/222/{Finite Fourier exponent},
-      259/222/{Integer mult.\ on tapes}, 101/254/{Matrix mult.\ $\omega=9/4$}, 259/254/{Circuit LBs (HC, perm.)}}
-    {\draw[rbox] (\x-75,\y-12) rectangle (\x+75,\y+12); \node at (\x,\y) {\lab};}
+  \foreach \x/\y/\st/\lab in {101/190/ebox/{Valiant hierarchy}, 259/190/ebox/{Sunflower bound}, 101/222/rbox/{Finite Fourier exponent},
+      259/222/rbox/{Integer mult.\ on tapes}, 101/254/rbox/{Matrix mult.\ $\omega=9/4$}, 259/254/rbox/{Circuit LBs (HC, perm.)}}
+    {\draw[\st] (\x-75,\y-12) rectangle (\x+75,\y+12); \node at (\x,\y) {\lab};}
   \draw[rbox] (40,300) rectangle (320,346);
   \node[align=flush center] at (180,323) {\textbf{Arithmetic tensor geometry}\\[-1pt]{\color{quiet}preprint of 9 December 2026}};
   \draw[rbox] (40,368) rectangle (320,412);
@@ -508,6 +508,58 @@
   \node at (0.36,-1.62) {shortest tree (dashed)};
   \node at (0.36,-2.02) {$1+\sqrt3\approx2.73$};
 \end{tikzpicture}}
+
+% --- Sunflowers: the planar placement for r=5 (offset of B drawn as 0) ---
+\newcommand{\placementfigure}{%
+\begin{tikzpicture}[x=\ifmobile4.2cm\else5.4cm\fi,y=\ifmobile4.2cm\else5.4cm\fi,font=\footnotesize]
+  \fill[inp!16] (0,0) -- (0.125,0.5) -- (0,1) -- cycle;
+  \draw[inp!80!black, line width=0.4pt] (0,0) -- (0.125,0.5) -- (0,1);
+  \draw[acc, line width=0.9pt] (0,0.25) rectangle (0.125,0.75);
+  \draw[edgecol, line width=0.4pt] (0,0) rectangle (1,1);
+  \draw[dashed, edgecol, line width=0.5pt] (0,0.75) -- (1,0.75);
+  \draw[line width=1.2pt] (0,0) -- (0,1);
+  \draw[line width=1.2pt] (1,0) -- (1,1);
+  \foreach \x in {0,1} \foreach \y in {0,0.25,0.5,0.75,1} \fill (\x,\y) circle (1.3pt);
+  \foreach \y in {0.25,0.5,0.75} \fill[inp] (0.125,\y) circle (1.7pt);
+  \node[above] at (0,1) {$A$};
+  \node[above] at (1,1) {$B$};
+  \node[left] at (0,0.75) {$a_1$};
+  \node[left] at (0,0.25) {$a_3$};
+  \node[right] at (1,0.75) {$a'_1$};
+  \node[above right, inner sep=1.5pt] at (0.125,0.75) {$z_1$};
+  \node[right] at (0.125,0.5) {$z_2$};
+  \node[below right, inner sep=1.5pt] at (0.125,0.25) {$z_3$};
+  \draw[<->, edgecol, line width=0.4pt] (0,-0.06) -- node[below, text=black] {$\tau$} (0.125,-0.06);
+\end{tikzpicture}}
+
+% --- VP vs VNP: the indices of the path 1-2-3 at the points +-p_e, +-p_f ---
+\newcommand{\terminalsfigure}{%
+\begin{tikzpicture}[x=\ifmobile1.45cm\else1.8cm\fi,y=\ifmobile1.45cm\else1.8cm\fi,font=\footnotesize]
+  \draw[edgecol!55, line width=0.3pt] (-1.3,0) -- (1.3,0);
+  \draw[edgecol!55, line width=0.3pt] (0,-1.3) -- (0,1.3);
+  \coordinate (w) at (-0.3,0.3);
+  \draw[edgecol, line width=0.6pt] (0,0) -- (1,0);
+  \draw[edgecol, line width=0.6pt] (0,0) -- (0,-1);
+  \draw[acc, line width=0.6pt] (w) -- (-1,0);
+  \draw[acc, line width=0.6pt] (w) -- (0,1);
+  \draw[inp, line width=1.6pt] (0,0) -- (w);
+  \fill (0,0) +(-1.7pt,-1.7pt) rectangle +(1.7pt,1.7pt);
+  \fill[inp] (w) +(-1.7pt,-1.7pt) rectangle +(1.7pt,1.7pt);
+  \fill (1,0) circle (1.8pt);
+  \fill (0,-1) circle (1.8pt);
+  \fill[acc] (-1,0) circle (1.8pt);
+  \fill[acc] (0,1) circle (1.8pt);
+  \node[below] at (1,0) {$p_e$};
+  \node[above] at (1,0) {$1$};
+  \node[below] at (-1,0) {$-p_e$};
+  \node[above, text=acc] at (-1,0) {$2$};
+  \node[right] at (0,1) {$p_f$};
+  \node[left, text=acc] at (0,1) {$2$};
+  \node[right] at (0,-1) {$-p_f$};
+  \node[left] at (0,-1) {$3$};
+  \node[below right] at (0,0) {$0$};
+  \node[above left, inner sep=1.5pt] at (w) {$w$};
+\end{tikzpicture}}
 % ---- end figs ----
 
 \ifmobile
@@ -531,7 +583,8 @@ These notes explain Euclidean tensor geometry~\cite{ETG}, abbreviated ETG, and t
 ETG studies Strassen's spectral points, real functions on tensors with four properties defined in \cref{sec:spectral}.
 ETG shows that each spectral point gives a distance between any two factors of a tensor product.
 Its main theorem is that the distances between the points of any finite subset of~$\R^D$ arise in this way, up to scaling.
-\Cref{fig:roadmap} places ETG and its two inputs in a dependency graph of recent preprints.
+The notes also prove two applications of ETG, a bound for sunflowers and a lower bound for arithmetic circuits.
+\Cref{fig:roadmap} places ETG, its two inputs and these applications in a dependency graph of recent preprints.
 
 \begin{figure}[htbp]
   \centering
@@ -556,9 +609,12 @@ The sections cover the following.
     \Cref{sec:picture} summarises these results on one page.
   \item \Cref{sec:complexity} explains the two inputs: succinct Cook--Levin with the Gurevich--Shelah theorem, and diagonalisation with Kleene's recursion theorem.
   \item \Cref{sec:existence} sketches how the two inputs prove that copies of~$\R^D$ occur for every~$D$, and \cref{sec:duality-uses} lists where the proof uses duality.
-  \item \Cref{sec:below} records what the results below ETG in \cref{fig:roadmap} claim.
+  \item \Cref{sec:sunflowers,sec:vpvnp} prove the two applications drawn in blue.
+    For each fixed~$r$, a family of $k$-element sets without $r$ sets with equal pairwise intersections has at most exponentially many members in~$k$.
+    A polynomial built from a square grid needs arithmetic circuits of superpolynomial size, which separates Valiant's classes $\mathsf{VP}$ and~$\mathsf{VNP}$.
+  \item \Cref{sec:below} records what the other results below ETG in \cref{fig:roadmap} claim.
 \end{enumerate}
-Sections \ref{sec:capsets}--\ref{sec:flats} need no complexity theory, and \cref{sec:complexity} is self-contained.
+Sections \ref{sec:capsets}--\ref{sec:flats} and~\ref{sec:sunflowers} need no complexity theory, \cref{sec:vpvnp} defines the notions that it uses, and \cref{sec:complexity} is self-contained.
 The dictionary after \cref{sec:below} translates ETG's vocabulary into the terms used here.
 
 % ===============================================================
@@ -767,7 +823,7 @@ Expand this function in the basis $1$, $x-\frac23$ of functions on $\{0,1\}$:
 With $1$ in the role of $e_0$ and $x-\frac23$ in the role of~$e_1$, the right side is the $W$ tensor $e_1\otimes e_0\otimes e_0+e_0\otimes e_1\otimes e_0+e_0\otimes e_0\otimes e_1$ of \cref{sec:arrays}.
 
 The sunflower bound in \cref{fig:roadmap} concerns a different problem, the Erdős--Rado conjecture~\cite{ER60} about $k$-element sets without an $r$-sunflower, that is, without $r$ sets whose pairwise intersections are all equal.
-\Cref{sec:below} returns to this conjecture.
+\Cref{sec:sunflowers} proves it, following~\cite{OAISun}.
 
 \subsection{Other ranks}
 Naslund's partition rank~\cite{Nas20} extends slice rank to functions of more than three variables.
@@ -3682,32 +3738,715 @@ Strassen's duality connects the two in three ways.
 
 When reading~ETG, ``by Lemma~2.2'' marks a place where an inequality valid at every spectral point becomes a restriction, and ``by Lemma~2.3'' marks a change of field.
 % ---- end sec-e ----
+% ---- sec-g ----
+% ===============================================================
+\section{An exponential bound for sunflowers}\label{sec:sunflowers}
+
+This section proves the sunflower bound of \cref{fig:roadmap} with a weaker base, following Part~I of~\cite{OAISun}.
+ETG's Theorem~1.1 is the only input from earlier sections that it does not prove.
+Recall from \cref{sec:beyond} that an $r$-sunflower is a family of $r$ distinct sets whose pairwise intersections are all equal.
+
+\begin{theorem}[\cite{OAISun}]\label{thm:sunflower}
+For every integer $r\ge3$ there is a number $B_r$ such that every family of more than $B_r^k$ distinct sets with at most $k$ elements each contains an $r$-sunflower.
+\end{theorem}
+
+The number $B_r$ depends neither on $k$ nor on the ground set, and the proof below gives $\log_2B_r=O(r^5)$.
+Part~II of the preprint refines the tests of \cref{sec:placement} and reaches $\log_2B_r=O\bigl((\log r)^4(\log\log2r)^{5/2}\bigr)$.
+The repository of the preprint also contains a proof in Lean that some base $B_r$ works for families of $k$-element sets~\cite{OAISun}.
+\Cref{sec:below} lists the earlier bounds.
+
+No base smaller than $r-1$ works.
+Split $k(r-1)$ elements into $k$ blocks of $r-1$ elements, and take the $(r-1)^k$ sets that contain one element of each block.
+Suppose that $r$ of these sets form a sunflower.
+In each block, two of the $r$ sets contain the same element, since the block has only $r-1$ elements.
+That element lies in the intersection of these two sets, which is the intersection of any two of the $r$ sets, so all $r$ sets contain it.
+So the $r$ sets agree in every block and are equal, a contradiction.
+
+The proof first writes the sets as words of length~$k$, so that an $r$-sunflower becomes $r$ distinct words whose letters in each position are all equal or pairwise distinct (\cref{sec:words}).
+Then $r$ groups of parties each hold their own unit tensor, whose labels are the words of the family.
+Local maps compare the words of the groups position by position and keep only the terms in which all groups hold the same word.
+What remains is one unit tensor shared by all the groups.
+For suitable parties in the plane, the shared unit tensor costs more than the $r$ separate ones by a fixed multiple of the logarithm of the number of words (\cref{sec:sharedword}).
+The comparisons cost a bounded amount in each position, however many values a letter can take (\cref{sec:copybroadcast,sec:equality,sec:placement}).
+So the number of words is at most exponential in~$k$.
+
+\subsection{From sets to words}\label{sec:words}
+Let $\Sigma_1,\dots,\Sigma_k$ be finite sets, called \emph{alphabets}, and let $\mathcal X\subseteq\Sigma_1\times\dots\times\Sigma_k$ be a set of \emph{words}, whose $i$th \emph{letter} lies in~$\Sigma_i$.
+Write $r$ words of~$\mathcal X$, in some order and possibly with repetitions, as the rows of an $r\times k$ array.
+A column of the array is \emph{admissible} if its $r$ letters are all equal or pairwise distinct.
+If two rows are equal and all columns are admissible, then every column has a repeated letter, so every column is constant and all rows are equal.
+So an array with admissible columns consists either of one word repeated $r$ times or of $r$ distinct words.
+We call $\mathcal X$ \emph{sunflower-free} if only the first case occurs.
+
+A word $x$ gives the set $\{(i,x_i):1\le i\le k\}$ of pairs, and distinct words give distinct sets.
+Distinct words give an $r$-sunflower exactly when all columns of their array are admissible.
+Indeed, in a sunflower, a letter that two rows share in column $i$ gives an element of the common intersection, so all rows have that letter there.
+Conversely, if all columns are admissible, the intersection of any two of the sets consists of the pairs $(i,x_i)$ from the constant columns.
+
+\begin{lemma}[Transversal reduction, Alon, Shpilka and Umans~\cite{ASU13}]\label{lem:transversal}
+Let $\mathcal F$ be a family of distinct sets with at most $k$ elements each and without an $r$-sunflower.
+Then for some alphabets $\Sigma_1,\dots,\Sigma_k$ there is a sunflower-free set of at least $e^{-k}|\mathcal F|$ words in $\Sigma_1\times\dots\times\Sigma_k$.
+\end{lemma}
+
+\begin{proof}
+Add to each set of~$\mathcal F$ new elements, used by no other set, until it has exactly $k$ elements.
+The new family $\mathcal F'$ has the same pairwise intersections and distinct members, so it has no $r$-sunflower either.
+Colour the elements of the ground set independently and uniformly with $k$ colours.
+A set of $k$ elements receives all $k$ colours with probability $k!/k^k$, so some colouring gives all $k$ colours to at least $(k!/k^k)|\mathcal F'|$ members of~$\mathcal F'$.
+List the elements $x_1,\dots,x_k$ of such a member in the order of their colours.
+The result is a word whose $i$th letter lies in the set $\Sigma_i$ of elements of colour~$i$.
+The colour classes are disjoint, so $x_i$ determines~$i$, and the map $x_i\mapsto(i,x_i)$ preserves intersections.
+It sends the chosen members of $\mathcal F'$ to the sets of pairs of their words.
+Since $\mathcal F'$ has no $r$-sunflower, the previous paragraph shows that these words form a sunflower-free set.
+Finally $k!/k^k\ge e^{-k}$, because $k^k/k!$ is one term of the series $e^k=\sum_jk^j/j!$.
+\end{proof}
+
+The random colouring goes back to Erdős and Kleitman~\cite{EK68}.
+So \cref{thm:sunflower} follows once the number of words in a sunflower-free set is shown to be at most exponential in~$k$, with a base that does not depend on the alphabets.
+
+\subsection{The price of a shared word}\label{sec:sharedword}
+Throughout this section the field is~$\C$.
+Fix a spectral point $F$ on a finite set $J$ of parties, write $H=\log_2F$, and let $\delta(S)=H(\unit2_S)$ for nonempty $S\subseteq J$, as in \cref{sec:unitlarger}.
+Then $\delta(J)=1$, and $H(\unit L_S)=\delta(S)\log_2L$ for every $L\ge1$.
+For $S\subseteq S'$, the parties of $S'\setminus S$ can apply the covector $e_s\mapsto1$ to turn $\unit2_{S'}$ into $\unit2_S$, so $\delta(S)\le\delta(S')$.
+For a nonempty set $S$ of parties and a label~$j$, write $e_j^{(S)}=\bigotimes_{a\in S}e_j^{(a)}$, the tensor in which every party of $S$ holds the basis vector $e_j$ and the other parties hold nothing.
+So $\unit L_S=\sum_{j=1}^Le_j^{(S)}$, and the labels $j$ may equally be the words of a set of $L$ words.
+
+A party that holds a basis vector $e_x$ can let $x$ choose its next linear map.
+For linear maps $\varphi_x$ with a common domain and codomain, one for each~$x$, the rule $e_x\otimes v\mapsto e_x\otimes\varphi_xv$ defines one linear map at that party, and we say that it is \emph{controlled} by~$x$.
+So a party that holds a word can read one of its letters and let the letter choose its next local map, while keeping the word.
+
+Partition $J$ into $r$ nonempty sets $J_1,\dots,J_r$, called \emph{groups}, and give each group a letter.
+For distinct groups $J_i$, $J_j$ and~$J_l$, the \emph{implication} $(J_i,J_j)\to J_l$ demands that $J_l$ has the letter of $J_i$ whenever $J_i$ and $J_j$ have the same letter.
+A list of implications \emph{forces admissibility} if the $r$ letters are all equal or pairwise distinct whenever all implications of the list hold.
+A \emph{test} for $(J_i,J_j)\to J_l$ over an alphabet $\Sigma$ consists of tensors $T$ and $T'\neq0$ on $J$ and of local maps, where the maps at the parties of $J_i$, $J_j$ and $J_l$ may be controlled by the letters of their groups.
+When the three letters agree, the maps turn $T$ into~$T'$.
+When the implication fails, they turn $T$ into~$0$.
+The \emph{net cost} of the test is $H(T)-H(T')$.
+
+\begin{proposition}[Comparison]\label{prop:comparison}
+Suppose that $\rho=1-\sum_{i=1}^r\delta(J_i)$ is positive and that a list of implications forces admissibility.
+Suppose also that over every alphabet the implications of the list have tests whose net costs add up to at most~$c$.
+Then every nonempty sunflower-free set $\mathcal X$ of words of length $k$ satisfies $\rho\log_2|\mathcal X|\le kc$.
+\end{proposition}
+
+\begin{proof}
+Let $N=|\mathcal X|$, and label the unit tensors $\unit N_{J_i}$ by the words of~$\mathcal X$.
+The tensor $\bigotimes_{i=1}^r\unit N_{J_i}$ has one term for each choice of words $x^{(1)},\dots,x^{(r)}$, in which every party of $J_i$ holds~$x^{(i)}$.
+For each column and each implication, take a test over the alphabet of that column.
+Let $T$ be the product of all the tensors $T$ of these tests, and $T'$ the product of all their tensors~$T'$, so that $H(T)-H(T')\le kc$.
+In each term, the parties read the letters of their words, run all the tests and keep their words.
+If the words of a term are not all equal, then some column is not admissible, because $\mathcal X$ is sunflower-free.
+Some implication fails in that column, its test returns~$0$, and the term vanishes.
+If the words are all equal, every test returns its tensor~$T'$.
+So local maps turn $\bigotimes_i\unit N_{J_i}\otimes T$ into $\unit N_J\otimes T'$.
+Monotonicity and multiplicativity give
+\[
+  \log_2N+H(T')\le\sum_{i=1}^r\delta(J_i)\log_2N+H(T),
+\]
+so $\rho\log_2N\le H(T)-H(T')\le kc$.
+\end{proof}
+
+The spectral point for \cref{thm:sunflower} comes from ETG, with the parties in the plane.
+
+\begin{corollary}\label{cor:planar}
+For every finite set $J\subset\R^D$ with at least two points, there is a spectral point on the parties $J$ with $\delta(S)=\MW(S)/\MW(J)$ for every nonempty $S\subseteq J$.
+\end{corollary}
+
+\begin{proof}
+By ETG's Theorem~1.1 (\cref{sec:hilbert}), $\R^D$ is a metric space of parties with $H(\unit2_S)=\MW(S)$ for every finite set~$S$.
+By the definition of a metric space of parties (\cref{sec:spaces}), its values of $H$ on $J$ are $\MW(J)\log_2F_J$ for one spectral point $F_J$ on~$J$.
+Hence $\log_2F_J(\unit2_S)=\MW(S)/\MW(J)$.
+\end{proof}
+
+In the plane, the mean width of a set is half the perimeter of its convex hull, and the mean width of a segment is its length (\cref{ex:widths}).
+So for the spectral points of \cref{cor:planar}, the number $\rho$ of \cref{prop:comparison} is positive when the groups are narrow compared with all of~$J$.
+
+\subsection{Copying and broadcasting}\label{sec:copybroadcast}
+The tests of \cref{sec:placement} pass a letter that some parties share to further parties.
+This subsection gives two ways to do so.
+Copying works only into the convex hull of the parties that share the letter, and it costs a bounded amount.
+Broadcasting works for any further parties, and for each bit of the letter it costs about the increase of~$\delta$.
+
+\begin{lemma}[Copying]\label{lem:copyhull}
+Let $P$ and $Z$ be disjoint nonempty sets of parties with $\delta(P\cup Z)=\delta(P)$, and let $N\ge1$.
+There are tensors $T$ and $T'\neq0$ and local maps, those at the parties of $P$ controlled by letters in~$[N]$, with the following property.
+Whenever all parties of $P$ read the same letter~$x$, the maps turn $T$ into $T'\otimes e_x^{(Z)}$.
+Moreover $H(T)-H(T')=\delta(P)\log_2(|Z|+1)$.
+\end{lemma}
+
+\begin{proof}
+Let $L=|Z|+1$ and $\eta=e^{2\pi\sqrt{-1}/L}$.
+Take $T=\unit{L^N}_{P\cup Z}$, with labels $t=(t_1,\dots,t_N)\in(\Z/L\Z)^N$.
+A party of $P$ that reads $x$ maps $e_t$ to $e_{t'}$, where $t'$ is $t$ with the coordinate $t_x$ deleted.
+One party of $P$ also multiplies by $L^{-1}\eta^{-|Z|t_x}$.
+Every party of $Z$ maps $e_t$ to $\sum_{j=1}^N\eta^{t_j}e_j$.
+
+Fix $t'$ and labels $j_z\in[N]$ for the parties $z\in Z$, and let $Z'$ be the set of $z\in Z$ with $j_z=x$.
+Write $s$ for the deleted coordinate~$t_x$.
+The coefficient of $e_{t'}^{(P)}\otimes\bigotimes_{z\in Z}e_{j_z}^{(z)}$ in the result is
+\[
+  \frac1L\sum_{s\in\Z/L\Z}\eta^{(|Z'|-|Z|)s}\prod_{z\in Z\setminus Z'}\eta^{t_{j_z}}.
+\]
+The sum over $s$ is $L$ if $L$ divides $|Z'|-|Z|$, and $0$ otherwise.
+Since $0\le|Z|-|Z'|<L$, it is nonzero only for $Z'=Z$, that is, when $j_z=x$ for every~$z$, and then the coefficient is~$1$.
+So the result is $\unit{L^{N-1}}_P\otimes e_x^{(Z)}$, and we take $T'=\unit{L^{N-1}}_P$.
+Since $\delta(P\cup Z)=\delta(P)$, we have $H(T)=\delta(P)\,N\log_2L$ and $H(T')=\delta(P)\,(N-1)\log_2L$, so $H(T)-H(T')=\delta(P)\log_2L$.
+\end{proof}
+
+For the spectral points of \cref{cor:planar}, the condition $\delta(P\cup Z)=\delta(P)$ holds whenever $Z$ lies in the convex hull of~$P$, because a set and its convex hull have the same mean width.
+
+The equality test of \cref{sec:equality} sends letters with the next lemma.
+Along with the letter, the lemma returns a fresh unit tensor on~$P$, so its net cost is measured against $H(\unit N_P)=\delta(P)\,b$.
+
+\begin{lemma}[Broadcasting]\label{lem:broadcast}
+Let $P$ and $Z$ be disjoint nonempty sets of parties, $S=P\cup Z$, $b\ge1$, $N=2^b$ and $\ell=\log_2(2|S|)$.
+There are a tensor $T$ and local maps, those at the parties of $P$ controlled by letters in~$[N]$, with the following property.
+Whenever all parties of $P$ read the same letter~$x$, the maps turn $T$ into $\unit N_P\otimes e_x^{(Z)}$.
+Moreover
+\[
+  H(T)-\delta(P)\,b\le\bigl(\delta(S)-\delta(P)\bigr)\,b+50\,\delta(S)\sqrt{b\ell}.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose first that $|P|=1$ or $b\le\ell$, and take $T=\unit N_S\otimes\unit N_P$.
+One party of $P$ applies the covector $e_x^*$ to the index of~$\unit N_S$, and the other parties of $P$ apply $e_s\mapsto1$ to it.
+These covectors turn $T$ into $\unit N_P\otimes e_x^{(Z)}$, and $H(T)-\delta(P)\,b=\delta(S)\,b$.
+So the bound asks for $\delta(P)\,b\le50\,\delta(S)\sqrt{b\ell}$.
+If $|P|=1$, then $\delta(P)=0$, and if $b\le\ell$, then $\delta(P)\,b\le\delta(S)\,b\le\delta(S)\sqrt{b\ell}$.
+
+Suppose now that $|P|\ge2$ and $b>\ell$, and number the parties of $P$ from $1$ to~$|P|$.
+The construction encodes letters by integer vectors of equal length, and it uses a sphere to force equality in an average, as in Behrend's construction~\cite{Beh46}.
+Let $\nu=\lceil\sqrt{b\ell}\,\rceil+4$, $q=2^\nu$ and $m=\lceil b/\nu\rceil+6$, and let $V=\{0,1,\dots,q-1\}^m$.
+Since $\nu^2\ge b\ell\ge b$, we have $m\le b/\nu+7\le\nu+7\le q$.
+So for $u\in V$ the numbers $\|u\|^2$ and $\langle u,v\rangle$ with $v\in V$ take at most $1+m(q-1)^2\le q^3$ values each.
+Also $m-6\ge b/\nu$, so $q^{m-6}\ge2^b=N$.
+Since $|V|=q^m$ and there are at most $q^3$ norms, some set $V_0\subseteq V$ of $N$ points has a common norm.
+For each $u\in V_0$, there are at most $q^6$ pairs of a norm and an inner product with~$u$, so some set $V_u\subseteq V$ of $N$ points has a common norm and a common inner product with~$u$.
+Identify $[N]$ with~$V_0$, and number the points of each $V_u$ by~$[N]$.
+
+On the letter $u\in V_0$, each party $j$ of $P$ will output the number of a point $v_j\in V_u$, and each party $z\in Z$ will output a label $w_z\in V_0$, subject to the equation
+\begin{equation}\label{eq:broadcast}
+  \sum_{z\in Z}w_z=|Z|\,u+\sum_{j=2}^{|P|}v_j-(|P|-1)\,v_1.
+\end{equation}
+Its solutions are exactly those with $w_z=u$ for every $z$ and $v_1=\dots=v_{|P|}$.
+Indeed, all points of $V_u$ have the same inner product with~$u$, so the inner product of \eqref{eq:broadcast} with $u$ gives $\sum_z\langle u,w_z\rangle=|Z|\,\|u\|^2$.
+Each $w_z$ has the norm of~$u$, so $\langle u,w_z\rangle\le\|u\|^2$ with equality only for $w_z=u$, and hence $w_z=u$ for every~$z$.
+Then \eqref{eq:broadcast} says that $\sum_{j\ge2}v_j=(|P|-1)v_1$, and since all $v_j$ have the same norm,
+\ifmobile
+\begin{align*}
+  \sum_{j=2}^{|P|}\|v_j-v_1\|^2&=\sum_{j=2}^{|P|}\|v_j\|^2-2\Bigl\langle\sum_{j=2}^{|P|}v_j,v_1\Bigr\rangle\\
+  &\qquad+(|P|-1)\|v_1\|^2=0.
+\end{align*}
+\else
+\[
+  \sum_{j=2}^{|P|}\|v_j-v_1\|^2=\sum_{j=2}^{|P|}\|v_j\|^2-2\Bigl\langle\sum_{j=2}^{|P|}v_j,v_1\Bigr\rangle+(|P|-1)\|v_1\|^2=0.
+\]
+\fi
+Conversely, $w_z=u$ for every $z$ and $v_1=\dots=v_{|P|}=v$ solve \eqref{eq:broadcast} for every $v\in V_u$.
+
+Local maps impose \eqref{eq:broadcast} as follows.
+Let $L=(|S|-1)(q-1)+1$, $\Gamma=(\Z/L\Z)^m$ and $\eta=e^{2\pi\sqrt{-1}/L}$.
+The left side of \eqref{eq:broadcast} minus its right side is the vector
+\[
+  \Delta=\sum_{z\in Z}w_z-|Z|\,u-\sum_{j=2}^{|P|}v_j+(|P|-1)\,v_1\in\Z^m,
+\]
+whose coordinates have absolute value at most $(|S|-1)(q-1)<L$.
+So \eqref{eq:broadcast} holds exactly when $L$ divides every coordinate $\Delta_i$ of~$\Delta$.
+The average $|\Gamma|^{-1}\sum_{t\in\Gamma}\eta^{\langle t,\Delta\rangle}$ is the product over $i$ of $L^{-1}\sum_{t_i\in\Z/L\Z}\eta^{t_i\Delta_i}$, and each factor is $1$ if $L$ divides $\Delta_i$ and $0$ otherwise.
+So the average is $1$ if \eqref{eq:broadcast} holds and $0$ otherwise.
+Take $T=\unit{|\Gamma|}_S$, with labels $t\in\Gamma$.
+Each party $z\in Z$ maps $e_t$ to $\sum_{w\in V_0}\eta^{\langle t,w\rangle}e_w$.
+Each party $j\ge2$ of~$P$, reading~$u$, maps $e_t$ to $\sum_{v\in V_u}\eta^{-\langle t,v\rangle}e_v$, where $e_v$ is the basis vector with the number of~$v$.
+Party $1$ of~$P$, reading~$u$, maps $e_t$ to $|\Gamma|^{-1}\sum_{v\in V_u}\eta^{\langle t,(|P|-1)v-|Z|u\rangle}e_v$.
+For given outputs, the product of the coefficients is $|\Gamma|^{-1}\eta^{\langle t,\Delta\rangle}$, so the sum over $t$ keeps exactly the solutions of \eqref{eq:broadcast}.
+By the previous paragraph, the result is $\unit N_P\otimes e_u^{(Z)}$.
+
+Finally, $L\le|S|\,q$, so $\log_2L\le\nu+\ell$.
+Also $\sqrt{b\ell}\le\nu\le\sqrt{b\ell}+5$ and $\ell<\sqrt{b\ell}$, so
+\ifmobile
+\begin{align*}
+  \log_2|\Gamma|=m\log_2L&\le\Bigl(\frac b\nu+7\Bigr)(\nu+\ell)\\
+  &=b+\frac{b\ell}\nu+7\nu+7\ell\\
+  &\le b+\sqrt{b\ell}+7\bigl(\sqrt{b\ell}+5\bigr)+7\sqrt{b\ell}\\
+  &\le b+50\sqrt{b\ell},
+\end{align*}
+\else
+\begin{align*}
+  \log_2|\Gamma|=m\log_2L&\le\Bigl(\frac b\nu+7\Bigr)(\nu+\ell)=b+\frac{b\ell}\nu+7\nu+7\ell\\
+  &\le b+\sqrt{b\ell}+7\bigl(\sqrt{b\ell}+5\bigr)+7\sqrt{b\ell}\le b+50\sqrt{b\ell},
+\end{align*}
+\fi
+where the last step uses $\sqrt{b\ell}\ge1$.
+Since $H(T)=\delta(S)\log_2|\Gamma|$, the claimed bound follows.
+\end{proof}
+
+The first term of the bound cannot be improved.
+Applying the maps of the lemma to $\unit N_P\otimes T$, with the parties of $P$ reading the label of $\unit N_P$ and keeping it, gives $\unit N_S\otimes\unit N_P$, so $H(T)\ge\delta(S)\,b$.
+
+\subsection{Testing equality}\label{sec:equality}
+The tests of \cref{sec:placement} compare the letter shared by one set of parties with the letter shared by another.
+The next theorem does so at a cost independent of the length of the letters, provided that the union of the two sets has a smaller value of $\delta$ than the sum of their values.
+Letters of $b$ bits are elements of~$\F_2^b$.
+
+\begin{theorem}[Equality test, \cite{OAISun}]\label{thm:filter}
+Let $P_1$ and $P_2$ be disjoint nonempty sets of parties, $S=P_1\cup P_2$ and $\ell=\log_2(2|S|)$, and suppose that
+\[
+  g=\delta(P_1)+\delta(P_2)-\delta(S)>0.
+\]
+For every $b\ge1$ there are tensors $T$ and $T'\neq0$ and local maps at the parties of~$S$, controlled by letters in~$\F_2^b$, with the following property.
+Whenever all parties of $P_1$ read $x$ and all parties of $P_2$ read~$y$, the maps turn $T$ into $T'$ if $x=y$ and into $0$ if $x\neq y$.
+Moreover $H(T)-H(T')\le C\,\delta(S)^2\ell/g$ for an absolute constant~$C$.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $S=J$, so that $\delta(S)=1$.
+For a nonzero $p\in\F_2^b$, the pairs $\{x,x+p\}$ partition $\F_2^b$, and we name these pairs by the elements of $\F_2^{b-1}$ in a fixed way.
+Write $\pi_p(x)$ for the name of the pair that contains~$x$.
+If $x=y$, then $\pi_p(x)=\pi_p(y)$ for every~$p$.
+If $x\neq y$, then $\pi_p(x)=\pi_p(y)$ exactly when $p=x+y$.
+So
+\begin{equation}\label{eq:matchings}
+  \sum_{p\neq0:\ \pi_p(x)=\pi_p(y)}e_p^{(S)}=
+  \begin{cases}
+    \unit{2^b-1}_S & \text{if }x=y,\\
+    e_{x+y}^{(S)} & \text{if }x\neq y,
+  \end{cases}
+\end{equation}
+where the labels of $\unit{2^b-1}_S$ are the nonzero elements of~$\F_2^b$.
+The test for $b$ bits runs the test for $b-1$ bits on the names $\pi_p(x)$ and $\pi_p(y)$, and it subtracts the term $e_{x+y}^{(S)}$ that \eqref{eq:matchings} produces when $x\neq y$.
+
+The subtracted term comes from two broadcasts.
+First, \cref{lem:broadcast} with $P=P_1$ and $Z=P_2$ sends $x$ from $P_1$ to~$P_2$.
+Each party of $P_2$, reading~$y$, then maps $e_x$ to $e_{x+y}$ if $x\neq y$ and to $0$ if $x=y$.
+Second, \cref{lem:broadcast} with $P=P_2$ and $Z=P_1$ sends the new common letter $x+y$ from $P_2$ to~$P_1$.
+Let $U_b$ be the product of the tensors $T$ of the two broadcasts, and let $U'_b=\unit{2^b}_{P_1}\otimes\unit{2^b}_{P_2}$ be the product of the unit tensors that they return.
+For $x\neq y$ the result is $U'_b\otimes e_{x+y}^{(S)}$, and for $x=y$ it is~$0$.
+Since $\delta(S)=1$, \cref{lem:broadcast} gives
+\ifmobile
+\begin{multline}\label{eq:correction}
+  H(U_b)-H(U'_b)\le\bigl(1-\delta(P_1)\bigr)b+\bigl(1-\delta(P_2)\bigr)b\\
+  +100\sqrt{b\ell}=(1-g)\,b+100\sqrt{b\ell}.
+\end{multline}
+\else
+\begin{equation}\label{eq:correction}
+  H(U_b)-H(U'_b)\le\bigl(1-\delta(P_1)\bigr)b+\bigl(1-\delta(P_2)\bigr)b+100\sqrt{b\ell}=(1-g)\,b+100\sqrt{b\ell}.
+\end{equation}
+\fi
+
+Now build the tests $(T_b,T'_b)$ by induction on~$b$, starting from the scalars $T_0=T'_0=1$.
+Given $(T_{b-1},T'_{b-1})$, put
+\begin{align*}
+  T'_b&=T'_{b-1}\otimes U'_b\otimes\unit{2^b-1}_S,\\
+  T_b&=\bigl(T_{b-1}\otimes U'_b\otimes\unit{2^b-1}_S\bigr)\oplus\bigl(T'_{b-1}\otimes U_b\bigr).
+\end{align*}
+On the first block, every party reads the label $p$ of $\unit{2^b-1}_S$, keeps it, and runs the test for $b-1$ bits on $\pi_p(x)$ and~$\pi_p(y)$.
+By \eqref{eq:matchings}, this turns the first block into $T'_{b-1}\otimes U'_b\otimes\unit{2^b-1}_S$ if $x=y$, and into $T'_{b-1}\otimes U'_b\otimes e_{x+y}^{(S)}$ if $x\neq y$.
+On the second block, the parties keep $T'_{b-1}$ and perform the two broadcasts, which give $0$ if $x=y$ and $T'_{b-1}\otimes U'_b\otimes e_{x+y}^{(S)}$ if $x\neq y$.
+There every party also projects the index that holds $x+y$ onto the nonzero labels, and one party multiplies by~$-1$.
+Once each party orders its indices in the same way in both blocks, the two results lie in the same spaces.
+Every party adds its two blocks, as in the proof of \cref{lem:sums}, and the sum is $T'_b$ if $x=y$ and $0$ if $x\neq y$, as required.
+
+Let $f_b=F(T_b)/F(T'_b)$, so that $H(T_b)-H(T'_b)=\log_2f_b$.
+Additivity, multiplicativity and $F(\unit L_S)=L$ give
+\ifmobile
+\begin{align*}
+  f_b&=\frac{F(T_{b-1})F(U'_b)(2^b-1)+F(T'_{b-1})F(U_b)}{F(T'_{b-1})F(U'_b)(2^b-1)}\\
+  &=f_{b-1}+\frac{F(U_b)}{(2^b-1)F(U'_b)}.
+\end{align*}
+\else
+\[
+  f_b=\frac{F(T_{b-1})F(U'_b)(2^b-1)+F(T'_{b-1})F(U_b)}{F(T'_{b-1})F(U'_b)(2^b-1)}=f_{b-1}+\frac{F(U_b)}{(2^b-1)F(U'_b)}.
+\]
+\fi
+By \eqref{eq:correction} and $2^b-1\ge2^{b-1}$, the last term is at most $2^{1-gb+100\sqrt{b\ell}}$.
+The inequality $100\sqrt{b\ell}\le gb/2+5000\ell/g$ between arithmetic and geometric means bounds this term by $2^{1+5000\ell/g}\,2^{-gb/2}$.
+Here $g\le\delta(P_1)\le1$, since $\delta(P_2)\le\delta(S)$.
+Also $2^{g/2}-1\ge g/3$, since $e^u\ge1+u$ and $(\ln2)/2>1/3$.
+Adding the increments from $f_0=1$ gives
+\ifmobile
+\begin{align*}
+  f_b&\le1+2^{1+5000\ell/g}\sum_{j\ge1}2^{-gj/2}=1+\frac{2^{1+5000\ell/g}}{2^{g/2}-1}\\
+  &\le1+\frac6g\,2^{5000\ell/g}.
+\end{align*}
+\else
+\[
+  f_b\le1+2^{1+5000\ell/g}\sum_{j\ge1}2^{-gj/2}=1+\frac{2^{1+5000\ell/g}}{2^{g/2}-1}\le1+\frac6g\,2^{5000\ell/g}.
+\]
+\fi
+The last term is at least~$1$, so $\log_2f_b\le\log_27+\log_2(1/g)+5000\ell/g$.
+With $\log_27<3\le3\ell/g$ and $\log_2(1/g)\le1/g\le\ell/g$, this gives $\log_2f_b\le5004\,\ell/g$.
+
+For general~$J$, we have $0<g\le\delta(P_1)\le\delta(S)$.
+By the argument of \cref{sec:spaces}, $G=F^{1/\delta(S)}$, restricted to tensors on~$S$, is a spectral point on~$S$, with $\delta(S')/\delta(S)$ in place of $\delta(S')$ for $S'\subseteq S$.
+For $G$, the number $g$ becomes $g/\delta(S)$, so there is a test with $\log_2G(T)-\log_2G(T')\le5004\,\delta(S)\ell/g$.
+Multiplying by $\delta(S)$ gives $H(T)-H(T')\le5004\,\delta(S)^2\ell/g$.
+\end{proof}
+
+\subsection{The placement and the proof}\label{sec:placement}
+Name the groups $A$, $B$ and $Z_1,\dots,Z_{r-2}$.
+In every column use the implications
+\ifmobile
+\begin{gather}
+  (A,B)\to Z_i,\quad(A,Z_i)\to B,\quad(B,Z_i)\to A,\notag\\
+  (Z_i,Z_j)\to A\ \ (i<j).\label{eq:rules}
+\end{gather}
+\else
+\begin{equation}\label{eq:rules}
+  (A,B)\to Z_i,\quad(A,Z_i)\to B,\quad(B,Z_i)\to A,\quad(Z_i,Z_j)\to A\ \ (i<j).
+\end{equation}
+\fi
+These implications force admissibility.
+If $A$ and $B$ agree, the first implications make every $Z_i$ agree with them, and the column is constant.
+If $A$ or $B$ agrees with some~$Z_i$, the second or third implication makes $A$ and $B$ agree, and the column is again constant.
+If two of the $Z_i$ agree, the last implication makes $A$ agree with them, which is the previous case.
+Otherwise all letters are distinct.
+
+Let
+\ifmobile
+\begin{gather*}
+  \tau=\frac1{2(r-1)},\\
+  y_i=1-\frac i{r-1}\quad(1\le i\le r-2),
+\end{gather*}
+\else
+\[
+  \tau=\frac1{2(r-1)}\qquad\text{and}\qquad y_i=1-\frac i{r-1}\quad(1\le i\le r-2),
+\]
+\fi
+so that $\tau\le1/4$ and any two of the heights $y_i$ differ by at least~$2\tau$.
+The group $A$ consists of the parties $(0,0)$, $(0,1)$ and $a_i=(0,y_i)$ for $1\le i\le r-2$.
+The group $B$ consists of the parties $(1+\tau^2/4,0)$, $(1+\tau^2/4,1)$ and $a'_i=(1+\tau^2/4,y_i)$.
+The group $Z_i$ is the single party $z_i=(\tau,y_i)$, as in \cref{fig:placement}.
+All parties lie in the rectangle $[0,1+\tau^2/4]\times[0,1]$, which is their convex hull, so $\MW(J)=2+\tau^2/4$.
+By \cref{cor:planar}, $\delta(S)$ is half the perimeter of the convex hull of $S$ divided by $2+\tau^2/4$.
+The convex hulls of $A$ and $B$ are unit segments, and the groups $Z_i$ are single points, so
+\[
+  \rho=1-\frac{2}{2+\tau^2/4}=\frac{\tau^2}{8+\tau^2}\ge\frac{\tau^2}9.
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \placementfigure
+  \caption{The placement for $r=5$, with the distance between $A$ and $B$ drawn as~$1$.
+  The point $z_1$ lies on the segment from $a_1$ to~$a'_1$.
+  The shaded triangle is the convex hull of $A\cup\{z_2\}$, used for $(A,Z_2)\to B$.
+  The blue rectangle is the convex hull of $\{a_1,a_3,z_1,z_3\}$, used for $(Z_1,Z_3)\to A$.}
+  \label{fig:placement}
+\end{figure}
+
+Write the letters of an alphabet $\Sigma$ as elements of $\F_2^b$, where $2^b\ge|\Sigma|$.
+Each implication then has a test whose net cost does not depend on~$\Sigma$.
+\begin{itemize}
+  \item $(A,B)\to Z_i$.
+    The point $z_i$ lies on the segment from $a_i$ to~$a'_i$, so $\delta(\{a_i,a'_i,z_i\})=\delta(\{a_i,a'_i\})$.
+    \Cref{lem:copyhull} copies the common letter of $a_i$ and $a'_i$ to~$z_i$.
+    Then $z_i$ applies to the copied letter the covector $e_y^*$, where $y$ is the letter of~$Z_i$.
+    The net cost is $\delta(\{a_i,a'_i\})\log_22\le1$.
+  \item $(Z_i,Z_j)\to A$.
+    Apply \cref{thm:filter} with $P_1=\{z_i,z_j\}$ and $P_2=\{a_i,a_j\}$.
+    Both sets are segments of length $|y_i-y_j|\ge2\tau$, and the convex hull of $P_1\cup P_2$ is a rectangle with sides $\tau$ and $|y_i-y_j|$.
+    So $g=(|y_i-y_j|-\tau)/(2+\tau^2/4)\ge\tau/3$ and $\delta(P_1\cup P_2)\le1$, and with $\ell=3$ the net cost is $O(1/\tau)=O(r)$.
+  \item $(A,Z_i)\to B$.
+    Apply \cref{thm:filter} with $P_1$ consisting of $z_i$, $(0,0)$ and~$(0,1)$, and $P_2$ of $(1+\tau^2/4,0)$ and $(1+\tau^2/4,1)$.
+    Adding $z_i$, at height $y_i$ and at distance $s$ from the segment from $(0,0)$ to $(0,1)$, raises half the perimeter of the convex hull by
+\ifmobile
+    \begin{align*}
+      &\tfrac12\Bigl(\sqrt{y_i^2+s^2}+\sqrt{(1-y_i)^2+s^2}-1\Bigr)\\
+      &\qquad\ge\tfrac12\Bigl(\sqrt{1+4s^2}-1\Bigr)=\frac{2s^2}{\sqrt{1+4s^2}+1},
+    \end{align*}
+\else
+    \[
+      \tfrac12\Bigl(\sqrt{y_i^2+s^2}+\sqrt{(1-y_i)^2+s^2}-1\Bigr)\ge\tfrac12\Bigl(\sqrt{1+4s^2}-1\Bigr)=\frac{2s^2}{\sqrt{1+4s^2}+1},
+    \]
+\fi
+    by the triangle inequality for the vectors $(y_i,s)$ and $(1-y_i,s)$.
+    Here $s=\tau\le1/4$, so $\sqrt{1+4s^2}+1<3$ and the increase is more than $2\tau^2/3>\tau^2/2$.
+    Half the perimeters of the convex hulls of $P_1$, $P_2$ and $P_1\cup P_2$ are thus more than $1+\tau^2/2$, equal to $1$ and equal to $2+\tau^2/4$.
+    So $g>(\tau^2/4)/(2+\tau^2/4)\ge\tau^2/9$, and with $\ell<4$ the net cost is $O(1/\tau^2)=O(r^2)$.
+  \item $(B,Z_i)\to A$ is the mirror image, with $z_i$ at distance $s=1+\tau^2/4-\tau\ge\tau$ from the segment of~$B$.
+    The increase is again more than $\tau^2/2$, since it grows with~$s$.
+\end{itemize}
+
+\begin{proof}[Proof of \cref{thm:sunflower}]
+The list \eqref{eq:rules} has $r-2$ implications of the first kind, $2(r-2)$ of the second and third kinds and $\binom{r-2}2$ of the last kind.
+By the tests above, their net costs add up to $c=O(r)+O(r^3)+O(r^3)=O(r^3)$ in every column, whatever the alphabet.
+\Cref{prop:comparison}, with $\rho\ge\tau^2/9=1/(36(r-1)^2)$, gives $\log_2|\mathcal X|=O(r^5k)$ for every sunflower-free set $\mathcal X$ of words of length~$k$.
+By \cref{lem:transversal}, a family $\mathcal F$ of distinct sets with at most $k$ elements each and without an $r$-sunflower has $|\mathcal F|\le e^k\,2^{O(r^5k)}$.
+So the theorem holds with $\log_2B_r=O(r^5)$.
+\end{proof}
+
+% ===============================================================
+\section{Separating \texorpdfstring{$\mathsf{VP}$}{VP} from \texorpdfstring{$\mathsf{VNP}$}{VNP}}\label{sec:vpvnp}
+
+This section proves the main claim of the Valiant hierarchy box of \cref{fig:roadmap}, that $\mathsf{VP}\neq\mathsf{VNP}$ over every field, following~\cite{OAIVP}.
+As in \cref{sec:sunflowers}, ETG's Theorem~1.1 is the only input from earlier sections that is not proved here.
+The witness is a sum of products of variables over all labellings of the edges of a square grid (\cref{sec:statesums}).
+A small circuit for this sum would write its array of coefficients as a sum of few tensors, each of small flattening rank across a cut that splits the grid evenly (\cref{sec:circuitcuts}).
+Placing the indices of these tensors at points of a Euclidean space shows that no such sum exists (\cref{sec:onecut,sec:gridproof}).
+
+\subsection{Circuits and state sums}\label{sec:statesums}
+Fix a field~$\K$.
+An \emph{arithmetic circuit} over $\K$ in variables $x_1,\dots,x_m$ is a list of polynomials in which each entry is a variable, an element of~$\K$, or the sum or the product of two earlier entries.
+The circuit \emph{computes} its last entry.
+The entries that are sums or products are its \emph{gates}, and its \emph{size} is the number of gates.
+For instance, $\prod_{i=1}^n(x_i+y_i)$ has $2^n$ monomials, and the circuit that forms the $n$ sums $x_i+y_i$ and then multiplies them one at a time has size $2n-1$.
+
+Valiant's classes~\cite{Val79} contain families $(f_n)_{n\ge1}$ of polynomials over~$\K$ whose numbers of variables and degrees are bounded by a polynomial in~$n$.
+Such a family lies in $\mathsf{VP}$ if $f_n$ is computed by circuits whose sizes are bounded by a polynomial in~$n$.
+It lies in $\mathsf{VNP}$ if there are a family $(g_n)$ in $\mathsf{VP}$ and a polynomial~$p$ such that $g_n$ has the variables $x$ of $f_n$ and further variables $y_1,\dots,y_{p(n)}$, and
+\[
+  f_n(x)=\sum_{y\in\{0,1\}^{p(n)}}g_n(x,y).
+\]
+Taking $p=0$ shows that $\mathsf{VP}\subseteq\mathsf{VNP}$.
+So $\mathsf{VNP}$ allows sums of exponentially many terms that small circuits compute, and the question is whether small circuits always compute such sums.
+
+The witness is built from a graph~$G$ with vertex set $V$ and edge set~$E$.
+Write $E(v)$ for the set of edges at a vertex~$v$, and fix an integer $q\ge2$, the number of \emph{states}.
+Each vertex $v$ has a \emph{table} of $q^{|E(v)|}$ variables $X_{v,\alpha}$, one for each map $\alpha\colon E(v)\to[q]$.
+A \emph{labelling} $a\colon E\to[q]$ picks from the table of each vertex $v$ the variable $X_{v,a|_{E(v)}}$, where $a|_{E(v)}$ is the restriction of $a$ to~$E(v)$.
+The \emph{state sum} of $G$ with $q$ states is
+\[
+  Z_{G,q}=\sum_{a\colon E\to[q]}\ \prod_{v\in V}X_{v,a|_{E(v)}}.
+\]
+For the path with vertices $1$, $2$ and $3$ and edges $\{1,2\}$ and~$\{2,3\}$, write $x_i$ for the variable of vertex $1$ whose map sends $\{1,2\}$ to~$i$.
+Write $Y_{ij}$ for the variable of vertex $2$ whose map sends $\{1,2\}$ to $i$ and $\{2,3\}$ to~$j$, and $z_j$ for the variable of vertex $3$ whose map sends $\{2,3\}$ to~$j$.
+Then $Z_{G,q}=\sum_{i,j}x_iY_{ij}z_j$, the product of a row vector, a matrix and a column vector.
+When the variables take values in~$\K$, $Z_{G,q}$ is the number computed by the tensor network of \cref{sec:prices} with the tables as local tensors and $\unit q$ on every edge.
+
+The $r\times r$ \emph{grid} has vertex set $[r]\times[r]$, with an edge between two vertices when they agree in one coordinate and differ by~$1$ in the other.
+
+\begin{theorem}[\cite{OAIVP}]\label{thm:vpvnp}
+Over every field, the state sums $Z_n$ of the $n\times n$ grids with $n$ states form a family in~$\mathsf{VNP}$, and every arithmetic circuit for $Z_n$ has size $n^{\Omega((\log n)^{1/12})}$.
+In particular $\mathsf{VP}\neq\mathsf{VNP}$.
+\end{theorem}
+
+The family lies in $\mathsf{VNP}$ because a small circuit computes each term of $Z_n$ from the binary digits of the labelling.
+Let $c=\lceil\log_2n\rceil$, and give each edge $e$ of the $n\times n$ grid $c$ variables $y_{e,1},\dots,y_{e,c}$.
+For $j\in[n]$, let $\beta_1,\dots,\beta_c$ be the binary digits of $j-1$, and put
+\[
+  \iota_e(j)=\prod_{t=1}^c\bigl(\beta_ty_{e,t}+(1-\beta_t)(1-y_{e,t})\bigr),
+\]
+which at points of $\{0,1\}^c$ is $1$ at the digits of $j-1$ and $0$ elsewhere.
+Let
+\[
+  g_n=\prod_{v}\ \sum_{\alpha\colon E(v)\to[n]}X_{v,\alpha}\prod_{e\in E(v)}\iota_e\bigl(\alpha(e)\bigr),
+\]
+with the product over the vertices of the grid.
+Give all variables $y_{e,t}$ values in $\{0,1\}$.
+If the digits on every edge $e$ are those of $a(e)-1$ for a labelling~$a$, then $g_n$ takes the value $\prod_vX_{v,a|_{E(v)}}$.
+If the digits on some edge are those of a number at least~$n$, every term of the factors at the ends of that edge vanishes, and $g_n$ takes the value~$0$.
+So the sum of $g_n$ over these values is~$Z_n$.
+The grid has $n^2$ vertices, each with at most $n^4$ variables in its table, so $g_n$ has a circuit of size polynomial in~$n$.
+The numbers of variables and the degrees of $g_n$ and $Z_n$ are also polynomial in~$n$, so $(Z_n)$ lies in~$\mathsf{VNP}$.
+The rest of this section proves the lower bound.
+
+\subsection{Coefficients and balanced cuts}\label{sec:circuitcuts}
+The lower bound concerns the coefficients at the monomials with one variable from each table.
+For a polynomial $f$ in the variables of the tables, let $T_f$ be the tensor on the set $V$ of parties whose entry at $(\alpha_v)_{v\in V}$ is the coefficient of $\prod_{v\in V}X_{v,\alpha_v}$ in~$f$.
+So party $v$ holds an index that ranges over the maps $\alpha\colon E(v)\to[q]$, that is, one index of dimension $q$ for each edge at~$v$.
+
+In $Z_{G,q}$, the monomial $\prod_vX_{v,\alpha_v}$ has coefficient $1$ if the maps $\alpha_u$ and $\alpha_v$ give the same value to every edge~$uv$, since it then comes from exactly one labelling.
+Otherwise it has coefficient~$0$.
+So $T_{Z_{G,q}}$ is the graph tensor $\bigotimes_{uv\in E}\unit q_{uv}$ of \cref{sec:unitmatrices}.
+For a cut $C$ of~$V$, write $\partial C$ for the set of edges with one end in $C$ and the other outside~$C$.
+By \cref{sec:flatcuts}, the flattening rank of $T_{Z_{G,q}}$ across $C$ is $q^{|\partial C|}$.
+
+The next lemma turns a small circuit into a sum of tensors of small flattening rank across cuts that split $V$ evenly.
+\Cref{sec:onecut} shows that the graph tensor is not such a sum.
+
+\begin{lemma}[Balanced cuts]\label{lem:balanced}
+Suppose that $|V|\ge3$ and that an arithmetic circuit of size $s$ computes a polynomial~$f$.
+Then $T_f=\sum_UT^{(U)}$, where $U$ runs over the sets of vertices with $|V|/3<|U|\le2|V|/3$, and each $T^{(U)}$ has flattening rank at most $s(|V|+1)^2$ across~$U$.
+\end{lemma}
+
+\begin{proof}
+For a polynomial $P$ and an integer $k\ge0$, write $[P]_k$ for the sum of the terms of $P$ of degree~$k$.
+Every monomial recorded by $T_f$ has degree $|V|$, so $T_f=T_{[f]_{|V|}}$.
+
+First, a circuit with at most $s(|V|+1)^2$ gates computes $[f]_{|V|}$ and gives every entry a nominal degree $k$, such that the entry is zero or has all its terms of degree~$k$.
+Replace each entry $P$ of the given circuit by the entries $[P]_0,\dots,[P]_{|V|}$, computed in turn.
+For a variable or an element of~$\K$ these are the entry itself, of nominal degree $1$ or~$0$, and zeros of the other nominal degrees.
+For a sum $P=P'+P''$ they are $[P]_k=[P']_k+[P'']_k$, which takes $|V|+1$ gates.
+For a product $P=P'P''$ they are $[P]_k=\sum_{i=0}^k[P']_i[P'']_{k-i}$, which takes $2k+1$ gates for each $k$ and $(|V|+1)^2$ gates in all.
+Every product and every partial sum in this formula gets the nominal degree~$k$.
+Computing the parts of each degree in this way is due to Strassen~\cite{Str73}.
+
+Next, process the entries of the new circuit from the last to the first, keeping an identity $[f]_{|V|}=\sum_vQ_vP_v$.
+Here $P_v$ is the entry~$v$, and $Q_v$ is a polynomial attached to $v$ that is zero or has all its terms of degree $|V|-k_v$, where $k_v$ is the nominal degree of~$v$.
+At the start the last entry has $Q=1$ and the other entries have $Q=0$.
+When the entry $v$ is processed, its term is dropped if $P_v=0$ and kept if $P_v\neq0$ and $k_v\le2|V|/3$.
+Otherwise $v$ is a gate, because a nonzero entry that is not a gate has nominal degree at most~$1$.
+If $P_v=P_u+P_t$, then $Q_v$ is added to $Q_u$ and to~$Q_t$, and the term of $v$ is dropped.
+If $P_v=P_uP_t$ with $k_u\ge k_t$, then $Q_vP_t$ is added to~$Q_u$, and the term of $v$ is dropped.
+Both steps keep the identity and the degrees.
+Only gates of nominal degree above $2|V|/3$ pass polynomials on.
+A sum passes them to entries of its own nominal degree, and a product to an entry of nominal degree at least half of its own.
+So every entry that receives a polynomial has nominal degree above $|V|/3\ge1$.
+Every kept term therefore has $|V|/3<k_v\le2|V|/3$, and it belongs to a gate.
+
+For a polynomial $P$ and a set $U$ of vertices, let $T_P^U$ be the tensor on $U$ of the coefficients of $P$ at the monomials with one variable from each table of $U$ and no other variables.
+A monomial $\prod_{v\in V}X_{v,\alpha_v}$ is a product of distinct variables, so its factorisations into two monomials correspond to the subsets of its variables.
+For a kept term, all terms of $P_v$ have degree~$k_v$, so
+\[
+  T_{Q_vP_v}=\sum_{|U|=k_v}T_{P_v}^U\otimes T_{Q_v}^{V\setminus U},
+\]
+and each term on the right has flattening rank at most $1$ across~$U$.
+Let $T^{(U)}$ be the sum of the terms $T_{P_v}^U\otimes T_{Q_v}^{V\setminus U}$ over the kept terms with $k_v=|U|$.
+Then $T_f=\sum_UT^{(U)}$, and $T^{(U)}$ has flattening rank at most the number of kept terms, which is at most the number of gates, $s(|V|+1)^2$ or fewer.
+\end{proof}
+
+The kept terms give the decomposition that Valiant, Skyum, Berkowitz and Rackoff used to make circuits shallow~\cite{VSBR83}.
+For the grid, every cut that the lemma produces is crossed by many edges.
+
+\begin{lemma}\label{lem:gridcut}
+Let $r\ge2$, and let $U$ be a set of vertices of the $r\times r$ grid such that $U$ and its complement each have at least $r^2/3$ vertices.
+Then at least $r/3$ edges join $U$ to its complement.
+\end{lemma}
+
+\begin{proof}
+Call a row mixed if it contains vertices of $U$ and of its complement.
+A mixed row contains an edge from $U$ to its complement, because consecutive vertices of a row are joined.
+So the lemma holds if at least $r/3$ rows are mixed.
+Otherwise the mixed rows contain fewer than $r^2/3$ vertices, so $U$ and its complement each have a vertex outside the mixed rows.
+Then $U$ contains a whole row, and so does its complement.
+Every column meets both rows, so each of the $r$ columns contains an edge from $U$ to its complement.
+\end{proof}
+
+\subsection{One cut for each summand}\label{sec:onecut}
+The next lemma shows that the graph tensor $T_{Z_{G,q}}$ is not a sum of few tensors that each have small flattening rank across some cut crossed by many edges.
+No single flattening rank proves this, because different summands may have small rank across different cuts.
+The proof uses instead the values $H$ of ETG's Theorem~1.1, which bound all summands at once.
+
+\begin{lemma}[One cut for each summand]\label{lem:onecut}
+Let $G$ have $|V|\ge2$ vertices and $|E|$ edges, with $1\le|E|\le2|V|$, and let $b$ and $N$ be positive integers.
+Suppose that $\log_2q>128|V|^3$ and that $T_{Z_{G,q}}$ is a sum of at most $2^{|V|}$ tensors, each of flattening rank at most $N$ across some cut $C$ with $|\partial C|\ge b$.
+Then $\log_2N\ge\frac12\sqrt b\,\log_2q$.
+\end{lemma}
+
+\begin{proof}
+Take the metric space of parties of ETG's Theorem~1.1 on the Euclidean space~$\R^E$, whose standard basis vectors $p_e$, for $e\in E$, are orthonormal.
+Choose a first end for each edge~$e$.
+Assign the index for $e$ at the first end to the point~$p_e$, and the index for $e$ at the other end to~$-p_e$, as in \cref{fig:terminals}.
+This assigns the indices of every tensor with the index sets of $T_{Z_{G,q}}$ to the $2|E|$ points of the set $S=\{\pm p_e:e\in E\}$.
+Write $H(T)$ for the value of $H$ with this assignment.
+For the graph tensor, multiplicativity gives
+\[
+  H\bigl(T_{Z_{G,q}}\bigr)=\sum_{e\in E}\|p_e-(-p_e)\|\log_2q=2|E|\log_2q.
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \terminalsfigure
+  \caption{The path with vertices $1$, $2$ and $3$ and edges $e=\{1,2\}$ and $f=\{2,3\}$.
+  Vertex~$1$ holds its index at~$p_e$, vertex~$3$ at~$-p_f$, and vertex~$2$ its two indices at $-p_e$ and~$p_f$, in blue.
+  For the cut $C=\{2\}$, a summand starts as a unit matrix $\unit N$ between $0$ and~$w$, in orange, and its indices then move along the thin lines.}
+  \label{fig:terminals}
+\end{figure}
+
+Suppose that $\log_2N<\frac12\sqrt b\log_2q$, and fix one summand $T$ with its cut~$C$.
+The flattening $M_C(T)$ has rank at most~$N$, so $T=\sum_{j=1}^NT'_j\otimes T''_j$ for tensors $T'_j$ on $C$ and $T''_j$ on $V\setminus C$.
+Let $a_C$ be the sum of the points assigned to the indices of the vertices in~$C$.
+An edge with both ends in $C$ contributes $p_e-p_e=0$ to~$a_C$, and an edge of $\partial C$ contributes $p_e$ or~$-p_e$.
+So $\|a_C\|^2=|\partial C|\ge b$.
+Let $\lambda=\sqrt b/(4|E|)$ and $w=\lambda a_C/\|a_C\|$, a point at distance $\lambda$ from~$0$.
+
+Start from the unit matrix $\unit N$ shared by the parties at $w$ and~$0$, which has $H=\lambda\log_2N$.
+The party at $w$ maps $e_j$ to~$T'_j$, and the party at $0$ maps $e_j$ to~$T''_j$.
+The result is $T$, with the indices of the vertices in $C$ at~$w$ and the other indices at~$0$.
+Now move each index to its point of~$S$, which raises $H$ by at most the distance moved times $\log_2q$, by \cref{lem:move}.
+An index at $0$ moves a distance~$1$.
+An index of a vertex in $C$ moves from $w$ to a unit vector~$u$, a distance
+\[
+  \|w-u\|=\bigl(1-2\langle w,u\rangle+\lambda^2\bigr)^{1/2}\le1-\langle w,u\rangle+\tfrac12\lambda^2,
+\]
+since $\sqrt{1+x}\le1+x/2$ for $x\ge-1$.
+The vertices in $C$ hold at most $2|E|$ indices, and the sum of their vectors $u$ is~$a_C$, with $\langle w,a_C\rangle=\lambda\|a_C\|\ge\lambda\sqrt b$.
+So the indices move a total distance of at most $2|E|-\lambda\sqrt b+|E|\lambda^2$, and
+\ifmobile
+\begin{align*}
+  H(T)&\le\lambda\log_2N+\bigl(2|E|-\lambda\sqrt b+|E|\lambda^2\bigr)\log_2q\\
+  &<\Bigl(2|E|-\tfrac12\lambda\sqrt b+|E|\lambda^2\Bigr)\log_2q.
+\end{align*}
+\else
+\[
+  H(T)\le\lambda\log_2N+\bigl(2|E|-\lambda\sqrt b+|E|\lambda^2\bigr)\log_2q<\Bigl(2|E|-\tfrac12\lambda\sqrt b+|E|\lambda^2\Bigr)\log_2q.
+\]
+\fi
+The choice of $\lambda$ gives $\frac12\lambda\sqrt b-|E|\lambda^2=b/(16|E|)$, so $H(T)<\bigl(2|E|-b/(16|E|)\bigr)\log_2q$.
+
+All summands have their indices at the points of~$S$.
+By \cref{lem:tree}, applied to the star that joins $0$ to the points of~$S$, $\delta(S)\le2|E|$.
+\Cref{lem:sums} then gives
+\[
+  H\bigl(T_{Z_{G,q}}\bigr)<\Bigl(2|E|-\frac b{16|E|}\Bigr)\log_2q+2|E|\,|V|.
+\]
+With $H(T_{Z_{G,q}})=2|E|\log_2q$, this says that $\log_2q<32|E|^2|V|/b\le128|V|^3$, by $|E|\le2|V|$ and $b\ge1$, which contradicts the assumption on~$q$.
+\end{proof}
+
+\subsection{The proof}\label{sec:gridproof}
+\begin{theorem}[\cite{OAIVP}]\label{thm:gridbound}
+Let $G$ be the $r\times r$ grid with $r\ge2$, and suppose that $\log_2q>128r^6$.
+Then every arithmetic circuit for $Z_{G,q}$ has a size $s$ with $s(r^2+1)^2\ge q^{\sqrt{\lceil r/3\rceil}/2}$.
+\end{theorem}
+
+\begin{proof}
+The grid has $|V|=r^2\ge4$ vertices and $|E|=2r(r-1)$ edges, so $1\le|E|\le2|V|$.
+By \cref{lem:balanced}, $T_{Z_{G,q}}$ is a sum of at most $2^{|V|}$ tensors $T^{(U)}$, each of flattening rank at most $s(r^2+1)^2$ across~$U$, where $U$ and its complement have at least $r^2/3$ vertices each.
+By \cref{lem:gridcut}, $|\partial U|\ge\lceil r/3\rceil$.
+The circuit has a gate, since $Z_{G,q}$ has degree $r^2\ge2$, so \cref{lem:onecut} applies with $b=\lceil r/3\rceil$ and $N=s(r^2+1)^2$.
+The lemma gives $\log_2\bigl(s(r^2+1)^2\bigr)\ge\frac12\sqrt{\lceil r/3\rceil}\,\log_2q$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:vpvnp}]
+Membership in $\mathsf{VNP}$ was shown after the statement.
+Let $r$ be the largest integer with $128r^6<\log_2n$, and suppose that $n$ is so large that $r\ge2$.
+The $r\times r$ grid $G'$ is a subgraph of the $n\times n$ grid~$G$.
+In $Z_n$, replace a variable $X_{v,\alpha}$ by $0$ if $\alpha$ gives a value other than $1$ to an edge outside~$G'$.
+Otherwise replace it by $1$ if $v$ is not a vertex of~$G'$, and by the variable of $v$ in $Z_{G',n}$ for the restriction of $\alpha$ to the edges of $G'$ if it is.
+A labelling of $G$ that gives a value other than $1$ to an edge outside $G'$ then contributes~$0$, and the other labellings contribute the terms of their restrictions to~$G'$.
+So the substitution turns $Z_n$ into $Z_{G',n}$.
+Making it in the entries of a circuit for $Z_n$ gives a circuit for $Z_{G',n}$ of the same size.
+So \cref{thm:gridbound} with $q=n$ shows that every circuit for $Z_n$ has a size $s$ with
+\[
+  s\ge(r^2+1)^{-2}\,n^{\sqrt{\lceil r/3\rceil}/2}.
+\]
+Here $r\ge(\log_2n/128)^{1/6}-1$, so the exponent is $\Omega((\log n)^{1/12})$, while $(r^2+1)^2$ is at most a power of $\log n$.
+Hence $s\ge n^{\Omega((\log n)^{1/12})}$, which grows faster than every polynomial in~$n$, and $(Z_n)$ does not lie in~$\mathsf{VP}$.
+\end{proof}
+
+The preprint proves more~\cite{OAIVP}.
+Its lower bound also holds for circuits whose constants are polynomials in a variable~$\varepsilon$ and which compute, for some $h\ge0$, the polynomial $\varepsilon^hZ_n$ plus $\varepsilon^{h+1}$ times another polynomial, as in the definition of border rank (\cref{sec:arrays}).
+The preprint also separates two smaller classes.
+A \emph{formula} is a circuit in which every entry other than the last is used exactly once, and the families computed by formulas of polynomial size form the class~$\mathsf{VF}$.
+An \emph{algebraic branching program} is a directed acyclic graph whose edges carry polynomials of degree at most~$1$.
+It computes the sum, over all paths from a source vertex to a sink vertex, of the products of the polynomials along the path.
+The families computed by such programs with polynomially many vertices form a class $\mathsf{VBP}$ with $\mathsf{VF}\subseteq\mathsf{VBP}\subseteq\mathsf{VP}$.
+State sums on complete binary trees separate $\mathsf{VBP}$ from~$\mathsf{VP}$, and state sums on paths separate $\mathsf{VF}$ from~$\mathsf{VBP}$, where the bound for formulas uses the mean-width formula at several scales.
+The repository of the preprint contains a proof in Lean of the three strict inclusions over every field.
+% ---- end sec-g ----
 % ---- sec-f ----
 % ===============================================================
 \section{Below ETG in the dependency graph}\label{sec:below}
 
 The rest of \cref{fig:roadmap} consists of applications of ETG and a second, arithmetic line of work.
 This section records what each box claims and how it uses~ETG.
-All of these results are claims in OpenAI preprints from November and December 2026~\cite{OAISun,OAIVP,OAIFT,OAIInt,OAIMM,OAIHC,ATG,OAINT}, and these notes take them as stated without checking them.
+\Cref{sec:sunflowers,sec:vpvnp} prove the sunflower bound with a weaker base and the separation of $\mathsf{VP}$ from~$\mathsf{VNP}$.
+The other results are claims in OpenAI preprints from November and December 2026~\cite{OAISun,OAIVP,OAIFT,OAIInt,OAIMM,OAIHC,ATG,OAINT}, and these notes take them as stated without checking them.
 
 The boxes use some terms that earlier sections did not need, and we explain them briefly.
-An \emph{$r$-sunflower} is a family of $r$ distinct sets whose pairwise intersections are all equal, as in \cref{sec:beyond} for $r=3$.
-An \emph{arithmetic circuit} over a field computes a polynomial from variables and constants by additions and multiplications, and its size is its number of gates.
-A \emph{linear circuit} uses only additions and multiplications by constants, so it computes a linear map.
-$\mathsf{VP}$ is the class of families of polynomials of polynomially bounded degree that have arithmetic circuits of polynomial size.
-$\mathsf{VNP}$ is the class of families of polynomials $\sum_{y\in\{0,1\}^m}g(x,y)$, where $g$ runs over a family in $\mathsf{VP}$ and $m$ is polynomially bounded~\cite{Val79}.
+A \emph{linear circuit} is an arithmetic circuit (\cref{sec:statesums}) whose gates add two entries or multiply an entry by a constant, and whose outputs are several of its entries, so it computes a linear map.
 The \emph{permanent} of an $n\times n$ matrix $(x_{ij})$ is $\sum_\pi\prod_{i=1}^nx_{i\pi(i)}$ over all permutations $\pi$ of~$[n]$.
 The \emph{Hamiltonian cycle polynomial} is the same sum over the permutations that consist of a single cycle of length~$n$.
-A \emph{state sum} on a graph is a sum, over assignments of values to the edges, of a product of local weights at the vertices, so it is a tensor network as in \cref{sec:prices}.
 The \emph{Fourier transform} of a finite abelian group $G$ is the linear map whose matrix is the \emph{character table} $(\chi(g))$, where $\chi$ runs over the homomorphisms from $G$ to the nonzero complex numbers and $g$ over~$G$.
 A \emph{multitape} machine is a Turing machine with several tapes, each with its own head.
 The \emph{exponential time hypothesis} (ETH) says that some $c>0$ makes time $2^{cn}$ necessary to decide satisfiability of CNF formulas with $n$ variables and three variables per clause.
 \emph{Distinctness testing} asks whether given numbers are pairwise distinct.
 
 \subsection{The six applications of ETG}
-\newcommand{\appSunR}{The Erdős--Rado conjecture: for each $r\ge3$, more than $B_r^k$ sets of size at most $k$ contain an $r$-sunflower, with $\log B_r=O\bigl((\log r)^4(\log\log2r)^{5/2}\bigr)$~\cite{OAISun}}
+\newcommand{\appSunR}{The Erdős--Rado conjecture: for each $r\ge3$, more than $B_r^k$ sets of size at most $k$ contain an $r$-sunflower, with $\log B_r=O\bigl((\log r)^4(\log\log2r)^{5/2}\bigr)$~\cite{OAISun}, and with $\log_2B_r=O(r^5)$ in \cref{sec:sunflowers}}
 \newcommand{\appSunE}{Values of unit tensors on many parties, through the mean-width formula}
-\newcommand{\appValR}{$\mathsf{VP}\neq\mathsf{VNP}$ over every field, witnessed by a state sum on the $n\times n$ grid, and trees and paths separate the weaker classes~\cite{OAIVP}}
+\newcommand{\appValR}{$\mathsf{VP}\neq\mathsf{VNP}$ over every field, witnessed by a state sum on the $n\times n$ grid, and trees and paths separate the weaker classes~\cite{OAIVP}, with the first claim proved in \cref{sec:vpvnp}}
 \newcommand{\appValE}{Indices assigned to points of high-dimensional flats distinguish cuts of arithmetic circuits}
 \newcommand{\appFouR}{Linear circuits for Fourier transforms of finite abelian groups of order $N$ need $N(\log N)^{1/2+o(1)}$ gates, and this number is achievable~\cite{OAIFT}}
 \newcommand{\appFouE}{Values of $H$ for tensors whose parties lie in a Euclidean plane, applied to character tables}
@@ -3906,6 +4645,9 @@ These notes avoid ETG's own vocabulary where a standard term exists.
     Then prove the deterministic time hierarchy, assuming a universal machine with logarithmic overhead.
   \item (\S\ref{sec:existence}) Suppose $H(G-\alpha I)$ and $H(G-\alpha'I)$ are both at most $H(I)-g$, with $\alpha\neq\alpha'$.
     Use \cref{lem:sums} to show that $g\le\delta(S)$, where $S$ holds the ends of~$I$.
+  \item (\S\ref{sec:sunflowers}) For $r=3$, check that the three implications of \eqref{eq:rules} force admissibility and that no two of them do.
+  \item (\S\ref{sec:vpvnp}) Let $G$ be a cycle with vertices $1,\dots,m$ in cyclic order, and arrange the table of vertex $i$ as a $q\times q$ matrix $M_i$, with rows indexed by the state of the edge $\{i-1,i\}$ and columns by the state of $\{i,i+1\}$.
+    Show that $Z_{G,q}=\tr(M_1M_2\cdots M_m)$, and deduce that $Z_{G,q}$ has an arithmetic circuit of size $O(mq^3)$.
 \end{enumerate}
 % ---- end sec-f ----
 
@@ -3916,6 +4658,7 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \bibitem[ALP26]{ALP26} J.~Alman, B.~Li and K.~Pratt, \href{https://arxiv.org/abs/2604.01386}{The edge of the asymptotic spectrum of tensors}, arXiv:2604.01386, 2026.
 \bibitem[ALWZ21]{ALWZ21} R.~Alweiss, S.~Lovett, K.~Wu and J.~Zhang, Improved bounds for the sunflower lemma, \emph{Ann.\ of Math.}\ (2) 194 (2021), 795--815.
 \bibitem[Ant26]{Ant26} Claude (Anthropic), \href{https://hexagonmath.org/2610.00577v1}{A $2^{o(n)}$ time algorithm for 3-SAT}, Hexagon preprint 2610.00577v1, October 2026, Appendix~B. As cited in~\cite{ETG}.
+\bibitem[ASU13]{ASU13} N.~Alon, A.~Shpilka and C.~Umans, On sunflowers and matrix multiplication, \emph{Comput.\ Complexity} 22 (2013), 219--243.
 \bibitem[Bat68]{Bat68} K.~E.~Batcher, Sorting networks and their applications, in \emph{AFIPS Spring Joint Computer Conference} 32 (1968), 307--314.
 \bibitem[BCC{\etalchar{+}}17]{BCC17} J.~Blasiak, T.~Church, H.~Cohn, J.~A.~Grochow, E.~Naslund, W.~F.~Sawin and C.~Umans, On cap sets and the group-theoretic approach to matrix multiplication, \emph{Discrete Anal.}\ 2017:3.
 \bibitem[BCFLN26]{BCFLN26} A.~Botero, M.~Christandl, T.~C.~Fraser, I.~Leigh and H.~Nieuwboer, \href{https://arxiv.org/abs/2604.18283}{On quantum functionals for higher-order tensors}, arXiv:2604.18283, 2026.
@@ -3948,6 +4691,7 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \bibitem[Ede04]{Ede04} Y.~Edel, \href{https://doi.org/10.1023/A:1027365901231}{Extensions of generalized product caps}, \emph{Des.\ Codes Cryptogr.}\ 31 (2004), 5--14.
 \bibitem[EG17]{EG} J.~S.~Ellenberg and D.~Gijswijt, \href{https://arxiv.org/abs/1605.09223}{On large subsets of $\F_q^n$ with no three-term arithmetic progression}, \emph{Ann.\ of Math.}\ (2) 185 (2017), 339--343.
 \bibitem[Ege31]{Ege31} J.~Egerv\'ary, Matrixok kombinatorius tulajdons\'agair\'ol, \emph{Mat.\ Fiz.\ Lapok} 38 (1931), 16--28.
+\bibitem[EK68]{EK68} P.~Erd\H{o}s and D.~J.~Kleitman, On coloring graphs to maximize the proportion of multicolored $k$-edges, \emph{J.\ Combin.\ Theory} 5 (1968), 164--169.
 \bibitem[EPR35]{EPR35} A.~Einstein, B.~Podolsky and N.~Rosen, \href{https://doi.org/10.1103/PhysRev.47.777}{Can quantum-mechanical description of physical reality be considered complete?}, \emph{Phys.\ Rev.}\ 47 (1935), 777--780.
 \bibitem[ER60]{ER60} P.~Erd\H{o}s and R.~Rado, Intersection theorems for systems of sets, \emph{J.\ London Math.\ Soc.}\ 35 (1960), 85--90.
 \bibitem[ES78]{ES78} P.~Erd\H{o}s and E.~Szemer\'edi, Combinatorial properties of systems of sets, \emph{J.\ Combin.\ Theory Ser.\ A} 24 (1978), 308--313.
@@ -4016,6 +4760,7 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \bibitem[SS07]{SS07} R.~Schneider and F.~E.~Schuster, Rotation invariant Minkowski classes of convex bodies, \emph{Mathematika} 54 (2007), 1--13.
 \bibitem[SS71]{SS71} A.~Sch\"onhage and V.~Strassen, Schnelle Multiplikation gro{\ss}er Zahlen, \emph{Computing} 7 (1971), 281--292.
 \bibitem[Str69]{Str69} V.~Strassen, Gaussian elimination is not optimal, \emph{Numer.\ Math.}\ 13 (1969), 354--356.
+\bibitem[Str73]{Str73} V.~Strassen, Vermeidung von Divisionen, \emph{J.\ Reine Angew.\ Math.}\ 264 (1973), 184--202.
 \bibitem[Str86]{Str86} V.~Strassen, The asymptotic spectrum of tensors and the exponent of matrix multiplication, in \emph{Proc.\ 27th IEEE Symposium on Foundations of Computer Science}, 1986, 49--54.
 \bibitem[Str87]{Str87} V.~Strassen, Relative bilinear complexity and matrix multiplication, \emph{J.\ Reine Angew.\ Math.}\ 375/376 (1987), 406--443.
 \bibitem[Str88]{Str88} V.~Strassen, The asymptotic spectrum of tensors, \emph{J.\ Reine Angew.\ Math.}\ 384 (1988), 102--152.
@@ -4026,6 +4771,7 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \bibitem[Val79]{Val79} L.~G.~Valiant, Completeness classes in algebra, in \emph{Proc.\ 11th ACM Symposium on Theory of Computing}, 1979, 249--261.
 \bibitem[VC15]{VC15} P.~Vrana and M.~Christandl, \href{https://arxiv.org/abs/1310.3244}{Asymptotic entanglement transformation between W and GHZ states}, \emph{J.\ Math.\ Phys.}\ 56 (2015), 022204.
 \bibitem[VC17]{VC17} P.~Vrana and M.~Christandl, \href{https://arxiv.org/abs/1603.03964}{Entanglement distillation from Greenberger--Horne--Zeilinger shares}, \emph{Comm.\ Math.\ Phys.}\ 352 (2017), 621--627.
+\bibitem[VSBR83]{VSBR83} L.~G.~Valiant, S.~Skyum, S.~Berkowitz and C.~Rackoff, Fast parallel computation of polynomials using few processors, \emph{SIAM J.\ Comput.}\ 12 (1983), 641--644.
 \bibitem[\v{Z}\'ak83]{Zak83} S.~\v{Z}\'ak, A Turing machine time hierarchy, \emph{Theoret.\ Comput.\ Sci.}\ 26 (1983), 327--333.
 \bibitem[Wil13]{Williams} R.~Williams, \href{https://doi.org/10.1137/10080703X}{Improving exhaustive search implies superpolynomial lower bounds}, \emph{SIAM J.\ Comput.}\ 42 (2013), 1218--1244.
 \bibitem[Win71]{Win71} S.~Winograd, On multiplication of $2\times2$ matrices, \emph{Linear Algebra Appl.}\ 4 (1971), 381--388.
