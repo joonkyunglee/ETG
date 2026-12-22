@@ -1,5 +1,5 @@
 % From Cook--Levin and diagonalisation to Euclidean tensor geometry
-% Notes prepared for Joonkyung, 21 December 2026.
+% Notes prepared for Joonkyung, 22 December 2026.
 %
 % Print version (US Letter):   latexmk -pdf notes.tex        -> notes.pdf
 % Phone version (100 x 190 mm): latexmk -pdf notes-phone.tex  -> notes-phone.pdf
@@ -357,13 +357,13 @@
 \newcommand{\tripaneltree}{%
 \begin{tikzpicture}[font=\footnotesize]
   \draw[rbox] (0,0) rectangle (4.6,4.5);
-  \node at (2.3,4.1) {\textbf{Steiner tree}};
+  \node at (2.3,4.1) {\textbf{Shortest tree}};
   \draw[quiet,dashed,line width=0.5pt] (2.3,3.64) -- (1.15,1.65) -- (3.45,1.65) -- cycle;
   \draw[line width=1pt] (2.3,2.313) -- (2.3,3.64) (2.3,2.313) -- (1.15,1.65) (2.3,2.313) -- (3.45,1.65);
   \foreach \x/\y in {2.3/3.64, 1.15/1.65, 3.45/1.65} \fill (\x,\y) circle (1.7pt);
   \draw[fill=white,line width=0.6pt] (2.3,2.313) circle (1.5pt);
   \node at (2.3,0.85) {\textbf{$H=\sqrt3\approx1.73$}};
-  \node[font=\figsmall,text=quiet] at (2.3,0.45) {indices merged at the center};
+  \node[font=\figsmall,text=quiet] at (2.3,0.45) {indices merged at the centre};
 \end{tikzpicture}}
 \newcommand{\tripanelshared}{%
 \begin{tikzpicture}[font=\footnotesize]
@@ -516,7 +516,7 @@
   \title{From Cook--Levin and diagonalisation\\to Euclidean tensor geometry}
 \fi
 \author{Notes prepared for Joonkyung}
-\date{21 December 2026}
+\date{22 December 2026}
 
 \begin{document}
 \maketitle
@@ -542,8 +542,9 @@ Its main theorem is that the distances between the points of any finite subset o
   \label{fig:roadmap}
 \end{figure}
 
-The two long arrows from the top go from the complexity-theoretic inputs directly to arithmetic tensor geometry~\cite{ATG}, whose proof adapts ETG's existence proof to an arithmetic setting.
-The dashed box is the rank part of the conjecture of Birch and Swinnerton-Dyer over~$\Q$, which preprints of 19 December 2026 claim to prove with ATG (\cref{sec:atg}).
+The two long arrows from the top go from the complexity-theoretic inputs directly to arithmetic tensor geometry~\cite{ATG}, abbreviated ATG, whose proof adapts ETG's existence proof to an arithmetic setting.
+The dashed box is the rank part of the conjecture of Birch and Swinnerton-Dyer (BSD) over~$\Q$, which preprints of 19 December 2026 claim to prove with ATG (\cref{sec:atg}).
+In the boxes, NRAM abbreviates nondeterministic random-access machines (\cref{sec:gurevich}), LBs lower bounds, HC Hamiltonian cycle, ERH the extended Riemann hypothesis and mult.\ multiplication.
 The sections cover the following.
 \begin{enumerate}
   \item Sections \ref{sec:capsets} and~\ref{sec:beyond} prove the cap set bound with slice rank and apply the same argument to tri-coloured sum-free sets and to sunflowers.
@@ -574,6 +575,8 @@ So $A$ is a cap set exactly when every solution of $x+y+z=0$ with $x,y,z\in A$ h
 
 The set $\{0,1\}^n$ is a cap set, so cap sets of size $2^n$ exist.
 Product constructions give larger ones: Calderbank and Fishburn~\cite{CF94} reached $2.2101^n$, Edel~\cite{Ede04} $2.2173^n$ and Tyrrell~\cite{Tyr23} $2.218^n$.
+Later constructions raised the base to $2.2202$, found by the program search FunSearch~\cite{RBN24}, and to $2.2292$ in a preprint of November 2026~\cite{Lu26}.
+The online table of Davis, Ivanisvili and Tao~\cite{DIT26} lists further unrefereed certificates of December 2026, up to about $2.2304$.
 On the other side, Fourier analysis gave the upper bound $O(3^n/n)$~\cite{Mes95}, which Bateman and Katz improved to $O(3^n/n^{1+\varepsilon})$ for some $\varepsilon>0$~\cite{BK12}.
 The bound of Ellenberg and Gijswijt was the first of the form $c^n$ with $c<3$.
 
@@ -757,11 +760,11 @@ Applying the bound to each subfamily gives Naslund and Sawin's bound
 where $3/2^{2/3}=2^{h(1/3)}\approx1.8899$.
 
 The function $T$ is the $n$th tensor power of the function $x+y+z-2$ on $\{0,1\}^3$.
-In the basis $1$, $x-\frac23$ of functions on $\{0,1\}$,
+Expand this function in the basis $1$, $x-\frac23$ of functions on $\{0,1\}$:
 \[
-  x+y+z-2=\bigl(x-\tfrac23\bigr)\cdot1\cdot1+1\cdot\bigl(y-\tfrac23\bigr)\cdot1+1\cdot1\cdot\bigl(z-\tfrac23\bigr),
+  x+y+z-2=\bigl(x-\tfrac23\bigr)\cdot1\cdot1+1\cdot\bigl(y-\tfrac23\bigr)\cdot1+1\cdot1\cdot\bigl(z-\tfrac23\bigr).
 \]
-which is the $W$ tensor $e_1\otimes e_0\otimes e_0+e_0\otimes e_1\otimes e_0+e_0\otimes e_0\otimes e_1$ of \cref{sec:arrays}.
+With $1$ in the role of $e_0$ and $x-\frac23$ in the role of~$e_1$, the right side is the $W$ tensor $e_1\otimes e_0\otimes e_0+e_0\otimes e_1\otimes e_0+e_0\otimes e_0\otimes e_1$ of \cref{sec:arrays}.
 
 The sunflower bound in \cref{fig:roadmap} concerns a different problem, the Erdős--Rado conjecture~\cite{ER60} about $k$-element sets without an $r$-sunflower, that is, without $r$ sets whose pairwise intersections are all equal.
 \Cref{sec:below} returns to this conjecture.
@@ -775,11 +778,13 @@ Slice rank is not multiplicative: the slice rank of a tensor product need not be
 The $W$ tensor has slice rank~$2$, while its $n$th power has slice rank $1.8899^{n+o(n)}$~\cite{CVZ23}, and \cref{sec:supportW} computes the base $1.8899$ in another way.
 The spectral points of \cref{sec:spectral} are multiplicative, and multiplicativity is what lets one value on a small tensor bound all of its powers at once (\cref{prop:sandwich}).
 
-Karingula and Lovett~\cite{KL26} showed that a tensor encoding the whole four-term progression relation has maximal slice rank, so the slice rank argument applied to it gives only the trivial bound.
+Karingula and Lovett~\cite{KL26} showed that for four-term progressions the analogue of the cap set tensor has the largest possible slice rank, so the slice rank argument gives only the trivial bound.
 In a preprint of December 2026, Karam~\cite{Kar26} avoided this obstruction for~$\Z_4^n$.
-He collapses the progression tensor along residues modulo~$2$ into a matrix and bounds a rank of that matrix that allows only projections satisfying a degree condition.
+His tensor has one coordinate for each term of a four-term progression, and he groups the first and third coordinates against the second and fourth.
+He sums the entries of each block of the resulting matrix with weights given by two functions over~$\F_2$, which yields a matrix with rows and columns indexed by residues modulo~$2$.
+His rank is the largest rank of such a matrix when the weights are polynomials of bounded degree.
 His argument shows that a subset of $\Z_4^n$ without a four-term progression of distinct terms has at most $3e^{-n/200}\,4^n$ elements.
-Without the degree condition, Karam's rank is the usual rank of that matrix, which \cref{ex:cutvalues} computes as a flattening rank (\cref{def:flattening}).
+Without the degree bound, his rank is a flattening rank (\cref{def:flattening}), the one that \cref{ex:cutvalues} computes for the grouping $\{1,3\}\mid\{2,4\}$.
 % ---- end sec-a ----
 % ---- sec-b ----
 % ===============================================================
@@ -984,7 +989,8 @@ Expanding the tensor power $(e_0+\varepsilon e_1)^{\otimes3}$ gives
 so the tensor $\varepsilon^{-1}\bigl((e_0+\varepsilon e_1)^{\otimes3}-e_0^{\otimes3}\bigr)$, a sum of two products, is $W$ plus terms with factors $\varepsilon$ and~$\varepsilon^2$.
 Over $\R$ or~$\C$ it tends to $W$ as $\varepsilon\to0$.
 In general, $T$ has \emph{border rank} at most $r$ if, for some $h\ge0$, a sum of $r$ product tensors whose entries are polynomials in a variable~$\varepsilon$ equals $\varepsilon^hT$ plus a tensor whose entries are multiples of~$\varepsilon^{h+1}$.
-The display shows that $W$ has border rank~$2$, with $h=1$.
+The display shows that $W$ has border rank at most~$2$, with $h=1$.
+Border rank is at least every flattening rank~\cite{BCS97}, so the border rank of $W$ is exactly~$2$.
 Approximate decompositions of this kind go back to Bini, Capovani, Romani and Lotti~\cite{BCRL79}.
 \Cref{sec:asymp} uses the border rank to show that the ranks of the powers $W^{\otimes n}$ grow like $2^{n+o(n)}$.
 
@@ -1316,8 +1322,13 @@ Each of the four properties reduces to a fact about the matrix~$M_C(T)$.
     and multiplying by matrices cannot raise the rank.
   \item \emph{Multiplicative.}
     After reordering rows and columns, $M_C(T\otimes T')$ is the Kronecker product $M_C(T)\otimes M_C(T')$, and $\rank(M\otimes M')=\rank M\cdot\rank M'$.
-    For the last identity, Gaussian elimination writes $M=PDQ$ and $M'=P'D'Q'$ with $P$, $Q$, $P'$ and $Q'$ invertible and $D$ and $D'$ diagonal $0/1$ matrices of ranks $\rank M$ and $\rank M'$.
-    Then $M\otimes M'=(P\otimes P')(D\otimes D')(Q\otimes Q')$, by the rule $(A\otimes B)(A'\otimes B')=AA'\otimes BB'$ that the entry formula gives.
+    For the last identity, Gaussian elimination writes $M=P_1DP_2$ and $M'=P_1'D'P_2'$ with $P_1$, $P_2$, $P_1'$ and $P_2'$ invertible and $D$ and $D'$ diagonal $0/1$ matrices with $\rank M$ and $\rank M'$ ones.
+    The entry formula shows that the product of two Kronecker products is the Kronecker product of the products, so
+    \[
+      M\otimes M'=(P_1\otimes P_1')(D\otimes D')(P_2\otimes P_2').
+    \]
+    The outer factors are invertible, with inverses $P_1^{-1}\otimes P_1'^{-1}$ and $P_2^{-1}\otimes P_2'^{-1}$.
+    The middle factor is a diagonal $0/1$ matrix with $\rank M\cdot\rank M'$ ones, so $M\otimes M'$ has this rank.
   \item \emph{Additive.}
     After reordering rows and columns, $M_C(T\oplus T')$ is block diagonal with blocks $M_C(T)$ and $M_C(T')$, padded with zero rows and columns for the tuples that mix indices of $T$ and of~$T'$.
 \end{itemize}
@@ -1384,7 +1395,7 @@ The $i$th marginal is a coin showing $1$ with probability~$p_i$, so its entropy 
 \end{itemize}
 So the support functionals of $W$ take the flattening ranks at the corners and $1.8899$ at the centre.
 Strassen proved that for tight tensors the minimum of $\zeta^\theta(T)$ over $\theta$ equals $\Qt(T)$.
-For $W$ the minimum is at the centre, so $\Qt(W)=2^{h(1/3)}$.
+For $W$ the minimum is at the centre (Exercise~8), so $\Qt(W)=2^{h(1/3)}$.
 
 \paragraph{The cap set tensor.}\label{sec:supportcap}
 Now take $T_1$ over $\F_3$ with the centre weights.
@@ -1417,8 +1428,26 @@ Its support is the seven exponent triples
 Each has total degree at most~$2$, so for any $\mu$ the three marginal means add up to at most~$2$.
 
 With equal weights, concavity of $h$ gives $\frac13\sum_ih(\mu_i)\le h(\bar\mu)$, where $\bar\mu$ is the average of the three marginals, a distribution on $\{0,1,2\}$ with mean at most $2/3$.
-A distribution on $\{0,1,2\}$ with mean at most $2/3$ has entropy at most $\log_2\Gamma$.
-Equality holds for the distribution proportional to $(1,t,t^2)$, with $t\approx0.5931$ the root of $4t^2+t-2=0$ from \cref{sec:capsets}.
+A distribution $\nu$ on $\{0,1,2\}$ with mean $m\le2/3$ has entropy at most $\log_2\Gamma$.
+To see this, let $t\approx0.5931$ be the root of $4t^2+t-2=0$ from \cref{sec:capsets}, and put $p_k=t^k/(1+t+t^2)$ for $k=0,1,2$.
+The equation $4t^2+t-2=0$ says exactly that the mean $(t+2t^2)/(1+t+t^2)$ of $p$ is~$2/3$.
+The inequality $\ln u\le u-1$ for $u>0$ gives
+\[
+  \sum_k\nu_k\ln\frac{p_k}{\nu_k}\le\sum_k\nu_k\Bigl(\frac{p_k}{\nu_k}-1\Bigr)\le0,
+\]
+where $k$ runs over the values with $\nu_k>0$.
+Hence
+\ifmobile
+\begin{align*}
+  h(\nu)&\le-\sum_k\nu_k\log_2p_k=\log_2(1+t+t^2)-m\log_2t\\
+  &\le\log_2(1+t+t^2)-\tfrac23\log_2t=\log_2\Gamma,
+\end{align*}
+\else
+\[
+  h(\nu)\le-\sum_k\nu_k\log_2p_k=\log_2(1+t+t^2)-m\log_2t\le\log_2(1+t+t^2)-\tfrac23\log_2t=\log_2\Gamma,
+\]
+\fi
+where the second inequality uses $\log_2t<0$ and $m\le2/3$, and equality holds for $\nu=p$.
 So the centre support functional of $T_1$ is at most $\Gamma\approx2.7551$.
 
 This computation is the Ellenberg--Gijswijt bound~\cite{EG} in the language of support functionals.
@@ -1486,7 +1515,7 @@ Christandl, Vrana and Zuiddam prove additivity and multiplicativity with the rep
     In general the corners give the flattening ranks.
     Applying $\rho_1^{-1/2}$ at the first party, on the support of~$\rho_1$, makes the first marginal uniform on $R_1(T)$ eigenvalues.
   \item \emph{An identity matrix shared by two parties.}
-    The tensor $e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_0$ is a $2\times2$ identity matrix shared by the first two parties, with the third holding nothing.
+    The tensor $e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_0$ is a $2\times2$ identity matrix shared by the first two parties, with the third coordinate always equal to~$0$.
     \Cref{sec:points} writes it as $\unit2_{12}$.
     Normalised, its first two marginals are uniform on two eigenvalues, and the third has a single eigenvalue.
     By the flattening rank bound no reachable tensor does better, so $F^\theta(\unit2_{12})=2^{\theta_1+\theta_2}$.
@@ -1517,7 +1546,8 @@ It compares the theorem with duality theorems from combinatorics, sketches its p
 \Cref{sec:duality-uses}, at the end of \cref{sec:existence}, lists the places where ETG uses duality.
 
 \subsection{The theorem}
-Fix a field and a number of parties.
+Fix a field.
+This section is stated for $3$-tensors, and all of it holds without change for tensors on any finite set of parties (\cref{def:parties}), as later sections use.
 For tensors $T'$ and~$T$, write $T'\lesssim T$, and call $T'$ an \emph{asymptotic restriction} of~$T$, if there are integers $m_n$ with $m_n^{1/n}\to1$ and
 \[
   T'^{\otimes n}\le m_n\cdot T^{\otimes n}\qquad\text{for every }n.
@@ -1697,11 +1727,12 @@ Choosing it multiplicative as well needs an extra argument, given in \cref{sec:d
 \subsection{Why the theorem is true}\label{sec:dualityproof}
 The proof runs Farkas' lemma in a ring in which tensors can be subtracted and divided.
 ETG reproves the part it needs in about a page~\cite[\S2.4]{ETG}, following Strassen~\cite{Str88} and Fritz~\cite{Fri21}, and we follow ETG.
-This subsection and the proofs in \cref{sec:strict,sec:jointvalues} use tools from outside linear algebra and discrete mathematics: rings of fractions, compactness, extreme points of convex sets, the Kadison--Dubois theorem and, for \cref{cor:field}, Zariski's lemma.
+This subsection and the proofs in \cref{sec:strict,sec:jointvalues} use tools from outside linear algebra and discrete mathematics: rings of fractions, Zorn's lemma, compactness, extreme points of convex sets, the Kadison--Dubois theorem and, for \cref{cor:field}, Zariski's lemma.
 We name these tools where they enter.
 Later sections use only the statements of \cref{thm:duality,thm:strict,thm:extensionform} and \cref{cor:field}, so readers who want only the statements can skip to \cref{sec:strict}.
 Fix a field and a set of parties.
 
+Write $T\cong T'$ when $T\le T'$ and $T'\le T$.
 Formal differences of tensors form a commutative ring, in which $T-T'=U-U'$ means $T\oplus U'\oplus V\cong U\oplus T'\oplus V$ for some tensor~$V$.
 Inverting the nonzero tensors gives a commutative algebra $\mathcal A$ over~$\Q$, and the rationals appear because each $\unit q$ becomes invertible.
 In~$\mathcal A$, let $\mathcal P$ be the set of finite sums of fractions $(T-T')/U$ with $T'\le T$ and $U\ne0$.
@@ -1719,7 +1750,7 @@ Now suppose $z\notin\mathcal P$.
 Then some $\Q$-linear functional $\psi$ on $\mathcal A$ has $\psi(1)=1$, is nonnegative on~$\mathcal P$ and has $\psi(z)\le0$.
 This statement is Farkas' lemma in infinite dimensions.
 The cone $\mathcal P'$ generated by $\mathcal P$ and $-z$ still misses~$-1$.
-One defines $\psi$ on $\Q\cdot1$ and adds one direction at a time, keeping $\psi$ nonnegative on~$\mathcal P'$.
+One defines $\psi$ on $\Q\cdot1$ and adds one direction at a time, by Zorn's lemma when infinitely many directions are needed, keeping $\psi$ nonnegative on~$\mathcal P'$.
 Each new value is chosen between the supremum of $\psi$ over old elements below the new one in the order of~$\mathcal P'$ and the infimum over old elements above it.
 The integer bounds make both sets nonempty.
 
@@ -1765,14 +1796,14 @@ On tensors, $\psi$ is therefore additive, multiplicative and normalised.
 The functional $\psi$ is monotone because it is nonnegative on~$\mathcal P$.
 So $\psi$ is a spectral point, with $\psi(z)\le0$.
 Read in reverse, the argument gives what Fritz~\cite{Fri21} calls Strassen's Positivstellensatz: \emph{an element of $\mathcal A$ that is positive at every spectral point lies in~$\mathcal P$.}
-Clearing denominators turns membership in $\mathcal P$ back into a statement about tensors, and it needs the strict inequalities of the next theorem.
+The Positivstellensatz needs strict positivity, and the next theorem turns its conclusion back into restrictions between tensors by clearing denominators.
 
 \subsection{Strict comparison}\label{sec:strict}
 \begin{theorem}[Strict comparison, ETG's Lemma~2.2]\label{thm:strict}
 Let $T$ and $T'$ be nonzero tensors on the same parties, with $F(T)<F(T')$ for every spectral point~$F$.
-Then there is an integer $K\ge1$ such that
+Then there is an integer $c\ge1$ such that
 \[
-  T^{\otimes m}\le K\cdot T'^{\otimes m}\qquad\text{for every }m\ge1.
+  T^{\otimes m}\le c\cdot T'^{\otimes m}\qquad\text{for every }m\ge1.
 \]
 \end{theorem}
 
@@ -1809,12 +1840,12 @@ Finally $\unit1\le U'\le\unit{R(U')}$, so
 \[
   T^{\otimes m}\le U'T^{\otimes m}\le U'T'^{\otimes m}\le R(U')\cdot T'^{\otimes m},
 \]
-and $K=R(U')$ works.
+and $c=R(U')$ works.
 \end{proof}
 
 In the language of quantum information, $U'$ is a \emph{catalyst}~\cite{JP99}.
 One may not be able to obtain $T$ from $T'$ directly, but one can obtain $U'\otimes T$ from $U'\otimes T'$, and the catalyst $U'$ comes back unchanged.
-So the catalyst can be used again for every factor, and since it is a fixed tensor, it costs only the constant~$K$.
+So the catalyst can be used again for every factor, and since it is a fixed tensor, it costs only the constant~$c$.
 \Cref{sec:existence} uses catalysts in the same way, as unit matrices that a computation uses and returns.
 
 \paragraph{Why strictness matters.}
@@ -1863,17 +1894,17 @@ For every family of tensors defined over~$\K$, the joint values of spectral poin
 \begin{proof}[Idea of proof]
 A spectral point over $\mathbb L$ restricts to one over~$\K$, since a restriction over $\K$ is also one over~$\mathbb L$.
 For the converse, suppose some values $t$ of a spectral point over $\K$ are not realised over~$\mathbb L$.
-The proof of \cref{thm:extensionform} gives $T=f(U)$ and $T'=g(U)$ with $T^{\otimes m}\le K\cdot T'^{\otimes m}$ over $\mathbb L$ for all~$m$, while $f(t)>g(t)$.
+The proof of \cref{thm:extensionform} gives $T=f(U)$ and $T'=g(U)$ with $T^{\otimes m}\le c\cdot T'^{\otimes m}$ over $\mathbb L$ for all~$m$, while $f(t)>g(t)$.
 
 Fix~$m$.
 The coefficients of this restriction generate a finitely generated $\K$-algebra, and by Zariski's lemma this algebra maps to a finite extension $\K'$ of~$\K$.
 So the restriction can be taken over~$\K'$.
 Its $n$th tensor power is still given by one linear map per party.
 Expand each map in a basis of $\K'$ over~$\K$, and apply a $\K$-linear map $\K'\to\K$ that sends $1$ to~$1$.
-The result writes $T^{\otimes mn}$ as a sum of at most $[\K':\K]^{|J|}$ restrictions of $(K\cdot T'^{\otimes m})^{\otimes n}$ over~$\K$, where $J$ is the set of parties.
+The result writes $T^{\otimes mn}$ as a sum of at most $[\K':\K]^{|J|}$ restrictions of $(c\cdot T'^{\otimes m})^{\otimes n}$ over~$\K$, where $J$ is the set of parties.
 
-Hence $F(T)^{mn}\le[\K':\K]^{|J|}\,K^n\,F(T')^{mn}$ at every spectral point over~$\K$.
-Taking $n$th roots and letting $n\to\infty$ gives $F(T)^m\le K\,F(T')^m$, and then $m\to\infty$ gives $F(T)\le F(T')$.
+Hence $F(T)^{mn}\le[\K':\K]^{|J|}\,c^n\,F(T')^{mn}$ at every spectral point over~$\K$.
+Taking $n$th roots and letting $n\to\infty$ gives $F(T)^m\le c\,F(T')^m$, and then $m\to\infty$ gives $F(T)\le F(T')$.
 At the spectral point with values~$t$, this inequality contradicts $f(t)>g(t)$.
 \end{proof}
 % ---- end sec-dual ----
@@ -2025,7 +2056,7 @@ Once the distances are known, the values of $F$ on other tensors are bounded in 
 \paragraph{Infinitely many parties.}
 A spectral point is defined on a finite set of parties, so $d_F$ is a distance between finitely many parties.
 To place parties at all points of~$\R^D$, ETG assigns one number $H(T)$ to every tensor $T$ on a finite set of parties, the same number on every larger set.
-For tensors on a finite set $S$ of at least two parties, $H$ must be a positive multiple of $\log_2F_S$, for one spectral point $F_S$ on~$S$.
+For tensors on a finite set $S$ of parties containing two parties at positive distance, $H$ must be a positive multiple of $\log_2F_S$, for one spectral point $F_S$ on~$S$.
 The multiple is $\delta(S)=H(\unit2_S)$, because $F_S(\unit2_S)=2$.
 So the spectral points fit together: if $S\subseteq S'$ and $T$ is a tensor on~$S$, then $\delta(S)\log_2F_S(T)=\delta(S')\log_2F_{S'}(T)$.
 The distance $d(a,b)=H(\unit2_{ab})$ is then defined for all distinct parties $a$ and~$b$, and it equals $\delta(S)\,d_{F_S}(a,b)$ for every finite set $S$ containing $a$ and~$b$.
@@ -2116,7 +2147,10 @@ Take $J=\{a,b,c\}$ and compute the distances of the spectral points of \cref{sec
     The matrix $\unit2_{bc}$ has nothing at~$a$, so its flattening has a single row and $d(b,c)=0$.
   \item \textbf{Support functional with weights $\theta$.}
     The support of $\unit2_{ab}$ is the two triples $(1,1,1)$ and $(2,2,1)$, since the index of $c$ takes the single value~$1$.
-    The uniform distribution makes the marginals at $a$ and $b$ fair coins, so $d(a,b)=\theta_a+\theta_b$.
+    A distribution on these triples gives the marginals at $a$ and $b$ the same coin $(p,1-p)$ and the marginal at $c$ a single value, so the maximum over distributions is $\theta_a+\theta_b$, at $p=\frac12$.
+    No other basis gives less.
+    In every basis $\unit2_{ab}$ is an invertible $2\times2$ matrix, so its support contains two entries in different rows and different columns, and the uniform distribution on them again gives $\theta_a+\theta_b$.
+    Hence $d(a,b)=\theta_a+\theta_b$.
 \end{itemize}
 So the flattening rank puts $b$ and $c$ at the same point, with $a$ at distance~$1$.
 The support functional puts the parties at the leaves of a star, where the leg to $a$ has length~$\theta_a$.
@@ -2316,7 +2350,7 @@ Later sections use $\delta(S)$ in three ways.
 
 \subsection{Flattening ranks: the geometry of a cut}\label{sec:flatcuts}
 For many parties, a flattening rank is attached to a cut: \cref{def:flattening} defines $R_C$ for every set $C$ of parties with $\varnothing\neq C\subsetneq J$.
-Merging each side of the cut into one party turns a tensor on $J$ into the matrix $M_C(T)$, so $R_C$ is matrix rank pulled back along a merge, as in \cref{sec:points}.
+Merging each side of the cut into one party turns a tensor on $J$ into the matrix $M_C(T)$, so $R_C$ is matrix rank pulled back along a merge, as in \cref{sec:parties}.
 By \cref{sec:flat3}, $R_C$ is a spectral point on~$J$, over every field.
 
 The metric space of $R_C$ has two points.
@@ -2336,17 +2370,18 @@ The metric space of $R_C$ has two points.
 Every cut of a triangle crosses exactly two of its edges, so every flattening rank gives $H(\unit{q,q,q})=2\log_2q$, the perimeter $P=2$ of \cref{sec:whyunit}.
 
 Karam's tensor for progressions in~$\Z_4^n$ (\cref{sec:beyond}) is a less symmetric case.
-For a set $A\subseteq\Z_4^n$ without four-term progressions, let $A_r$ be the set of elements of $A$ with residue $r$ modulo~$2$, for $r\in\F_2^n$.
-Karam's tensor is the direct sum
+Let $A\subseteq\Z_4^n$ contain no four-term progression of distinct terms, and for $r\in\F_2^n$ let $A_r$ be the set of elements of $A$ with residue $r$ modulo~$2$.
+Karam's tensor $T_A$ has four parties $1$, $2$, $3$ and~$4$, each holding an index in~$A$.
+Its entry at $(x_1,x_2,x_3,x_4)$ is $1$ if $x_1$, $x_2$, $x_3$ and $x_4$ form a four-term progression, possibly with repeated terms, and $0$ otherwise.
+By the assumption on~$A$, the entry is $1$ exactly when $x_1=x_3$, $x_2=x_4$ and $x_1$ and $x_2$ have the same residue~\cite{Kar26}, so
 \[
-  T_A=\bigoplus_r\unit{|A_r|}_{13}\otimes\unit{|A_r|}_{24},
+  T_A=\bigoplus_r\unit{|A_r|}_{13}\otimes\unit{|A_r|}_{24}.
 \]
-with parties $1$, $2$, $3$ and $4$ for the four terms of a progression.
 The cut $\{1,3\}\mid\{2,4\}$ crosses neither edge, and it gives the number of nonempty sets~$A_r$.
 A cut that separates $1$ from $3$ and $2$ from $4$ gives $\sum_r|A_r|^2$.
 The cut $\{1\}\mid\{2,3,4\}$ gives $\sum_r|A_r|=|A|$.
-Karam's argument starts from the first of these cuts and bounds a modified rank that allows only projections satisfying a degree condition~\cite{Kar26}.
-The refined rank is no longer a spectral point.
+Karam's rank starts from the first of these cuts and allows only weights of bounded degree (\cref{sec:beyond}).
+It uses the coordinates of~$\Z_4^n$, so it is defined only for tensors indexed by subsets of~$\Z_4^n$ and is not a spectral point.
 \end{example}
 
 \subsection{Towards Euclidean distances}
@@ -2370,7 +2405,9 @@ Put
 \]
 and similarly for $b$ and~$c$.
 Then $\theta_a+\theta_b=d(a,b)$, and $\theta_a\ge0$ by the triangle inequality.
-So over~$\C$, quantum functionals give Euclidean distances to the corners of every triangle, and $\delta(\{a,b,c\})=\theta_a+\theta_b+\theta_c$ is half the perimeter.
+Now let $d$ be the Euclidean distances between the corners of a triangle, divided by half its perimeter, so that $\theta_a+\theta_b+\theta_c=1$.
+Over~$\C$, the quantum functional with the weights $\theta$ gives the corners exactly these distances (\cref{sec:quantum}), so it gives them Euclidean distances.
+Its value $\delta(\{a,b,c\})=\theta_a+\theta_b+\theta_c$ is half the perimeter, measured with~$d$.
 
 Four points need not form a tree metric.
 By Buneman's four-point condition~\cite{Bun74}, a pseudometric on four points $a_1$, $a_2$, $a_3$ and $a_4$ is a tree metric exactly when, of the three sums
@@ -2501,17 +2538,32 @@ Tensors on $S$ are matrices, and $F$ gives a matrix of rank $r$ the value $F(\un
 Raising this value to the power $1/d(a,b)$ returns the matrix rank, the only two-party spectral point.
 \end{example}
 
-In general the only nontrivial property of $F^{1/\delta(S)}$ to check is additivity for direct sums formed on~$S$.
-Expand $(T\oplus T')^{\otimes n}$ into $n+1$ blocks, according to the number of factors~$T$.
-The block values raised to the power $1/\delta(S)$ are the terms of the binomial expansion of
+In general $G=F^{1/\delta(S)}$, restricted to tensors on~$S$, is normalised, monotone and multiplicative, and only additivity needs a proof.
+The direct sum $T\oplus_ST'$ on $S$ is formed as in \cref{def:parties}, except that the parties outside $S$ keep holding nothing.
+It arises from the direct sum $T\oplus T'$ on $J$ when every party outside $S$ applies the covector $e_s\mapsto1$, so $F(T\oplus_ST')\le F(T)+F(T')$.
+The power $(T\oplus_ST')^{\otimes n}$ is a direct sum on $S$ of $n+1$ blocks.
+After reordering indices, block $k$ is $\unit{\binom nk}_S\otimes T^{\otimes k}\otimes T'^{\otimes(n-k)}$, and $G$ gives it the value
 \[
-  \bigl(F(T)^{1/\delta(S)}+F(T')^{1/\delta(S)}\bigr)^{n},
+  b_k=\tbinom nk\,G(T)^k\,G(T')^{n-k},
 \]
-and taking $n$th roots gives additivity.
+the $k$th term of the binomial expansion of $\bigl(G(T)+G(T')\bigr)^n$.
+Each block is a restriction of the power, and for the same reason as above, $F$ gives the power at most the sum of its values on the blocks, so
+\ifmobile
+\begin{align*}
+  \max_kb_k&\le G\bigl(T\oplus_ST'\bigr)^n\le\Bigl(\sum_kb_k^{\delta(S)}\Bigr)^{1/\delta(S)}\\
+  &\le(n+1)^{1/\delta(S)}\max_kb_k.
+\end{align*}
+\else
+\[
+  \max_kb_k\le G\bigl(T\oplus_ST'\bigr)^n\le\Bigl(\sum_kb_k^{\delta(S)}\Bigr)^{1/\delta(S)}\le(n+1)^{1/\delta(S)}\max_kb_k.
+\]
+\fi
+The largest term $\max_kb_k$ lies between $\bigl(G(T)+G(T')\bigr)^n/(n+1)$ and $\bigl(G(T)+G(T')\bigr)^n$.
+Taking $n$th roots and letting $n\to\infty$ gives $G(T\oplus_ST')=G(T)+G(T')$.
 
 \subsection{Sums}
 \begin{lemma}[Sums]\label{lem:sums}
-Let $T^{(1)},\dots,T^{(m)}$ be tensors with the same spaces at the parties of a finite set~$S$.
+Let $S$ be a finite set of parties of positive diameter, and let $T^{(1)},\dots,T^{(m)}$ be tensors on $S$ with the same index sets at every party.
 Then
 \begin{equation}\label{eq:rule2}
   H\Bigl(\sum_{i=1}^{m}T^{(i)}\Bigr)\le\max_iH\bigl(T^{(i)}\bigr)+\delta(S)\,\log_2m.
@@ -2519,7 +2571,7 @@ Then
 \end{lemma}
 
 \begin{proof}
-An ordinary sum is a restriction of a direct sum: at each party, apply $(v,w)\mapsto v+w$.
+An ordinary sum is a restriction of the direct sum $\oplus_S$ on~$S$ of \cref{sec:spaces}: at each party of~$S$, apply $(v,w)\mapsto v+w$.
 So
 \[
   F_S\Bigl(\sum_iT^{(i)}\Bigr)\le\sum_iF_S\bigl(T^{(i)}\bigr)\le m\cdot\max_iF_S\bigl(T^{(i)}\bigr).
@@ -2579,9 +2631,9 @@ The converse direction, in which inequalities between values of~$H$ at all spect
 % ===============================================================
 \section{Geodesics and curvature}\label{sec:geodesics}
 
-This section shows that metric spaces of parties have two geometric features.
-They are \emph{geodesic}, meaning that points can always be inserted between two others.
-They are also \emph{nonpositively curved}, meaning that triangles are at least as thin as Euclidean ones.
+This section proves two geometric facts about metric spaces of parties.
+Every metric space of parties lies in a \emph{geodesic} one, in which points can be inserted between any two others (\cref{cor:geodesic}).
+Once limits are added, geodesic metric spaces of parties are \emph{nonpositively curved}: their triangles are at least as thin as triangles in the plane (\cref{thm:curvature}).
 Both facts come from explicit tensor constructions.
 The first two subsections give the background from metric geometry that the rest of the section uses, and Bridson and Haefliger~\cite{BH99} is the standard reference.
 
@@ -2599,8 +2651,7 @@ The space $J$ is \emph{geodesic} if every two points are joined by a geodesic, a
 A \emph{midpoint} of $x$ and $y$ is a point $m$ with $d(x,m)=d(m,y)=\frac12d(x,y)$.
 \end{definition}
 
-In Riemannian geometry a geodesic need only be shortest between nearby points.
-Here every piece of $\gamma$ realises the distance between its ends, so a geodesic is a shortest path.
+Every piece of $\gamma$ realises the distance between its ends, so a geodesic is a shortest path.
 Every point $u$ of a segment from $x$ to $y$ lies \emph{between} them, in the sense that $d(x,u)+d(u,y)=d(x,y)$.
 In a uniquely geodesic space, write $[x,y]_t$ for the point at fraction $t$ of the way from $x$ to~$y$.
 
@@ -2682,7 +2733,7 @@ The midpoint inequality, due to Bruhat and Tits, is the form used in proofs.
   \item Spheres are not CAT(0): their triangles are fatter than Euclidean ones.
   \item A normed plane is CAT(0) only if it is Euclidean.
     In a normed space, \eqref{eq:cn} for all choices of points forces the \emph{parallelogram law} $\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2$.
-    By a theorem of Jordan and von Neumann, a norm with this property is $\langle x,x\rangle^{1/2}$ for an inner product.
+    By a theorem of Jordan and von Neumann~\cite{JvN35}, a norm with this property is $\langle x,x\rangle^{1/2}$ for an inner product.
 \end{itemize}
 \end{example}
 
@@ -2695,10 +2746,11 @@ The midpoint inequality, due to Bruhat and Tits, is the form used in proofs.
   \label{fig:catzero}
 \end{figure}
 
-Two consequences are used below: a CAT(0) space is uniquely geodesic, and distances are convex along geodesics (\cref{cor:geodesic}).
+A CAT(0) space is uniquely geodesic, and distances in it are convex along geodesics~\cite{BH99}.
+For metric spaces of parties, \cref{cor:geodesic} proves both facts directly.
 
 \paragraph{In this setting.}
-A geodesic triangle has three parties as vertices and continua of parties as sides.
+A geodesic triangle has three parties as vertices and segments of parties as sides.
 The midpoint inequality is a statement about four unit matrices.
 For parties $x$, $y$ and~$z$ and a midpoint party $m$ of $x$ and~$y$, it compares the values of $F$ on $\unit2_{zm}$, $\unit2_{zx}$, $\unit2_{zy}$ and $\unit2_{xy}$, through the squares of their logarithms.
 No property in the definition of a spectral point involves squares of logarithms.
@@ -2715,9 +2767,9 @@ Then $F$ extends to a spectral point on $J\cup\{p\}$ with $d(a,p)=s$ and $d(p,b)
 Here ``extends'' means that every old tensor, not just every unit matrix, keeps its value when $p$ holds nothing.
 
 \begin{example}
-For a star metric, the centre can be added as a new party of weight zero.
-The support functional with that weight gives $d(a,p)=\theta_a$ for every leaf~$a$.
-The extended support functional leaves old values unchanged, since $p$ holds nothing in old tensors.
+Over~$\C$, a quantum functional $F^\theta$ gives a star metric (\cref{sec:quantum}), and the centre of the star can be added as a new party~$p$ with weight $\theta_p=0$.
+The quantum functional with the extended weights gives $d(a,p)=\theta_a$ for every old party~$a$, so $p$ lies between any two old parties.
+It keeps the old values, since $p$ holds nothing in old tensors.
 \end{example}
 
 \begin{proof}[Idea of proof]
@@ -2736,7 +2788,7 @@ Let $c$ lie at fraction $\lambda$ of the way from $a$ to~$b$, so that
 \[
   d(a,c)=\lambda\,d(a,b),\qquad d(c,b)=(1-\lambda)\,d(a,b).
 \]
-For a tensor $T$ with one marked index, write $H(T;c)$ for the value of $H$ when the marked index sits at $c$ and the other indices stay fixed.
+For a tensor $T$ with one marked index, of dimension~$q$, write $H(T;c)$ for the value of $H$ when the marked index sits at $c$ and the other indices stay fixed.
 
 \begin{lemma}[One index]\label{lem:oneindex}
 $H(T;c)\le(1-\lambda)\,H(T;a)+\lambda\,H(T;b)$.
@@ -2762,13 +2814,21 @@ For general~$m$, checking the signs on each $e_A$ gives
 \end{equation}
 The identity has integer coefficients, so it holds over every field.
 
-In the $n$th power, the marked index has dimension~$q^n$, and we take $m=q^n$.
-We use the part of degree $\beta$, of dimension $N=\binom m\beta$, and the parts of degrees $\beta+1$ and $\beta-1$, of dimensions $N_+$ and~$N_-$.
-The right side of \eqref{eq:fermion} is the unit matrix in $i$ and~$j$, times the identity map~$I$.
-So contracting the marked index with $j$ moves it to~$i$, and the left side splits this move into two routes along the segment, drawn in \cref{fig:routes}.
+In the $n$th power $T^{\otimes n}$, the marked index has dimension~$q^n$, and we take $m=q^n$.
+We use the parts of degrees $\beta$, $\beta+1$ and $\beta-1$, for an integer $\beta$ with $1\le\beta<m$, of dimensions
+\[
+  N=\tbinom m\beta,\qquad N_+=\tbinom m{\beta+1},\qquad N_-=\tbinom m{\beta-1}.
+\]
+On the part of degree~$\beta$, the right side of \eqref{eq:fermion} is the unit matrix in $i$ and~$j$ times the $N\times N$ identity matrix.
+Put the index $i$ at~$c$, contract $j$ with the marked index of $T^{\otimes n}$, and give the column index of the identity to $a$ and its row index to~$b$.
+The right side then becomes $T^{\otimes n}$ with the marked index at~$c$, times~$\unit N_{ab}$.
+The two terms on the left become the two routes of \cref{fig:routes}.
 \begin{itemize}
-  \item The first route creates at~$c$, sends the slightly larger space of dimension $N_+$ to~$b$ and annihilates against $T$ there.
-  \item The second route annihilates against $T$ at~$a$, sends the slightly smaller space of dimension $N_-$ to~$c$ and creates there.
+  \item In the first route, the column index moves from $a$ to $c$ along~$\unit N_{ac}$, and $c$ applies the creation operator~$L_i$.
+    The new index, of dimension~$N_+$, moves to $b$ along~$\unit{N_+}_{cb}$.
+    There $b$ applies $L_j^*$ and contracts $j$ with the marked index, which sits at~$b$.
+  \item In the second route, $a$ applies $L_j^*$ to the column index and contracts $j$ with the marked index, which sits at~$a$.
+    The new index, of dimension~$N_-$, moves to $c$ along~$\unit{N_-}_{ac}$, where $c$ applies~$L_i$, and the result moves to $b$ along~$\unit N_{cb}$.
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -2780,25 +2840,50 @@ So contracting the marked index with $j$ moves it to~$i$, and the left side spli
   \label{fig:routes}
 \end{figure}
 
-Adding the two routes gives the $n$th power of $T$ with the marked index at~$c$, together with a unit matrix of size $N$ from $a$ to~$b$.
-Comparing values and dividing out that matrix gives
+Write $d=d(a,b)$, so that $d(a,c)=\lambda d$ and $d(c,b)=(1-\lambda)d$.
+A sum is a restriction of a direct sum, so $F$ gives the left side at most the sum of its values on the two routes.
+The operators $L_i$ and $L_j^*$ are local tensors, so by \cref{lem:network} the value of each route is at most the product of the values of $T^{\otimes n}$ and of the unit matrices that it uses.
+Hence
+\ifmobile
 \begin{multline*}
-  2^{nH(T;c)}\le2^{nH(T;b)}\Bigl(\frac{N_+}{N}\Bigr)^{(1-\lambda)d(a,b)}\\
-  +2^{nH(T;a)}\Bigl(\frac{N_-}{N}\Bigr)^{\lambda d(a,b)}.
+  2^{nH(T;c)}N^d\le2^{nH(T;b)}N^{\lambda d}N_+^{(1-\lambda)d}\\
+  +2^{nH(T;a)}N_-^{\lambda d}N^{(1-\lambda)d},
 \end{multline*}
-The exterior degree $\beta$ is a free parameter.
-Choosing $\beta$ near $q^{n(1-s)}$ makes $N_+/N\approx q^{ns}$ and $N_-/N\approx q^{-ns}$.
-The value of $s$ that balances the two terms makes each of them equal to
+\else
 \[
-  2^{n((1-\lambda)H(T;a)+\lambda H(T;b))},
+  2^{nH(T;c)}N^d\le2^{nH(T;b)}N^{\lambda d}N_+^{(1-\lambda)d}+2^{nH(T;a)}N_-^{\lambda d}N^{(1-\lambda)d},
 \]
-and taking $n$th roots gives the lemma.
+\fi
+and dividing by $N^d$ gives
+\ifmobile
+\begin{multline*}
+  2^{nH(T;c)}\le2^{nH(T;b)}\Bigl(\frac{N_+}{N}\Bigr)^{(1-\lambda)d}\\
+  +2^{nH(T;a)}\Bigl(\frac{N_-}{N}\Bigr)^{\lambda d}.
+\end{multline*}
+\else
+\[
+  2^{nH(T;c)}\le2^{nH(T;b)}\Bigl(\frac{N_+}{N}\Bigr)^{(1-\lambda)d}+2^{nH(T;a)}\Bigl(\frac{N_-}{N}\Bigr)^{\lambda d}.
+\]
+\fi
+The degree $\beta$ is a free parameter, and
+\[
+  \frac{N_+}N=\frac{m-\beta}{\beta+1},\qquad\frac{N_-}N=\frac{\beta}{m-\beta+1}.
+\]
+We may assume $d>0$.
+Put $s=\bigl(H(T;a)-H(T;b)\bigr)/(d\log_2q)$, which lies in $[-1,1]$ by \cref{lem:move}.
+Let $\beta$ be the integer part of $m/(1+q^{ns})$, or $1$ if that integer part is~$0$.
+Then $N_+/N\le3q^{ns}$ and $N_-/N\le q^{-ns}$.
+Since $sd\log_2q=H(T;a)-H(T;b)$, both terms on the right are then at most
+\[
+  3^d\cdot2^{n((1-\lambda)H(T;a)+\lambda H(T;b))}.
+\]
+Taking $n$th roots and letting $n\to\infty$ gives the lemma.
 
 \subsection{Convexity and curvature}
 \paragraph{Moving several indices together.}
 When several indices move at once, $H$ is convex in their common parameter, and the coupling of the moves matters.
 If both indices of $\unit2$ travel from $a$ to $b$ together, they always sit at the same point, so $H$ stays~$0$.
-Moving them one at a time would only bound it by $2t(1-t)\cdot d(a,b)$.
+When both sit at the point at fraction $t$, \cref{lem:oneindex} applied to one of them, with the other fixed, gives only $H\le2t(1-t)\,d(a,b)$.
 
 \begin{corollary}[Geodesics]\label{cor:geodesic}
 Every metric space of parties is contained in a complete uniquely geodesic one, with the same values of~$H$ on the old parties.
@@ -2824,7 +2909,7 @@ Every strictly convex normed space satisfies it, for instance $\R^2$ with the $\
 Among normed spaces, the CAT(0) condition of \cref{sec:catzero} holds only for Euclidean ones (\cref{ex:catzero}).
 ETG proves that metric spaces of parties satisfy it.
 
-\begin{theorem}[Curvature]\label{thm:curvature}
+\begin{theorem}[Curvature, ETG's Theorem~4.3]\label{thm:curvature}
 Every complete geodesic metric space of parties is CAT(0).
 \end{theorem}
 
@@ -2833,7 +2918,9 @@ So these geometries are nonpositively curved, like trees and Euclidean space.
 ETG's proof has four steps.
 First, the product of two unit matrices $\unit{q}_{ab}$ and $\unit{q'}_{cd}$, with four distinct ends, is a sum $T_++T_-$.
 Here $T_+$ has small flattening rank across the cut $\{a,c\}\mid\{b,d\}$, and $T_-$ across the cut $\{a,d\}\mid\{b,c\}$, and a parameter trades the bound on one rank against the bound on the other.
-ETG credits this construction to a 2026 Anthropic preprint~\cite{Ant26} and to an integral construction with fermionic operators by Khoruzhii~\cite{Kho26}.
+When $\log_2q$ and $\log_2q'$ are fixed multiples of~$n$, a balanced choice of the parameter makes both ranks at most $2^{\sqrt{(\log_2q)^2+(\log_2q')^2}+o(n)}$~\cite[Theorem~4.1]{ETG}.
+So the Euclidean length of the vector $(\log_2q,\log_2q')$ enters already here.
+ETG attributes the crossing construction to a 2026 preprint by Claude (Anthropic)~\cite{Ant26}, and the integral construction with fermionic operators to Khoruzhii~\cite{Kho26}.
 Second, if the distances of a normed plane occur as distances~$d$, the splitting forces the parallelogram law, so the norm comes from an inner product.
 Third, suppose that two geodesics start at one point and that the distance between their points at time $t$ is proportional to~$t$.
 Then the segments between them carry the distances of a region between two rays in a normed plane, and by the second step that norm comes from an inner product.
@@ -2864,7 +2951,17 @@ In words, the diagonals of a quadrilateral are controlled by its sides.
   \[
     (\theta_1+\theta_2+\theta_3+\theta_4)^2-4(\theta_1\theta_3+\theta_2\theta_4).
   \]
-  The difference is nonnegative, because $(\theta_1+\theta_3)^2\ge4\theta_1\theta_3$ and $(\theta_2+\theta_4)^2\ge4\theta_2\theta_4$.
+  The difference is nonnegative, because
+\ifmobile
+  \begin{align*}
+    (\theta_1+\theta_2+\theta_3+\theta_4)^2&\ge(\theta_1+\theta_3)^2+(\theta_2+\theta_4)^2\\
+    &\ge4\theta_1\theta_3+4\theta_2\theta_4.
+  \end{align*}
+\else
+  \[
+    (\theta_1+\theta_2+\theta_3+\theta_4)^2\ge(\theta_1+\theta_3)^2+(\theta_2+\theta_4)^2\ge4\theta_1\theta_3+4\theta_2\theta_4.
+  \]
+\fi
   \item \textbf{An average of two cuts fails.}
     The average of the two cut metrics in \cref{sec:randomcut} gives the sides of a square the distance $\frac12$ and its diagonals the distance~$1$.
     The left side is $1^2+1^2=2$ and the right side is $4\cdot(\frac12)^2=1$.
@@ -2875,7 +2972,7 @@ So this average of two cut metrics is not the metric of any spectral point, alth
 The sums of nonnegative multiples of cut metrics are exactly the distances between finitely many points of some~$\R^N$ in the $\ell_1$ norm $\sum_i|x_i|$~\cite{DL97}.
 So the four-point inequality rules out part of $\ell_1$ geometry, while Euclidean geometry meets it with equality for parallelograms.
 
-Equality has rigid consequences.
+Equality has rigid consequences in a complete geodesic metric space of parties, which is CAT(0) by \cref{thm:curvature}~\cite{BH99}.
 Suppose four parties have the six distances of the corners of a rectangle in the plane.
 Then the segments between points on opposite sides form a set of parties with the distances of all points of the solid rectangle.
 Likewise, parties with the distances of the corners of a cube in~$\R^D$ lie in a set of parties with the distances of all points of the solid cube.
@@ -2900,7 +2997,7 @@ Equivalently, with $\xi$ a vector of $D$ independent standard Gaussian coordinat
 The proof below uses five properties of~$\MW$.
 \begin{enumerate}
   \item It depends only on the convex hull of~$S$, the set of convex combinations of points of~$S$.
-  \item It is unchanged by translations and rotations, and when $\R^D$ sits inside a larger space.
+  \item It is unchanged by translations, rotations and reflections, and when $\R^D$ sits inside a larger space.
   \item It is Minkowski additive: $\MW(S+S')=\MW(S)+\MW(S')$, where $S+S'$ is the set of sums $x+y$ with $x\in S$ and $y\in S'$.
   \item It is continuous in the \emph{Hausdorff distance}, the least $r$ such that every point of each of two sets is within $r$ of some point of the other.
   \item A single point has mean width~$0$.
@@ -2909,7 +3006,9 @@ The proof below uses five properties of~$\MW$.
 \begin{example}\label{ex:widths}\leavevmode
 \begin{itemize}
   \item A segment of length $\ell$ has $\MW=\ell$, by the normalisation.
-  \item A planar convex polygon has $\MW$ equal to half its perimeter.
+  \item A convex polygon has $\MW$ equal to half its perimeter.
+    In each direction, the boundary splits into two chains between the points of largest and smallest projection, and each chain projects onto the whole projection of the polygon without overlap.
+    So the width is half the sum of the lengths of the projected edges, and averaging and scaling turn each projected edge into its length.
     The unit square has $\MW=2$, and the unit equilateral triangle has $\MW=3/2$.
   \item A disk of radius $r$ has $\MW=\pi r$, half its circumference.
   \item The regular simplex with $m$ vertices and unit edges has
@@ -2924,25 +3023,29 @@ The proof below uses five properties of~$\MW$.
 Additivity explains the polygon formula in a simple case.
 A unit square is the Minkowski sum of a horizontal and a vertical unit segment, so its mean width is $1+1=2$.
 
-\subsection{Three tools on a flat}
+\subsection{Three tools on a flat}\label{sec:tools}
 \paragraph{Homogeneity.}
-On a flat, $H$ can be made translation invariant, convex in the positions of the indices and homogeneous under dilation.
-One replaces $H(T;a_1,\dots,a_r)$ by the limit of $H(T;ta_1,\dots,ta_r)/t$ as $t\to\infty$, which keeps the distances.
+In a flat, the value $H(T;a_1,\dots,a_r)$ is a function of the positions $a_i\in\R^D$ of the indices, and it is convex in them.
+Indeed, straight segments in the flat are geodesics, so \cref{cor:geodesic} applies.
+The value is also translation invariant.
+For a vector~$v$, shifting all positions by $tv$ gives a convex function of $t\in\R$.
+For nonzero~$T$, moving every index to the position of the first costs at most $\sum_i\|a_i-a_1\|\log_2q_i$ by \cref{lem:move}, and a tensor held by one party has $H=0$.
+So this convex function is bounded above, and a convex function on $\R$ that is bounded above is constant.
+ETG then replaces $H(T;a_1,\dots,a_r)$ by the limit of $H(T;ta_1,\dots,ta_r)/t$ as $t\to\infty$~\cite[Lemma~5.1]{ETG}.
+The quotient is nondecreasing in~$t$, by convexity and $H(T;0,\dots,0)=0$, and it is bounded by the same estimate, so the limit exists.
+The new values keep the distances, are convex and translation invariant, and are homogeneous under dilation, and ETG checks that they again form a metric space of parties.
 
 \paragraph{Copying.}
-Suppose the parties of a set $S$ share a $q$-valued index, as in $\unit q_S$.
-Giving a copy of that index to a new party $p$ increases $H$ by at most $\bigl(\delta(S\cup\{p\})-\delta(S)\bigr)\log_2q$.
-
-\begin{example}
-Copy an index shared by $a$ and $b$ to a third party~$p$.
-If $p$ lies on the segment from $a$ to~$b$, the convex hull does not grow, and \cref{thm:meanwidth} below shows that the copy is free.
-If $p$ is off the segment, the increase per bit is the mean width of the triangle minus that of the segment, which is half the detour,
+Let $I$ be a finite nonempty set of parties, and suppose that the parties of $I$ share a $q$-valued index in a tensor~$T$.
+Here each party of $I$ holds an index with values in $\{1,\dots,q\}$, and the entries of $T$ vanish unless these indices are equal, as in~$\unit q_I$.
+Let $T'$ have one more index, held by a party $p\notin I$, with the entries of $T$ where the new index equals the shared value and $0$ elsewhere.
+ETG proves~\cite[Proposition~5.2]{ETG}, after passing to an algebraically closed field by \cref{cor:field}, that
 \[
-  \tfrac12\bigl(\|a-p\|+\|p-b\|-\|a-b\|\bigr).
+  H(T')\le H(T)+\bigl(\delta(I\cup\{p\})-\delta(I)\bigr)\log_2q.
 \]
-\end{example}
-
-A consequence is that $\delta$ is submodular on intersecting sets:
+For $T=\unit q_S$ with $I\subseteq S$ and $p\notin S$, the inequality says that adding $p$ to $S$ raises $\delta$ by at most what adding $p$ to $I$ does.
+For finite sets $S$ and $S'$ with $S\cap S'\neq\varnothing$, add the parties of $S'\setminus S$ one at a time, to $S$ and to $I=S\cap S'$ alike.
+Summing the increments gives the submodularity of~$\delta$ on intersecting sets:
 \ifmobile
 \begin{gather}
   \delta(S\cup S')+\delta(S\cap S')\le\delta(S)+\delta(S')\notag\\
@@ -2973,6 +3076,14 @@ In a surviving triple, $j-i$ and $l-j$ lie in $B$ and add up to $2b$ with $b\in 
 Then $j-i$, $b$ and $l-j$ form a $3$-term progression in~$B$, so all three are equal and the triple is $(i,\,i+b,\,i+2b)$.
 Any one party's pair now determines the triple, so after renaming the index values, the restriction is a unit tensor of size at least $q|B|/3$.
 
+For example, copy an index shared by two parties $a$ and $b$ of a flat to a third party~$p$.
+By copying, the triangle bound and $\delta(\{a,b\})=\|a-b\|$, the increase of $H$ per bit is at most
+\[
+  \delta(\{a,b,p\})-\|a-b\|\le\tfrac12\bigl(\|a-p\|+\|p-b\|-\|a-b\|\bigr),
+\]
+half the detour through~$p$.
+In particular, the copy is free when $p$ lies on the segment from $a$ to~$b$.
+
 \subsection{The mean-width formula}
 \begin{theorem}[ETG's Theorem~5.3]\label{thm:meanwidth}
 If a metric space of parties contains a flat of dimension~$D$, then $\delta(S)=\MW(S)$ for every finite $S\subset\R^D$.
@@ -2984,33 +3095,67 @@ The proof shows that $\delta$ has the properties of~$\MW$, and then that these p
 \begin{proof}
 First, $\delta$ depends only on the convex hull.
 Add to $\unit q_S$ one extra index, a copy of the shared index.
-By homogeneity and convexity, the value of $H$ is convex in the position of the extra index.
+By convexity, the value of $H$ is convex in the position of the extra index.
 It equals $H(\unit q_S)$ when the extra index sits at a point of~$S$, where the index can be copied locally.
 So the value is at most $H(\unit q_S)$ on the whole convex hull, and dropping the extra index shows that it equals $H(\unit q_S)$ there.
+Hence we may write $\delta(K)$ for the common value of $\delta$ on the finite sets whose convex hull is a polytope~$K$.
+Adding points can only raise~$\delta$, so $\delta(K)\le\delta(L)$ whenever $K\subseteq L$.
 
-Next, $\delta$ is Minkowski subadditive.
-For finite sets $S$ and~$S'$, take a unit tensor with one index for each pair $(x,y)$ with $x\in S$ and $y\in S'$.
-Placing each index at its $x$ gives $\delta(S)$, and placing it at its $y$ gives $\delta(S')$.
-Placing it at the midpoint $(x+y)/2$ gives the set $(S+S')/2$, so convexity and homogeneity give $\delta(S+S')\le\delta(S)+\delta(S')$.
+Assume for now that $H$ is homogeneous, as arranged in \cref{sec:tools} by the limit $t\to\infty$.
+Then $\delta$ is Minkowski subadditive.
+For polytopes $K$ and~$L$ with vertex sets $S$ and~$S'$, take a unit tensor with one index for each pair $(x,y)$ with $x\in S$ and $y\in S'$.
+Placing each index at its $x$ gives $\delta(K)$, and placing it at its $y$ gives $\delta(L)$.
+Placing it at the midpoint $(x+y)/2$ gives the convex hull $\frac12(K+L)$, so convexity and homogeneity give $\delta(K+L)\le\delta(K)+\delta(L)$.
+Consequently $\delta$ is continuous in the Hausdorff distance.
+If $K$ and $L$ are within Hausdorff distance~$\varepsilon$, then $K\subseteq L+\varepsilon C$ for the cube $C=[-1,1]^D$, so $\delta(K)\le\delta(L)+\varepsilon\,\delta(C)$, and symmetrically.
 
-Segments add exactly.
-Subadditivity gives $\delta(S+[0,v])\le\delta(S)+\|v\|$.
-For the reverse, stack $m$ translated copies of $S$ along $v$ and compare the copying bound with the diameter of the stack, which is at least $m\|v\|$.
-Letting $m\to\infty$ gives equality, so $\delta$ agrees with $\MW$ on squares, regular hexagons and all other sums of segments.
+Adding a segment raises $\delta$ by exactly its length.
+Subadditivity gives $\delta(K+[0,v])\le\delta(K)+\|v\|$.
+For the reverse inequality, let $S$ be the vertex set of~$K$ and $S^{(j)}=S\cup(S+v)\cup\dots\cup(S+jv)$.
+The set $S^{(j)}$ is the union of $S^{(j-1)}$ and $(S+(j-1)v)\cup(S+jv)$, and their intersection contains $S+(j-1)v$.
+So submodularity~\eqref{eq:submod}, monotonicity and translation invariance give
+\[
+  \delta\bigl(S^{(j)}\bigr)-\delta\bigl(S^{(j-1)}\bigr)\le\delta\bigl(K+[0,v]\bigr)-\delta(K).
+\]
+The set $S^{(m)}$ contains two points at distance $m\|v\|$, so summing over $j\le m$ gives
+\[
+  m\|v\|\le\delta\bigl(S^{(m)}\bigr)\le\delta(K)+m\bigl(\delta(K+[0,v])-\delta(K)\bigr).
+\]
+Dividing by $m$ and letting $m\to\infty$ gives $\delta(K+[0,v])\ge\delta(K)+\|v\|$.
 
-For the vertex set $S$ of a triangle, the triangle bound gives $\delta(S)\le\MW(S)$.
-The Minkowski sum of $S$ and its point reflection $-S$ has the convex hull of a sum of three segments.
-So segment additivity and subadditivity force $\delta(S'+S)=\delta(S')+\MW(S)$ for every finite set~$S'$.
+Next let $S$ be the vertex set of a triangle.
+The triangle bound~\eqref{eq:trianglebound} gives $\delta(S)\le\MW(S)$, half the perimeter, and the same holds for its reflection~$-S$.
+The convex hull of $S+(-S)$ is the sum of three segments, one for each edge of the triangle, so their lengths add up to $2\MW(S)$.
+For every polytope~$K$, segment additivity, subadditivity and these two bounds give
+\ifmobile
+\begin{align*}
+  \delta(K)+2\MW(S)&=\delta\bigl(K+S+(-S)\bigr)\\
+  &\le\delta(K+S)+\MW(S)\\
+  &\le\delta(K)+2\MW(S).
+\end{align*}
+\else
+\[
+  \delta(K)+2\MW(S)=\delta\bigl(K+S+(-S)\bigr)\le\delta(K+S)+\MW(S)\le\delta(K)+2\MW(S).
+\]
+\fi
+So equality holds throughout, and $\delta(K+S)=\delta(K)+\MW(S)$.
+If the three vertices lie on a line, the convex hull of $S$ is a segment, and the same identity holds by segment additivity.
 
-In the plane, every convex polygon is a Minkowski sum of triangles and segments, which finishes the proof there.
-In higher dimensions, ETG's Lemma~5.4 shows that every continuous function on the unit sphere is a uniform limit of linear combinations of the functions $u\mapsto\max_{x\in S}\langle u,x\rangle$ for triangles~$S$ (see also~\cite{SS07}).
-Here the three vertices of a triangle may lie on a line.
-Continuity then finishes the proof.
+For a general polytope~$K$, consider the function $u\mapsto\max_{x\in K}\langle u,x\rangle$ on the unit sphere.
+ETG's Lemma~5.4 shows that, within any $\varepsilon>0$ at every point, it is a linear combination of the same functions for triangles, possibly with collinear vertices (see also~\cite{SS07}).
+Collect the triangles with positive coefficients, scaled by these coefficients, into a Minkowski sum $P_+$, and those with negative coefficients, scaled by the absolute values, into~$P_-$.
+The functions for $K+P_-$ and $P_+$ then differ by at most~$\varepsilon$, so these polytopes are within Hausdorff distance~$\varepsilon$~\cite{Sch14}.
+Additivity along triangles gives $\delta(K+P_-)=\delta(K)+\MW(P_-)$ and $\delta(P_+)=\MW(P_+)$.
+Continuity of $\delta$ and of~$\MW$ and additivity of $\MW$ then give $\delta(K)=\MW(K)$ as $\varepsilon\to0$.
+
+Finally, drop the assumption of homogeneity.
+For the original values of~$H$, the quotient $\delta(tK)/t$ is nondecreasing in $t>0$, by convexity.
+ETG's construction of homogeneous values works at both ends, $t\to0$ and $t\to\infty$, and the argument above identifies both limits of the quotient as~$\MW(K)$~\cite[\S5.2]{ETG}.
+A nondecreasing function with the same limit at both ends is constant, so $\delta(K)=\MW(K)$.
 \end{proof}
 
 The argument resembles Hadwiger's characterisation~\cite{Had57,Sch14} of mean width as the only function on closed bounded convex sets, up to a constant factor, that is continuous in the Hausdorff distance, unchanged by translations and rotations, and Minkowski additive.
-Here no invariance is assumed.
-The triangle bound and segment additivity determine the values.
+Here invariance under rotations is not assumed, and the triangle bound and segment additivity determine the values instead.
 
 \subsection{A unit tensor versus a network of unit matrices}
 The opening example of ETG compares tensors on a triangle of perimeter~$P$ (\cref{fig:triangle}).
@@ -3019,7 +3164,7 @@ The unit tensor $\unit2_S$ on the set $S$ of the three vertices, supported on th
 
 \begin{figure}[htbp]
   \threepanels{\tripanelwires}{\tripaneltree}{\tripanelshared}
-  \caption{The triangle graph tensor, the best tree and the unit tensor $\unit2_S$ on the vertices $S$ of a unit equilateral triangle, with their values of $H=\log_2F$.}
+  \caption{The triangle graph tensor, the shortest tree and the unit tensor $\unit2_S$ on the vertices $S$ of a unit equilateral triangle, with their values of $H=\log_2F$.}
   \label{fig:triangle}
 \end{figure}
 
@@ -3229,14 +3374,17 @@ the diagonal reads $010\ldots$, and the flipped sequence $101\ldots$ differs fro
 Turing~\cite{Tur37} used the same idea to show that no program decides whether a given program halts.
 
 \begin{theorem}[Time hierarchy~\cite{HS65,HS66}]\label{thm:hierarchy}
-If $t\log t=o(t')$, some problems are solvable in time $t'$ but not in time~$t$.
+Let $t$ and $t'$ be functions of the input length~$n$ with $t(n)\log t(n)=o(t'(n))$, such that some machine computes $t'(n)$ from $n$ within $t'(n)$ steps.
+Then some problems are solvable in time $t'$ but not in time~$t$.
 \end{theorem}
 Hartmanis and Stearns~\cite{HS65} proved the theorem with a larger gap, and Hennie and Stearns~\cite{HS66} sharpened it to the form above.
 
-\begin{proof}
+\begin{proof}[Proof sketch]
 On input~$x$, run the program coded by $x$ on $x$ itself for $t'(|x|)$ steps, using a \emph{universal machine}, a fixed machine that runs any program from its code.
 Output the opposite of its answer.
-No program running in time $t$ can agree with this machine on its own code.
+The universal machine loses a logarithmic factor, which the condition $t\log t=o(t')$ pays for.
+Padding gives every program codes of every large length, and on these codes a program running in time $t$ is simulated to the end.
+On such a code the new machine disagrees with the program, so no program running in time $t$ solves the same problem.
 \end{proof}
 
 Nondeterministic time has a similar hierarchy, due to Cook~\cite{Coo73}, Seiferas, Fischer and Meyer~\cite{SFM78} and Žák~\cite{Zak83}.
@@ -3263,7 +3411,8 @@ Write $\mathsf{NEXP}$ for the class of languages recognised by nondeterministic 
 A language has \emph{polynomial-size circuits} if, for each~$n$, a circuit of size polynomial in $n$ decides which inputs of length $n$ belong to it.
 \emph{Circuit satisfiability} asks whether a given circuit outputs~$1$ on some input.
 \begin{theorem}[Williams~\cite{Williams}]\label{thm:williams}
-Suppose that circuit satisfiability for circuits of polynomial size with $n$ inputs can be decided in time $2^n\cdot\poly(n)/s(n)$, for a sufficiently fast-growing superpolynomial~$s$.
+Let $s$ be a function with $s(n)/n^k\to\infty$ for every~$k$.
+Suppose that for every~$k$, circuit satisfiability for circuits with $n$ inputs and at most $n^k$ gates can be decided in time $2^n n^{ck}/s(n)$, with $c$ independent of~$k$.
 Then $\mathsf{NEXP}$ does not have polynomial-size circuits.
 \end{theorem}
 
@@ -3272,7 +3421,7 @@ Assume the opposite, and take any problem in nondeterministic time~$2^n$.
 Succinct Cook--Levin reduces an input to a succinct formula with about $2^n$ clauses.
 By the easy-witness lemma of Impagliazzo, Kabanets and Wigderson~\cite{IKW02}, the assumption that $\mathsf{NEXP}$ has small circuits gives satisfiable formulas satisfying assignments computed by small circuits.
 The algorithm guesses such a circuit and tests all clauses at once with the fast satisfiability algorithm.
-The problem is then solved in nondeterministic time $2^n\cdot\poly(n)/s(n)$, which the nondeterministic hierarchy forbids.
+The problem is then solved in nondeterministic time $2^n/s(n)$, up to a polynomial factor, which the nondeterministic hierarchy forbids.
 \end{proof}
 
 Williams's argument has four parts: an assumption, compression, fast checking and a hierarchy argument.
@@ -3291,7 +3440,7 @@ The arithmetic paper~\cite{ATG} cites the proof of Gurevich and Shelah and Kleen
 Over every field and for every $D\ge1$, some metric space of parties contains a flat of dimension~$D$.
 \end{namedtheorem}
 
-Equivalently, for every finite set $S\subset\R^D$ there is a spectral point on the parties $S$ whose distances are proportional to the Euclidean ones.
+In particular, for every finite set $S\subset\R^D$ there is a spectral point on the parties $S$ whose distances are proportional to the Euclidean ones.
 The proof is by contradiction, fills Parts II and III of ETG and has the four parts of Williams's argument (\cref{sec:williams}).
 A largest flat would let tensor networks be compressed, and compression would let a computation evaluate its own accelerated version and differ from it by an impossible amount.
 
@@ -3410,7 +3559,8 @@ The identity comes from the metric inequalities through the strict comparison fo
 Metric expanders restore bounded degree after each round, and permutation-check tensors keep track of which records went where.
 
 The result is an exact compression.
-For a trivalent bit network $G$ of size $s$ with $e$ open bits, some power $G^{\otimes N}$ has an exact network of size
+Let $G$ be a trivalent bit network with $e$ open bits and size~$s$, where $\log_2s$ lies between $m$ and a fixed multiple of~$m$.
+Then some power $G^{\otimes N}$, with $\log_2N=O((\log m)^2)$, has an exact network of size
 \[
   O\bigl(N\,(s/m^\eta+e\cdot\polylog m)\bigr)
 \]
@@ -3522,7 +3672,7 @@ Strassen's duality connects the two in three ways.
     Changing the field also reduces the existence of flats to finite prime fields in Step~1.
     The same corollary shows that metric expanders over a field depend only on its \emph{characteristic}, the least $p\ge1$ with $p\cdot1=0$ in the field, or $0$ if there is none.
   \item \textbf{From inequalities back to restrictions.}
-    \Cref{thm:strict} turns a strict inequality $F(T)<F(T')$ at every spectral point into the restrictions $T^{\otimes m}\le K\cdot T'^{\otimes m}$.
+    \Cref{thm:strict} turns a strict inequality $F(T)<F(T')$ at every spectral point into the restrictions $T^{\otimes m}\le c\cdot T'^{\otimes m}$.
     In the routing theorem of Step~4, $T$ and $T'$ are products of unit matrices on two sets of pairs of parties, and these restrictions justify the cheaper rewiring after a failed test.
     ETG's Theorem~12.1 uses the same mechanism for Step~6.
     Suppose that a weighted sum of the squared distances along the edges of one graph is at most a constant times the corresponding sum along another graph, at every spectral point.
@@ -3791,6 +3941,7 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \bibitem[CVZ23]{CVZ23} M.~Christandl, P.~Vrana and J.~Zuiddam, \href{https://arxiv.org/abs/1709.07851}{Universal points in the asymptotic spectrum of tensors}, \emph{J.\ Amer.\ Math.\ Soc.}\ 36 (2023), 31--79.
 \bibitem[CW90]{CW90} D.~Coppersmith and S.~Winograd, Matrix multiplication via arithmetic progressions, \emph{J.\ Symbolic Comput.}\ 9 (1990), 251--280.
 \bibitem[CZ19]{CZ19} M.~Christandl and J.~Zuiddam, \href{https://arxiv.org/abs/1606.04085}{Tensor surgery and tensor rank}, \emph{Comput.\ Complexity} 28 (2019), 27--56.
+\bibitem[DIT26]{DIT26} D.~Davis, P.~Ivanisvili and T.~Tao (maintainers), \href{https://teorth.github.io/optimizationproblems/constants/4a.html}{Optimization Constants in Mathematics, constant 4a: the cap set constant}, online table, consulted 21 December 2026.
 \bibitem[DL97]{DL97} M.~M.~Deza and M.~Laurent, \emph{Geometry of Cuts and Metrics}, Algorithms Combin.\ 15, Springer, 1997.
 \bibitem[Dub67]{Dub67} D.~W.~Dubois, \href{https://msp.org/pjm/1967/21-1/p02.xhtml}{A note on David Harrison's theory of preprimes}, \emph{Pacific J.\ Math.}\ 21 (1967), 15--19.
 \bibitem[DVC00]{DVC00} W.~D\"ur, G.~Vidal and J.~I.~Cirac, \href{https://doi.org/10.1103/PhysRevA.62.062314}{Three qubits can be entangled in two inequivalent ways}, \emph{Phys.\ Rev.\ A} 62 (2000), 062314.
@@ -3816,6 +3967,7 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \bibitem[HvdH21]{HvdH21} D.~Harvey and J.~van der Hoeven, \href{https://doi.org/10.4007/annals.2021.193.2.4}{Integer multiplication in time $O(n\log n)$}, \emph{Ann.\ of Math.}\ (2) 193 (2021), 563--617.
 \bibitem[IKW02]{IKW02} R.~Impagliazzo, V.~Kabanets and A.~Wigderson, In search of an easy witness: exponential time vs.\ probabilistic polynomial time, \emph{J.\ Comput.\ System Sci.}\ 65 (2002), 672--694.
 \bibitem[JP99]{JP99} D.~Jonathan and M.~B.~Plenio, \href{https://arxiv.org/abs/quant-ph/9905071}{Entanglement-assisted local manipulation of pure quantum states}, \emph{Phys.\ Rev.\ Lett.}\ 83 (1999), 3566--3569.
+\bibitem[JvN35]{JvN35} P.~Jordan and J.~von Neumann, \href{https://doi.org/10.2307/1968653}{On inner products in linear, metric spaces}, \emph{Ann.\ of Math.}\ (2) 36 (1935), 719--723.
 \bibitem[Kad51]{Kad51} R.~V.~Kadison, A representation theory for commutative topological algebra, \emph{Mem.\ Amer.\ Math.\ Soc.}\ 7 (1951).
 \bibitem[Kar26]{Kar26} T.~Karam, \href{https://arxiv.org/abs/2612.27199}{A rank on order-4 tensors and exponentially small density for subsets of $\mathbb{Z}_4^n$ without 4-term progressions}, arXiv:2612.27199 (2026).
 \bibitem[KB09]{KB09} T.~G.~Kolda and B.~W.~Bader, \href{https://doi.org/10.1137/07070111X}{Tensor decompositions and applications}, \emph{SIAM Rev.}\ 51 (2009), 455--500.
@@ -3828,6 +3980,7 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \bibitem[Lev73]{Lev73} L.~A.~Levin, Universal sequential search problems, \emph{Problemy Peredachi Informatsii} 9 (1973), no.~3, 115--116 (in Russian).
 \bibitem[Lov19]{Lov19} S.~Lovett, \href{https://doi.org/10.19086/da.8654}{The analytic rank of tensors and its applications}, \emph{Discrete Anal.}\ 2019:7.
 \bibitem[Lov79]{Lov79} L.~Lov\'asz, On the Shannon capacity of a graph, \emph{IEEE Trans.\ Inform.\ Theory} 25 (1979), 1--7.
+\bibitem[Lu26]{Lu26} Z.~Lu, \href{https://arxiv.org/abs/2611.30110}{A constructive lower bound for the growth constant of ternary cap sets}, arXiv:2611.30110, 2026.
 \bibitem[Mes95]{Mes95} R.~Meshulam, On subsets of finite abelian groups with no 3-term arithmetic progressions, \emph{J.\ Combin.\ Theory Ser.\ A} 71 (1995), 168--172.
 \bibitem[MN14]{MN14} M.~Mendel and A.~Naor, Nonlinear spectral calculus and super-expanders, \emph{Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.}\ 119 (2014), 1--95.
 \bibitem[MN15]{MN15} M.~Mendel and A.~Naor, Expanders with respect to Hadamard spaces and random graphs, \emph{Duke Math.\ J.}\ 164 (2015), 1471--1548.
@@ -3852,6 +4005,7 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \bibitem[PF79]{PF79} N.~Pippenger and M.~J.~Fischer, Relations among complexity measures, \emph{J.\ ACM} 26 (1979), 361--381.
 \bibitem[P\'ol28]{Pol28} G.~P\'olya, \"Uber positive Darstellung von Polynomen, \emph{Vierteljschr.\ Naturforsch.\ Ges.\ Z\"urich} 73 (1928), 141--145.
 \bibitem[Rao20]{Rao20} A.~Rao, \href{https://doi.org/10.19086/da.11887}{Coding for sunflowers}, \emph{Discrete Anal.}\ 2020:2.
+\bibitem[RBN{\etalchar{+}}24]{RBN24} B.~Romera-Paredes, M.~Barekatain, A.~Novikov, M.~Balog, M.~P.~Kumar, E.~Dupont, F.~J.~R.~Ruiz, J.~S.~Ellenberg, P.~Wang, O.~Fawzi, P.~Kohli and A.~Fawzi, \href{https://doi.org/10.1038/s41586-023-06924-6}{Mathematical discoveries from program search with large language models}, \emph{Nature} 625 (2024), 468--475.
 \bibitem[RVW02]{RVW02} O.~Reingold, S.~Vadhan and A.~Wigderson, Entropy waves, the zig-zag graph product, and new constant-degree expanders, \emph{Ann.\ of Math.}\ (2) 155 (2002), 157--187.
 \bibitem[Sch14]{Sch14} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Cambridge University Press, 2014.
 \bibitem[Sch78]{Sch78} C.-P.~Schnorr, Satisfiability is quasilinear complete in NQL, \emph{J.\ ACM} 25 (1978), 136--145.
