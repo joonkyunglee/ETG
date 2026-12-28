@@ -1,5 +1,5 @@
-% From Cook--Levin and diagonalisation to Euclidean tensor geometry
-% Notes prepared for Joonkyung, 22 December 2026.
+% From Cook--Levin and diagonalization to Euclidean tensor geometry
+% Notes prepared for Joonkyung, 28 December 2026.
 %
 % Print version (US Letter):   latexmk -pdf notes.tex        -> notes.pdf
 % Phone version (100 x 190 mm): latexmk -pdf notes-phone.tex  -> notes-phone.pdf
@@ -42,6 +42,13 @@
 
 \providecommand{\etalchar}[1]{$^{#1}$}
 \setcounter{tocdepth}{1}
+\usepackage{etoolbox}
+\ifmobile\else
+  % keep the table of contents on the first page of the print layout
+  \makeatletter
+  \patchcmd{\l@section}{\addvspace{1.0em \@plus\p@}}{\addvspace{0.72em \@plus\p@}}{}{\typeout{TOC PATCH FAILED}}
+  \makeatother
+\fi
 \numberwithin{equation}{section}
 \raggedbottom
 \setlist{itemsep=2pt,topsep=4pt}
@@ -560,6 +567,43 @@
   \node[below right] at (0,0) {$0$};
   \node[above left, inner sep=1.5pt] at (w) {$w$};
 \end{tikzpicture}}
+
+% --- Matrix multiplication: the extremal tripod and three unit vectors at 120 degrees ---
+\newcommand{\tripodpanellegs}{%
+\begin{tikzpicture}[font=\footnotesize]
+  \draw[rbox] (0,0) rectangle (4.6,4.5);
+  \node at (2.3,4.1) {\textbf{Tripod}};
+  \coordinate (o) at (2.3,2.35);
+  \coordinate (a) at ($(o)+(90:1.1)$);
+  \coordinate (b) at ($(o)+(210:1.1)$);
+  \coordinate (c) at ($(o)+(330:1.1)$);
+  \draw[acc,line width=0.9pt] (o) -- (a) (o) -- (b) (o) -- (c);
+  \draw[fill=white,line width=0.6pt] (o) circle (1.5pt);
+  \foreach \v in {a,b,c} \fill (\v) circle (1.7pt);
+  \node[above] at (a) {$a$};
+  \node[left] at (b) {$b$};
+  \node[right] at (c) {$c$};
+  \node[text=quiet,font=\scriptsize] at ($(o)+(90:0.55)+(0.24,0)$) {$\tfrac38$};
+  \node[text=quiet,font=\scriptsize] at ($(o)+(210:0.55)+(0.05,0.24)$) {$\tfrac38$};
+  \node[text=quiet,font=\scriptsize] at ($(o)+(330:0.55)+(-0.05,0.24)$) {$\tfrac38$};
+  \node[font=\figsmall] at (2.3,0.85) {legs $3/8$, distances $3/4$};
+  \node[font=\figsmall,text=quiet] at (2.3,0.45) {perimeter $9/4$, $\delta(\{a,b,c\})=1$};
+\end{tikzpicture}}
+\newcommand{\tripodpanelvectors}{%
+\begin{tikzpicture}[font=\footnotesize]
+  \draw[rbox] (0,0) rectangle (4.6,4.5);
+  \node at (2.3,4.1) {\textbf{Three unit vectors}};
+  \coordinate (o) at (2.3,2.35);
+  \draw[edgecol,line width=0.4pt] (o) circle (1.1);
+  \draw[quiet,dashed,line width=0.5pt] ($(o)+(90:1.1)$) -- ($(o)+(210:1.1)$) -- ($(o)+(330:1.1)$) -- cycle;
+  \foreach \ang/\lab/\pos in {90/a/above, 210/b/left, 330/c/right} {%
+    \draw[acc,line width=0.9pt,-{Stealth[length=4pt]}] (o) -- ($(o)+(\ang:1.1)$);
+    \node[\pos] at ($(o)+(\ang:1.1)$) {$u_\lab$};}
+  \fill (o) circle (1.2pt);
+  \node[font=\figsmall] at (2.3,0.85) {angles $120^\circ$};
+  \node[font=\figsmall,text=quiet] at (2.3,0.45) {$\tfrac12\bigl(1-\langle u_x,u_y\rangle\bigr)=3/4$};
+\end{tikzpicture}}
+\newcommand{\tripodfigure}{\twopanels{\tripodpanellegs}{\tripodpanelvectors}}
 % ---- end figs ----
 
 \ifmobile
@@ -568,7 +612,7 @@
   \title{From Cook--Levin and diagonalisation\\to Euclidean tensor geometry}
 \fi
 \author{Notes prepared for Joonkyung}
-\date{22 December 2026}
+\date{28 December 2026}
 
 \begin{document}
 \maketitle
@@ -584,6 +628,8 @@ ETG studies Strassen's spectral points, real functions on tensors with four prop
 ETG shows that each spectral point gives a distance between any two factors of a tensor product.
 Its main theorem is that the distances between the points of any finite subset of~$\R^D$ arise in this way, up to scaling.
 The notes also prove two applications of ETG, a bound for sunflowers and a lower bound for arithmetic circuits.
+They explain how the claimed exponent $9/4$ of matrix multiplication arises from spectral points on three parties.
+Some explanations and examples in \cref{sec:duality,sec:points,sec:sunflowers,sec:matmult} follow the exposition of Maaz~\cite{Maa26}, as indicated where they occur.
 \Cref{fig:roadmap} places ETG, its two inputs and these applications in a dependency graph of recent preprints.
 
 \begin{figure}[htbp]
@@ -612,9 +658,10 @@ The sections cover the following.
   \item \Cref{sec:sunflowers,sec:vpvnp} prove the two applications drawn in blue.
     For each fixed~$r$, a family of $k$-element sets without $r$ sets with equal pairwise intersections has at most exponentially many members in~$k$.
     A polynomial built from a square grid needs arithmetic circuits of superpolynomial size, which separates Valiant's classes $\mathsf{VP}$ and~$\mathsf{VNP}$.
+  \item \Cref{sec:matmult} derives $\omega\le9/4$ from an inequality for three parties of~\cite{OAIMM}, relates the value $9/4$ to the maximum cut problem and explains what the claimed lower bound requires.
   \item \Cref{sec:below} records what the other results below ETG in \cref{fig:roadmap} claim.
 \end{enumerate}
-Sections \ref{sec:capsets}--\ref{sec:flats} and~\ref{sec:sunflowers} need no complexity theory, \cref{sec:vpvnp} defines the notions that it uses, and \cref{sec:complexity} is self-contained.
+Sections \ref{sec:capsets}--\ref{sec:flats}, \ref{sec:sunflowers} and~\ref{sec:matmult} need no complexity theory, \cref{sec:vpvnp} defines the notions that it uses, and \cref{sec:complexity} is self-contained.
 The dictionary after \cref{sec:below} translates ETG's vocabulary into the terms used here.
 
 % ===============================================================
@@ -1687,6 +1734,17 @@ The rank side is the mirror image.
 There the constructions are decompositions $T^{\otimes n}\le\unit r$, which give upper bounds $r^{1/n}$, and spectral points give lower bounds.
 Strassen's theorem says that the two meet at $\Rt(T)=\max_FF(T)$.
 
+Maaz~\cite{Maa26} reads the rank side through the prices of linear programming.
+In a linear program that minimises the cost of producing required amounts of goods with activities of given costs, a feasible solution of the dual program assigns a price to each good.
+The prices must make every activity produce goods worth at most its cost.
+Weak duality says that the required goods are then worth at most the cost of any production, and strong duality says that some prices make them worth exactly the least cost.
+For tensors, a spectral point $F$ prices each tensor~$T$ at $F(T)$, and the unit tensor $\unit q$ at~$q$.
+Monotonicity says that local maps, which cost nothing, never produce a tensor worth more than the one they start from.
+Additivity and multiplicativity price direct sums and tensor products by their parts.
+A decomposition $T^{\otimes n}\le\unit r$ produces $T^{\otimes n}$ at cost~$r$, so $F(T)^n\le r$.
+The rank side of \cref{thm:duality} says that some spectral point prices $T$ at its asymptotic cost $\Rt(T)$.
+This reading matches the name price that ETG gives to $H=\log_2F$ (\cref{sec:prices}), and \cref{sec:matmult} reads the formula for the exponent of matrix multiplication in the same way.
+
 Strong duality holds only for the asymptotic subrank.
 For a single copy, $Q(W)=1$, while every spectral point has $F(W)\ge\Qt(W)\approx1.8899$.
 The induced matchings in $W^{\otimes2}$ and $W^{\otimes3}$ from \cref{ex:matchingW2} and Exercise~6 give only the rates $2^{1/2}\approx1.41$ and $3^{1/3}\approx1.44$.
@@ -2273,6 +2331,7 @@ For three parties in a flat, normalisation gives $\delta(\{a,b,c\})=1$, and \cre
 So none of these spectral points says more about $\omega$ than $\omega\ge2$.
 The claimed value $\omega=9/4$ of~\cite{OAIMM}, listed in \cref{sec:below}, would mean that some spectral point puts three parties at perimeter $9/4$.
 By the computations above, that spectral point would be none of the explicit ones.
+\Cref{sec:matmult} explains, following Maaz~\cite{Maa26}, where the value $9/4$ comes from.
 
 \begin{example}[$W$ seen through unit matrices]\label{ex:wunit}
 Take three parties $a$, $b$ and $c$, the tensor~$W$ and the perimeter $P$ of the triangle of parties.
@@ -2315,6 +2374,26 @@ For the centre quantum functional, the bounds leave the window $[\frac23,\frac43
 That window contains both $H(W)=h(\frac13)\approx0.918$ and $H(\unit2_{abc})=1$.
 So the distances bound both tensors but do not tell them apart, and the full spectral point is needed for that.
 Matrix multiplication sits at $H=P=2$ in both columns, as the formula $F(\unit{q,q,q})=q^P$ predicts.
+\end{example}
+
+The same two kinds of spectral point decide whether a bit shared by three parties can be obtained from bits shared by pairs.
+
+\begin{example}[A unit tensor against three unit matrices, Maaz~\cite{Maa26}]\label{ex:sharedvspairs}
+Let $T=\unit{64}_{abc}$, and let
+\[
+  T'=\unit{64}_{ab}\oplus\unit{64}_{bc}\oplus\unit{64}_{ca}.
+\]
+In $T'$ the three parties share a choice of one of the three pairs, and the chosen pair shares an index with $64$ values.
+We show that $T\not\lesssim T'$, that is, $T^{\otimes n}$ is not a restriction of $m_n$ copies of $T'^{\otimes n}$ for any integers $m_n$ with $m_n^{1/n}\to1$.
+
+The flattening rank $R_{\{a\}}$ gives $T$ the value~$64$.
+The same flattening rank gives $T'$ the value $64+1+64=129$, because the flattening of $\unit{64}_{bc}$ across $\{a\}\mid\{b,c\}$ has a single row.
+The other two flattening ranks give the same two values, by symmetry, so no flattening rank shows that $T\not\lesssim T'$.
+
+The centre quantum functional over~$\C$ gives all three pairs of parties the distance $2/3$ (\cref{sec:threeparties}).
+Over every field, the spectral point of ETG for the corners of an equilateral triangle does the same (\cref{sec:hilbert}).
+Such a spectral point $F$ has $F(T)=64$ and $F(\unit{64}_{ab})=64^{2/3}=16$, by \cref{sec:unitmatrices}.
+Additivity gives $F(T')=3\cdot16=48<64=F(T)$, and \cref{thm:duality} gives $T\not\lesssim T'$.
 \end{example}
 
 \subsection{Unit tensors on larger sets}\label{sec:unitlarger}
@@ -3804,6 +3883,32 @@ Finally $k!/k^k\ge e^{-k}$, because $k^k/k!$ is one term of the series $e^k=\sum
 The random colouring goes back to Erdős and Kleitman~\cite{EK68}.
 So \cref{thm:sunflower} follows once the number of words in a sunflower-free set is shown to be at most exponential in~$k$, with a base that does not depend on the alphabets.
 
+\begin{example}[One triangle, Maaz~\cite{Maa26}]\label{ex:onetriangle}
+A single spectral point already bounds sunflower-free sets of words for $r=3$, with a base that depends on the size of the alphabets.
+Let $q\ge2$, let every alphabet be~$[q]$ and let $T_q$ be the tensor over $\F_3$ on three parties $a$, $b$ and~$c$, each holding an index in~$[q]$.
+Its entry at $(x,y,z)$ is $1$ if $x$, $y$ and $z$ are all equal or pairwise distinct, and $0$ otherwise.
+For a sunflower-free set $\mathcal X$ of words of length~$k$, keep at each party of $T_q^{\otimes k}$ only the indices in~$\mathcal X$.
+The entry of the result at three words is $1$ if all columns of their array are admissible, that is, if the three words are equal, and $0$ otherwise.
+So the result is $\unit{|\mathcal X|}$, and every spectral point $F$ on the three parties over $\F_3$ gives $|\mathcal X|\le F(T_q)^k$.
+
+Over $\F_3$, the entry of $T_q$ at $(x,y,z)$ is $1-\mathbf1[x=y]-\mathbf1[y=z]-\mathbf1[z=x]$.
+Indeed, three equal indices give $1-3=-2$, which is $1$ in~$\F_3$, exactly two equal indices give~$0$ and pairwise distinct indices give~$1$.
+The tensor with every entry equal to $1$ is the product tensor of three copies of the vector $e_1+\dots+e_q$, with value~$1$.
+The tensor with entries $\mathbf1[x=y]$ is $\unit q_{ab}$ with $c$ holding the vector $e_1+\dots+e_q$.
+Local maps at $c$ turn this vector into the scalar $1$ and back, so the tensor has the value $q^{d(a,b)}$ of~$\unit q_{ab}$.
+A sign does not change a value, since one party can multiply by~$-1$.
+A sum is a restriction of a direct sum, as in the proof of \cref{lem:sums}, so
+\[
+  F(T_q)\le1+q^{d(a,b)}+q^{d(b,c)}+q^{d(c,a)}.
+\]
+The spectral point of ETG for the corners of an equilateral triangle exists over~$\F_3$ and gives all three pairs the distance $2/3$ (\cref{sec:hilbert}).
+So $|\mathcal X|\le(1+3q^{2/3})^k$.
+For $q=64$ this bound is $49^k$, while there are $64^k$ words in all.
+\end{example}
+
+The bound of \cref{ex:onetriangle} is below $q^k$ only for $q\ge30$ (Exercise~\ref{exer:onetriangle}), and it grows with~$q$, so it gives no base $B_3$ that is independent of the alphabets.
+The rest of this section removes the dependence on~$q$ by giving each word to a group of parties instead of a single party.
+
 \subsection{The price of a shared word}\label{sec:sharedword}
 Throughout this section the field is~$\C$.
 Fix a spectral point $F$ on a finite set $J$ of parties, write $H=\log_2F$, and let $\delta(S)=H(\unit2_S)$ for nonempty $S\subseteq J$, as in \cref{sec:unitlarger}.
@@ -4425,6 +4530,190 @@ The families computed by such programs with polynomially many vertices form a cl
 State sums on complete binary trees separate $\mathsf{VBP}$ from~$\mathsf{VP}$, and state sums on paths separate $\mathsf{VF}$ from~$\mathsf{VBP}$, where the bound for formulas uses the mean-width formula at several scales.
 The repository of the preprint contains a proof in Lean of the three strict inclusions over every field.
 % ---- end sec-g ----
+% ---- sec-h ----
+% ===============================================================
+\section{The exponent of matrix multiplication}\label{sec:matmult}
+
+This section explains where the claimed value $\omega=9/4$ of \cref{fig:roadmap} comes from in the geometry of spectral points on three parties.
+We follow the exposition of Maaz~\cite{Maa26}, who reads the formula for $\omega$ of \cref{sec:whyunit} as an optimisation problem and compares this problem with the maximum cut problem.
+The upper bound $\omega\le9/4$ is due to a preprint of October 2026~\cite{OAIUB}.
+Amanov, van den Berg and Zuiddam wrote an exposition of its proof and extended the bound to every field~\cite{AvdBZ26}, after Lü had extended one of its steps to every characteristic~\cite{Lue26}.
+The matching lower bound is a claim of~\cite{OAIMM}, whose proof uses the geometry of ETG, and these notes take it as stated.
+
+\subsection{An optimisation problem over three parties}\label{sec:mmopt}
+By \cref{sec:whyunit}, $\omega=\max_FP$, where $F$ runs over the spectral points on three parties $a$, $b$ and~$c$, and $P=d(a,b)+d(b,c)+d(c,a)$ is the perimeter of the triangle of parties.
+Maaz~\cite{Maa26} treats this formula as an optimisation problem whose feasible points are the spectral points.
+Each spectral point bounds $\omega$ from below by its perimeter, through \cref{prop:sandwich}.
+Each inequality that holds at every spectral point is a constraint of the problem.
+Maximising $P$ subject to some of these constraints is a \emph{relaxation} of the problem: it allows more points, so its maximum is an upper bound for~$\omega$.
+
+In \cref{sec:duality}, upper bounds on $\Rt$ came from decompositions, that is, from algorithms.
+Here an upper bound on $\omega$ comes from an inequality that all spectral points satisfy, and \cref{thm:duality} guarantees algorithms that achieve it without describing them.
+Shpilka~\cite{Shp26} gave an explicit algorithm for the bound~$9/4$.
+
+Write the distances with the legs $\theta_a$, $\theta_b$ and $\theta_c$ of \cref{sec:threepoints}, so that
+\ifmobile
+\begin{gather*}
+  d(a,b)=\theta_a+\theta_b,\qquad d(b,c)=\theta_b+\theta_c,\\
+  d(c,a)=\theta_c+\theta_a,
+\end{gather*}
+\else
+\[
+  d(a,b)=\theta_a+\theta_b,\qquad d(b,c)=\theta_b+\theta_c,\qquad d(c,a)=\theta_c+\theta_a,
+\]
+\fi
+with nonnegative legs.
+Then $P=2(\theta_a+\theta_b+\theta_c)$, and $\delta(\{a,b,c\})=1$ by normalisation.
+The bound $P\ge2$ of \cref{sec:whyunit} says that the legs add up to at least~$1$.
+The flattening ranks, the quantum functionals and three parties in a flat have $P=2$ (\cref{sec:whyunit}), so their legs add up to exactly~$1$.
+The question is how far above $1$ the sum of the legs can go.
+
+\subsection{The tripod inequality}\label{sec:tripod}
+OpenAI's preprint~\cite{OAIMM} bounds the sum of the legs by the following inequality, which it calls the tripod principle, after the star with legs $\theta_a$, $\theta_b$ and~$\theta_c$.
+
+\begin{theorem}[Tripod inequality, {\cite[Proposition~8.1]{OAIMM}}]\label{thm:tripod}
+Every spectral point on three parties whose legs $\theta_a$, $\theta_b$ and $\theta_c$ are positive satisfies
+\[
+  \theta_a+\theta_b+\theta_c-\Bigl(\frac1{\theta_a}+\frac1{\theta_b}+\frac1{\theta_c}\Bigr)^{-1}\le1.
+\]
+\end{theorem}
+
+In~\cite{OAIMM} the field is algebraically closed.
+\Cref{cor:field} extends the inequality to every field, because the legs and the normalisation are values on unit matrices and on a unit tensor, which are defined over every field.
+If a leg vanishes, say $\theta_c=0$, then the sum of the legs is $d(a,b)\le1$ by \cref{lem:pseudometric}, so the inequality holds with the reciprocal term read as~$0$.
+The proof, in Section~9 of~\cite{OAIMM}, compares the values of a spectral point on the tensors with entry $1$ at $(i,j,i+j)$, which record the multiplication of polynomials, with their two inputs and their output held by the three parties.
+The proof does not use the hypothesis $\omega<9/4$ that the rest of~\cite{OAIMM} refutes.
+
+\begin{corollary}\label{cor:ninefourths}
+Every spectral point on three parties has perimeter $P\le9/4$, with equality only if all three distances are~$3/4$.
+Hence $\omega\le9/4$.
+\end{corollary}
+
+\begin{proof}
+If a leg vanishes, then $P=2(\theta_a+\theta_b+\theta_c)\le2$, by the remark after \cref{thm:tripod}.
+Suppose that all legs are positive.
+Multiplying out gives
+\ifmobile
+\begin{align*}
+  &(\theta_a+\theta_b+\theta_c)\Bigl(\frac1{\theta_a}+\frac1{\theta_b}+\frac1{\theta_c}\Bigr)\\
+  &\quad=3+\Bigl(\frac{\theta_a}{\theta_b}+\frac{\theta_b}{\theta_a}\Bigr)+\Bigl(\frac{\theta_b}{\theta_c}+\frac{\theta_c}{\theta_b}\Bigr)+\Bigl(\frac{\theta_c}{\theta_a}+\frac{\theta_a}{\theta_c}\Bigr)\\
+  &\quad\ge9,
+\end{align*}
+\else
+\[
+  (\theta_a+\theta_b+\theta_c)\Bigl(\frac1{\theta_a}+\frac1{\theta_b}+\frac1{\theta_c}\Bigr)=3+\Bigl(\frac{\theta_a}{\theta_b}+\frac{\theta_b}{\theta_a}\Bigr)+\Bigl(\frac{\theta_b}{\theta_c}+\frac{\theta_c}{\theta_b}\Bigr)+\Bigl(\frac{\theta_c}{\theta_a}+\frac{\theta_a}{\theta_c}\Bigr)\ge9,
+\]
+\fi
+since $u+1/u\ge2$ for every $u>0$, with equality only at $u=1$.
+So the reciprocal term in \cref{thm:tripod} is at most $(\theta_a+\theta_b+\theta_c)/9$, and the tripod inequality gives
+\[
+  \tfrac89(\theta_a+\theta_b+\theta_c)\le\theta_a+\theta_b+\theta_c-\Bigl(\frac1{\theta_a}+\frac1{\theta_b}+\frac1{\theta_c}\Bigr)^{-1}\le1.
+\]
+Hence $P=2(\theta_a+\theta_b+\theta_c)\le9/4$.
+Equality forces $\theta_a=\theta_b=\theta_c$, so each leg is $3/8$ and each distance is~$3/4$.
+The formula $\omega=\max_FP$ gives $\omega\le9/4$.
+\end{proof}
+
+This derivation is in~\cite[\S11.3]{OAIMM}.
+Maaz~\cite{Maa26} presents it as the relaxation of \cref{sec:mmopt} that maximises $2(\theta_a+\theta_b+\theta_c)$ subject to the tripod inequality alone.
+The October preprint~\cite{OAIUB} proves $P\le9/4$ for every spectral point directly, without the tripod inequality.
+It bounds the geometric mean of the values of a spectral point on the same polynomial multiplication tensors, taken over the six ways of assigning the two inputs and the output to the three parties.
+
+\subsection{A relaxation of the maximum cut}\label{sec:maxcut}
+For a graph, the \emph{maximum cut} is the largest number of edges between a set of vertices and its complement.
+Equivalently, the maximum cut is the maximum of $\sum_{ij}\frac12(1-x_ix_j)$ over all choices of signs $x_i\in\{1,-1\}$, one for each vertex, with the sum over the edges~$ij$.
+Goemans and Williamson~\cite{GW95} replace the signs by unit vectors $u_i$ in a Euclidean space, and the products $x_ix_j$ by the inner products $\langle u_i,u_j\rangle$, to approximate the maximum cut.
+Signs are unit vectors in~$\R$, so the new maximum is at least the maximum cut.
+For the triangle with vertices $a$, $b$ and~$c$, every choice of unit vectors gives
+\ifmobile
+\begin{align*}
+  \sum_{xy}\tfrac12\bigl(1-\langle u_x,u_y\rangle\bigr)&=\tfrac32-\tfrac14\bigl(\|u_a+u_b+u_c\|^2-3\bigr)\\
+  &=\tfrac94-\tfrac14\|u_a+u_b+u_c\|^2\le\tfrac94,
+\end{align*}
+\else
+\[
+  \sum_{xy}\tfrac12\bigl(1-\langle u_x,u_y\rangle\bigr)=\tfrac32-\tfrac14\bigl(\|u_a+u_b+u_c\|^2-3\bigr)=\tfrac94-\tfrac14\|u_a+u_b+u_c\|^2\le\tfrac94,
+\]
+\fi
+with the sum over the three pairs $xy$.
+Equality holds for three unit vectors in a plane at angles of $120^\circ$, while the maximum cut of the triangle is~$2$.
+So the perimeter $2$ of the explicit spectral points is the maximum cut of the triangle, and the claimed value $\omega=9/4$ is the value of its relaxation.
+Maaz~\cite{Maa26} records a remark of Bubeck that $9/4$ is this value.
+Zhou~\cite{Zho26a} extends the comparison to the graph tensors of all graphs, with the maximum cut of the graph as a lower bound.
+
+The tripod inequality explains the match.
+For a spectral point on three parties, let $G$ be the symmetric $3\times3$ matrix with rows and columns indexed by $a$, $b$ and~$c$, with $G_{xx}=1$ and $G_{xy}=1-2d(x,y)$ for $x\neq y$.
+Expanding the determinant along the first row and multiplying out gives
+\ifmobile
+\begin{align*}
+  \det G={}&8\bigl(d(a,b)d(b,c)+d(b,c)d(c,a)\\
+  &\qquad+d(c,a)d(a,b)\bigr)\\
+  &-4\bigl(d(a,b)^2+d(b,c)^2+d(c,a)^2\bigr)\\
+  &-16\,d(a,b)\,d(b,c)\,d(c,a).
+\end{align*}
+\else
+\begin{align*}
+  \det G={}&8\bigl(d(a,b)d(b,c)+d(b,c)d(c,a)+d(c,a)d(a,b)\bigr)-4\bigl(d(a,b)^2+d(b,c)^2+d(c,a)^2\bigr)\\
+  &-16\,d(a,b)\,d(b,c)\,d(c,a).
+\end{align*}
+\fi
+In terms of the legs, the first two terms add up to $16(\theta_a\theta_b+\theta_b\theta_c+\theta_c\theta_a)$, and
+\ifmobile
+\begin{align*}
+  &d(a,b)\,d(b,c)\,d(c,a)\\
+  &\quad=(\theta_a+\theta_b+\theta_c)(\theta_a\theta_b+\theta_b\theta_c+\theta_c\theta_a)-\theta_a\theta_b\theta_c.
+\end{align*}
+\else
+\[
+  d(a,b)\,d(b,c)\,d(c,a)=(\theta_a+\theta_b+\theta_c)(\theta_a\theta_b+\theta_b\theta_c+\theta_c\theta_a)-\theta_a\theta_b\theta_c.
+\]
+\fi
+For positive legs, $\theta_a\theta_b\theta_c$ equals $\theta_a\theta_b+\theta_b\theta_c+\theta_c\theta_a$ times the reciprocal term of \cref{thm:tripod}, so
+\ifmobile
+\begin{align*}
+  \det G&=16(\theta_a\theta_b+\theta_b\theta_c+\theta_c\theta_a)\\
+  &\quad\cdot\Bigl(1-\theta_a-\theta_b-\theta_c+\Bigl(\frac1{\theta_a}+\frac1{\theta_b}+\frac1{\theta_c}\Bigr)^{-1}\Bigr).
+\end{align*}
+\else
+\[
+  \det G=16(\theta_a\theta_b+\theta_b\theta_c+\theta_c\theta_a)\Bigl(1-\theta_a-\theta_b-\theta_c+\Bigl(\frac1{\theta_a}+\frac1{\theta_b}+\frac1{\theta_c}\Bigr)^{-1}\Bigr).
+\]
+\fi
+So for positive legs the tripod inequality says exactly that $\det G\ge0$.
+
+A symmetric matrix $G$ is \emph{positive semidefinite} if $\sum_{x,y}v_xG_{xy}v_y\ge0$ for every real vector~$v$.
+A symmetric matrix whose principal minors are all nonnegative is positive semidefinite, and a positive semidefinite matrix with ones on the diagonal is the matrix of inner products of some unit vectors~\cite[\S7.2]{HJ13}.
+The $2\times2$ principal minors of $G$ are $1-(1-2d(x,y))^2=4d(x,y)\bigl(1-d(x,y)\bigr)\ge0$, by \cref{lem:pseudometric}.
+So the tripod inequality says that some unit vectors $u_a$, $u_b$ and $u_c$ satisfy, for all distinct parties $x$ and~$y$,
+\[
+  d(x,y)=\tfrac12\bigl(1-\langle u_x,u_y\rangle\bigr).
+\]
+In other words, the distances of a spectral point on three parties are the contributions of the three edges of the triangle to the relaxation of Goemans and Williamson, and the perimeter is the value of the relaxation.
+The spectral point of \cref{cor:ninefourths} corresponds to three unit vectors at angles of $120^\circ$ (\cref{fig:tripod}).
+Zhou~\cite[Theorem~1.6]{Zho26b} claims the converse: every matrix $G$ of this form that is positive semidefinite and has $P\ge2$ comes from a spectral point on three parties.
+
+\begin{figure}[htbp]
+  \tripodfigure
+  \caption{The spectral point of \cref{cor:ninefourths}, as a tripod (left) and through the unit vectors of \cref{sec:maxcut} (right).
+  In both, every two parties are at distance~$3/4$.}
+  \label{fig:tripod}
+\end{figure}
+
+\subsection{The claimed lower bound}\label{sec:mmlower}
+By \cref{thm:duality}, the maximum of $P$ over spectral points is attained.
+So the claim $\omega=9/4$ of~\cite{OAIMM} means that some spectral point on three parties has $P=9/4$.
+By \cref{cor:ninefourths}, all three of its distances are~$3/4$, and it makes the tripod inequality an equality~\cite[Corollary~11.1]{OAIMM}.
+At this spectral point~$F$, a decomposition of $\unit{q,q,q}$ into $r$ products gives $\unit{q,q,q}\le\unit r$, so $q^{9/4}=F(\unit{q,q,q})\le r$ for every~$q$.
+In the language of~\cite{Maa26}, the claim is that the relaxation by the tripod inequality has the same maximum as the problem itself.
+
+The proof in~\cite{OAIMM} does not construct this spectral point.
+It assumes $\omega<9/4$ and derives a contradiction, in the pattern of \cref{sec:existence}.
+Under that assumption, no spectral point with equal legs makes the tripod inequality an equality, since by the proof of \cref{cor:ninefourths} it would have $P=9/4$.
+The preprint combines this exclusion with a rigidity statement that accompanies the tripod inequality~\cite[Proposition~8.1]{OAIMM}.
+It places the indices of a whole family of tensors, depending on a parameter, at fixed parties of one metric space of parties, and the resulting values of $H$ give compressions of tensor networks.
+Repeating the compression a fixed number of times produces networks that test whether the words of a list are pairwise distinct more cheaply than a lower bound for such networks allows~\cite[\S2]{OAIMM}.
+According to the repository of~\cite{OAIMM}, a Lean development proves the value $9/4$ over every field, for circuits that add, subtract and multiply.
+% ---- end sec-h ----
 % ---- sec-f ----
 % ===============================================================
 \section{Below ETG in the dependency graph}\label{sec:below}
@@ -4432,6 +4721,7 @@ The repository of the preprint contains a proof in Lean of the three strict incl
 The rest of \cref{fig:roadmap} consists of applications of ETG and a second, arithmetic line of work.
 This section records what each box claims and how it uses~ETG.
 \Cref{sec:sunflowers,sec:vpvnp} prove the sunflower bound with a weaker base and the separation of $\mathsf{VP}$ from~$\mathsf{VNP}$.
+\Cref{sec:matmult} derives the bound $\omega\le9/4$ from an inequality of~\cite{OAIMM} and explains what the claimed lower bound requires.
 The other results are claims in OpenAI preprints from November and December 2026~\cite{OAISun,OAIVP,OAIFT,OAIInt,OAIMM,OAIHC,ATG,OAINT}, and these notes take them as stated without checking them.
 
 The boxes use some terms that earlier sections did not need, and we explain them briefly.
@@ -4452,7 +4742,7 @@ The \emph{exponential time hypothesis} (ETH) says that some $c>0$ makes time $2^
 \newcommand{\appFouE}{Values of $H$ for tensors whose parties lie in a Euclidean plane, applied to character tables}
 \newcommand{\appIntR}{A multitape machine multiplies $n$-bit integers in $n(1+\log n)^{1/2+o(1)}$ steps, and $\Omega(n\sqrt{\log n})$ steps are needed under a weak form of ETH~\cite{OAIInt}}
 \newcommand{\appIntE}{Listed by ETG as a further application}
-\newcommand{\appMatR}{$\omega=9/4$ over every field, with at least $q^{9/4}/2$ multiplications for $q\times q$ matrices~\cite{OAIMM}}
+\newcommand{\appMatR}{$\omega=9/4$ over every field, with at least $q^{9/4}/2$ multiplications for $q\times q$ matrices~\cite{OAIMM}, where the upper bound is~\cite{OAIUB} (\cref{sec:matmult})}
 \newcommand{\appMatE}{A smaller exponent would compress networks enough to violate a lower bound for distinctness testing}
 \newcommand{\appCirR}{Hamiltonian cycle polynomials need $\exp\bigl(\Omega((\log N)^2/(\log\log N)^2)\bigr)$ gates over every field, and so does the permanent outside characteristic two~\cite{OAIHC}}
 \newcommand{\appCirE}{Strict comparison (\cref{thm:strict}) and network compression}
@@ -4580,7 +4870,7 @@ These notes avoid ETG's own vocabulary where a standard term exists.
     \addlinespace
     shared label, diagonal $\Delta_S(q)$ & unit tensor $\unit q_S$, the tensor of one hyperedge in~\cite{CZ19}. For $q=2$, a GHZ state on~$S$~\cite{VC17}.\\
     \addlinespace
-    price $H(T)$ & $H(T)=\log_2F(T)$.\\
+    price $H(T)$ & $H(T)=\log_2F(T)$, a price in the sense of \cref{sec:duality}.\\
     \addlinespace
     placement & assignment of indices to parties.\\
     \addlinespace
@@ -4616,7 +4906,7 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
 
-\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=4pt]
+\begin{enumerate}[label=\textbf{\arabic*.},ref=\arabic*,leftmargin=*,itemsep=4pt]
   \item (\S\ref{sec:capsets}) Show that $(1+t+t^2)/t^{2/3}$ has its minimum on $(0,1)$ at the positive root of $4t^2+t-2=0$, and check that the minimum is $2.7551046\ldots$
   \item (\S\ref{sec:capsets}) Show that $A\times B$ is a cap set when $A$ and $B$ are.
   \item (\S\ref{sec:beyond}) Check the change of basis of \cref{sec:beyond} that turns $x+y+z-2$ into~$W$, and explain why it fails over~$\F_3$.
@@ -4646,8 +4936,11 @@ These notes avoid ETG's own vocabulary where a standard term exists.
   \item (\S\ref{sec:existence}) Suppose $H(G-\alpha I)$ and $H(G-\alpha'I)$ are both at most $H(I)-g$, with $\alpha\neq\alpha'$.
     Use \cref{lem:sums} to show that $g\le\delta(S)$, where $S$ holds the ends of~$I$.
   \item (\S\ref{sec:sunflowers}) For $r=3$, check that the three implications of \eqref{eq:rules} force admissibility and that no two of them do.
+  \item\label{exer:onetriangle} (\S\ref{sec:sunflowers}) Show that $1+3q^{2/3}<q$ holds exactly for the integers $q\ge30$, so that the bound of \cref{ex:onetriangle} improves on $q^k$ exactly for these~$q$.
   \item (\S\ref{sec:vpvnp}) Let $G$ be a cycle with vertices $1,\dots,m$ in cyclic order, and arrange the table of vertex $i$ as a $q\times q$ matrix $M_i$, with rows indexed by the state of the edge $\{i-1,i\}$ and columns by the state of $\{i,i+1\}$.
     Show that $Z_{G,q}=\tr(M_1M_2\cdots M_m)$, and deduce that $Z_{G,q}$ has an arithmetic circuit of size $O(mq^3)$.
+  \item (\S\ref{sec:matmult}) Check the two identities in the legs that \cref{sec:maxcut} uses for $\det G$.
+    Then check that three unit vectors at angles of $120^\circ$ give the distances $3/4$ of \cref{cor:ninefourths}, and that the spectral points with $P=2$ have $\det G\ge0$.
 \end{enumerate}
 % ---- end sec-f ----
 
@@ -4659,6 +4952,7 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \bibitem[ALWZ21]{ALWZ21} R.~Alweiss, S.~Lovett, K.~Wu and J.~Zhang, Improved bounds for the sunflower lemma, \emph{Ann.\ of Math.}\ (2) 194 (2021), 795--815.
 \bibitem[Ant26]{Ant26} Claude (Anthropic), \href{https://hexagonmath.org/2610.00577v1}{A $2^{o(n)}$ time algorithm for 3-SAT}, Hexagon preprint 2610.00577v1, October 2026, Appendix~B. As cited in~\cite{ETG}.
 \bibitem[ASU13]{ASU13} N.~Alon, A.~Shpilka and C.~Umans, On sunflowers and matrix multiplication, \emph{Comput.\ Complexity} 22 (2013), 219--243.
+\bibitem[AvdBZ26]{AvdBZ26} A.~Amanov, M.~van den Berg and J.~Zuiddam, \href{https://arxiv.org/abs/2610.30054}{Multiplying matrices via polynomials: exposition and barriers}, arXiv:2610.30054, 2026.
 \bibitem[Bat68]{Bat68} K.~E.~Batcher, Sorting networks and their applications, in \emph{AFIPS Spring Joint Computer Conference} 32 (1968), 307--314.
 \bibitem[BCC{\etalchar{+}}17]{BCC17} J.~Blasiak, T.~Church, H.~Cohn, J.~A.~Grochow, E.~Naslund, W.~F.~Sawin and C.~Umans, On cap sets and the group-theoretic approach to matrix multiplication, \emph{Discrete Anal.}\ 2017:3.
 \bibitem[BCFLN26]{BCFLN26} A.~Botero, M.~Christandl, T.~C.~Fraser, I.~Leigh and H.~Nieuwboer, \href{https://arxiv.org/abs/2604.18283}{On quantum functionals for higher-order tensors}, arXiv:2604.18283, 2026.
@@ -4701,9 +4995,11 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \bibitem[Fri21]{Fri21} T.~Fritz, A generalization of Strassen's Positivstellensatz, \emph{Comm.\ Algebra} 49 (2021), 482--499.
 \bibitem[GHZ89]{GHZ89} D.~M.~Greenberger, M.~A.~Horne and A.~Zeilinger, \href{https://arxiv.org/abs/0712.0921}{Going beyond Bell's theorem}, in \emph{Bell's Theorem, Quantum Theory and Conceptions of the Universe} (M.~Kafatos, ed.), Kluwer, Dordrecht, 1989, 69--72.
 \bibitem[GS89]{GS} Y.~Gurevich and S.~Shelah, \href{https://doi.org/10.1007/3-540-51237-3_10}{Nearly linear time}, in \emph{Logic at Botik '89}, Lecture Notes in Comput.\ Sci.\ 363, Springer, 1989, 108--118.
+\bibitem[GW95]{GW95} M.~X.~Goemans and D.~P.~Williamson, \href{https://doi.org/10.1145/227683.227684}{Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming}, \emph{J.\ ACM} 42 (1995), 1115--1145.
 \bibitem[GW11]{GW11} W.~T.~Gowers and J.~Wolf, \href{https://arxiv.org/abs/1002.2208}{Linear forms and higher-degree uniformity for functions on $\F_p^n$}, \emph{Geom.\ Funct.\ Anal.}\ 21 (2011), 36--69.
 \bibitem[Had57]{Had57} H.~Hadwiger, \emph{Vorlesungen \"uber Inhalt, Oberfl\"ache und Isoperimetrie}, Springer, 1957.
 \bibitem[Hit27]{Hit27} F.~L.~Hitchcock, \href{https://doi.org/10.1002/sapm192761164}{The expression of a tensor or a polyadic as a sum of products}, \emph{J.\ Math.\ Phys.}\ 6 (1927), 164--189.
+\bibitem[HJ13]{HJ13} R.~A.~Horn and C.~R.~Johnson, \emph{Matrix Analysis}, 2nd ed., Cambridge University Press, 2013.
 \bibitem[HK71]{HK71} J.~E.~Hopcroft and L.~R.~Kerr, On minimizing the number of multiplications necessary for matrix multiplication, \emph{SIAM J.\ Appl.\ Math.}\ 20 (1971), 30--36.
 \bibitem[HLW06]{HLW06} S.~Hoory, N.~Linial and A.~Wigderson, Expander graphs and their applications, \emph{Bull.\ Amer.\ Math.\ Soc.}\ 43 (2006), 439--561.
 \bibitem[HS65]{HS65} J.~Hartmanis and R.~E.~Stearns, On the computational complexity of algorithms, \emph{Trans.\ Amer.\ Math.\ Soc.}\ 117 (1965), 285--306.
@@ -4725,6 +5021,8 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \bibitem[Lov19]{Lov19} S.~Lovett, \href{https://doi.org/10.19086/da.8654}{The analytic rank of tensors and its applications}, \emph{Discrete Anal.}\ 2019:7.
 \bibitem[Lov79]{Lov79} L.~Lov\'asz, On the Shannon capacity of a graph, \emph{IEEE Trans.\ Inform.\ Theory} 25 (1979), 1--7.
 \bibitem[Lu26]{Lu26} Z.~Lu, \href{https://arxiv.org/abs/2611.30110}{A constructive lower bound for the growth constant of ternary cap sets}, arXiv:2611.30110, 2026.
+\bibitem[L\"u26]{Lue26} H.~L\"u, \href{https://arxiv.org/abs/2610.18914}{Polynomial separation of a shared tensor leg and matrix multiplication in arbitrary characteristic}, arXiv:2610.18914, 2026.
+\bibitem[Maa26]{Maa26} M.~Maaz, \href{https://mmaaz.ca/writings/tensorgeometry.html}{An optimization view on tensor geometry}, blog post, 25 December 2026.
 \bibitem[Mes95]{Mes95} R.~Meshulam, On subsets of finite abelian groups with no 3-term arithmetic progressions, \emph{J.\ Combin.\ Theory Ser.\ A} 71 (1995), 168--172.
 \bibitem[MN14]{MN14} M.~Mendel and A.~Naor, Nonlinear spectral calculus and super-expanders, \emph{Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.}\ 119 (2014), 1--95.
 \bibitem[MN15]{MN15} M.~Mendel and A.~Naor, Expanders with respect to Hadamard spaces and random graphs, \emph{Duke Math.\ J.}\ 164 (2015), 1471--1548.
@@ -4744,6 +5042,7 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \bibitem[OAI-Sha]{OAISha} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026}{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields}, preprint, December 19, 2026.
 \bibitem[OAI-Sun]{OAISun} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026}{An exponential bound for sunflowers}, preprint, November 24, 2026.
 \bibitem[OAI-Tate]{OAITate} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026}{The Tate conjecture for divisors in positive characteristic}, preprint, December 19, 2026.
+\bibitem[OAI-UB]{OAIUB} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026}{An upper bound of $9/4$ for the matrix multiplication exponent}, preprint, October 2, 2026.
 \bibitem[OAI-VP]{OAIVP} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026}{Paths, trees and grids separate Valiant's hierarchy}, preprint, November 24, 2026.
 \bibitem[Peb18]{Peb18} L.~Pebody, \href{https://arxiv.org/abs/1608.05740}{Proof of a conjecture of Kleinberg--Sawin--Speyer}, \emph{Discrete Anal.}\ 2018:13.
 \bibitem[PF79]{PF79} N.~Pippenger and M.~J.~Fischer, Relations among complexity measures, \emph{J.\ ACM} 26 (1979), 361--381.
@@ -4757,6 +5056,7 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \bibitem[SDW26]{SDW26} K.~Sakabe, M.~L.~Do\u{g}an and M.~Walter, \href{https://arxiv.org/abs/2601.21553}{Strassen's support functionals coincide with the quantum functionals}, arXiv:2601.21553, 2026.
 \bibitem[SFM78]{SFM78} J.~I.~Seiferas, M.~J.~Fischer and A.~R.~Meyer, Separating nondeterministic time complexity classes, \emph{J.\ ACM} 25 (1978), 146--167.
 \bibitem[Sha56]{Sha56} C.~E.~Shannon, The zero error capacity of a noisy channel, \emph{IRE Trans.\ Inform.\ Theory} 2 (1956), no.~3, 8--19.
+\bibitem[Shp26]{Shp26} A.~Shpilka, \href{https://eccc.weizmann.ac.il/report/2026/281/}{Exposition of OpenAI's matrix multiplication in exponent $9/4$ (and an explicit algorithm)}, Electronic Colloquium on Computational Complexity, Report TR26-281, 2026.
 \bibitem[SS07]{SS07} R.~Schneider and F.~E.~Schuster, Rotation invariant Minkowski classes of convex bodies, \emph{Mathematika} 54 (2007), 1--13.
 \bibitem[SS71]{SS71} A.~Sch\"onhage and V.~Strassen, Schnelle Multiplikation gro{\ss}er Zahlen, \emph{Computing} 7 (1971), 281--292.
 \bibitem[Str69]{Str69} V.~Strassen, Gaussian elimination is not optimal, \emph{Numer.\ Math.}\ 13 (1969), 354--356.
@@ -4776,6 +5076,8 @@ These notes avoid ETG's own vocabulary where a standard term exists.
 \bibitem[Wil13]{Williams} R.~Williams, \href{https://doi.org/10.1137/10080703X}{Improving exhaustive search implies superpolynomial lower bounds}, \emph{SIAM J.\ Comput.}\ 42 (2013), 1218--1244.
 \bibitem[Win71]{Win71} S.~Winograd, On multiplication of $2\times2$ matrices, \emph{Linear Algebra Appl.}\ 4 (1971), 381--388.
 \bibitem[WZ26]{WZ} A.~Wigderson and J.~Zuiddam, \href{https://doi.org/10.1090/bull/1880}{Asymptotic spectra: theory, applications and extensions}, \emph{Bull.\ Amer.\ Math.\ Soc.}\ 63 (2026), 199--331.
+\bibitem[Zho26a]{Zho26a} H.~Zhou, \href{https://arxiv.org/abs/2610.34273}{Asymptotic rank of weighted graph tensors via completely positive bounds}, arXiv:2610.34273, 2026.
+\bibitem[Zho26b]{Zho26b} H.~Zhou, \href{https://arxiv.org/abs/2611.38525}{Asymptotic spectral geometry and the complexity of tensors}, arXiv:2611.38525, 2026.
 \bibitem[Zui19]{Zui19} J.~Zuiddam, \href{https://doi.org/10.1007/s00493-019-3992-5}{The asymptotic spectrum of graphs and the Shannon capacity}, \emph{Combinatorica} 39 (2019), 1173--1184.
 \end{thebibliography}
 \end{document}
